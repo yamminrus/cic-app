@@ -1,6 +1,6 @@
 const S = {
 en:{
- demo:"DEMO · nothing is sent · no money moves", place:"West Park, Florida",
+ demo:"DEMO · nothing is sent · no money moves", demoLive:"DEMO · Give opens the church's Pushpay page", giveLiveP:"Give to Celebration International Church through the church's own Pushpay page. Give once or set up recurring giving, and choose a fund such as Tithes or Building Funds.", giveLiveBtn:"Give on Pushpay", giveLiveNote:"Gifts go straight to the church through Pushpay. This app never sees or holds your payment details.", place:"West Park, Florida",
  next:"Next service", watchBtn:"▶ Watch", dirBtn:"Directions",
  verseK:"Verse for today",
  tPray:"Prayer", tPrayS:"Request or call the line", tGive:"Give", tGiveS:"Tithes and offerings",
@@ -66,7 +66,7 @@ en:{
  sermons:[["Faith that acts","Sunday worship"],["Carry one another","Sunday worship"],["The good neighbor","Sunday worship"]]
 },
 ht:{
- demo:"DEMO · anyen pa voye · pa gen lajan ki pase", place:"West Park, Florid",
+ demo:"DEMO · anyen pa voye · pa gen lajan ki pase", demoLive:"DEMO · Bay louvri paj Pushpay legliz la", giveLiveP:"Bay Celebration International Church sou paj Pushpay pa legliz la. Bay yon sèl fwa oswa chak semèn oswa chak mwa, epi chwazi yon fon tankou Dim oswa Fon Bilding.", giveLiveBtn:"Bay sou Pushpay", giveLiveNote:"Don yo ale dirèkteman bay legliz la atravè Pushpay. Aplikasyon sa a pa janm wè ni kenbe enfòmasyon peman ou.", place:"West Park, Florid",
  next:"Pwochen sèvis", watchBtn:"▶ Gade", dirBtn:"Direksyon",
  verseK:"Vèsè pou jodi a",
  tPray:"Lapriyè", tPrayS:"Demann oswa rele liy lan", tGive:"Bay", tGiveS:"Dim ak ofrann",
@@ -132,7 +132,7 @@ ht:{
  sermons:[["Lafwa ki aji","Sèvis dimanch"],["Pote chay youn lòt","Sèvis dimanch"],["Bon vwazen an","Sèvis dimanch"]]
 },
 es:{
- demo:"DEMO · no se envía nada · no se mueve dinero", place:"West Park, Florida",
+ demo:"DEMO · no se envía nada · no se mueve dinero", demoLive:"DEMO · Dar abre la página de Pushpay de la iglesia", giveLiveP:"Done a Celebration International Church por la propia página de Pushpay de la iglesia. Dé una vez o de forma recurrente, y elija un fondo como Diezmos o Fondo de Construcción.", giveLiveBtn:"Dar en Pushpay", giveLiveNote:"Las ofrendas van directo a la iglesia por Pushpay. Esta aplicación nunca ve ni guarda sus datos de pago.", place:"West Park, Florida",
  next:"Próximo servicio", watchBtn:"▶ Ver", dirBtn:"Cómo llegar",
  verseK:"Versículo de hoy",
  tPray:"Oración", tPrayS:"Pida oración o llame a la línea", tGive:"Dar", tGiveS:"Diezmos y ofrendas",

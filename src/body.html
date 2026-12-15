@@ -2,7 +2,7 @@
   <div class="side">
     <span class="tag">DEMO FOR REVIEW</span>
     <h1>Celebration International Church app, a working sample</h1>
-    <p>Everything on the phone can be tapped. Nothing is sent anywhere, and no money moves. What you type stays on this device.</p>
+    <p>Everything on the phone can be tapped. Nothing is sent anywhere. The Give button opens the church's own Pushpay page; the app itself never handles money. What you type stays on this device.</p>
     <ul>
       <li>Installs from a link, no app store needed</li>
       <li>Works offline after the first visit</li>
@@ -100,7 +100,12 @@
       <!-- GIVE -->
       <section class="view" id="v-give">
         <h2 data-t="giveH"></h2>
-        <div class="card">
+        <div class="card giveLive" hidden>
+          <p style="color:var(--ink)" data-t="giveLiveP"></p>
+          <button class="btn gold block" style="margin-top:16px" data-act="give" data-t="giveLiveBtn"></button>
+          <p class="note" data-t="giveLiveNote"></p>
+        </div>
+        <div class="card giveDemo">
           <label data-t="amount"></label>
           <div class="chips" id="amounts"></div>
           <label for="otherAmt" data-t="other"></label>
@@ -119,7 +124,7 @@
             <li><b data-t="ow2"></b><span class="addr"></span></li>
           </ul>
         </div>
-        <div class="card"><h3 data-t="histH"></h3><ul class="list" id="history"></ul></div>
+        <div class="card giveDemo"><h3 data-t="histH"></h3><ul class="list" id="history"></ul></div>
       </section>
 
       <!-- PRAY -->

@@ -66,10 +66,11 @@ function renderGive(){
   document.getElementById('giveBtn').textContent=`${T('giveBtnA')} $${amt||0} · ${T('freqs')[freqI]}`;
   const h=st.gifts||[]; document.getElementById('history').innerHTML = h.length? h.slice(-5).reverse().map(g=>`<li><b>$${esc(g.a)} · ${esc(T('funds')[g.f])}</b><span>${esc(g.d)}</span></li>`).join('') : `<li><span>${T('histNone')}</span></li>`;
 }
+const giveOn=()=>!!safeUrl(C.links.giving);
 function give(){
-  if(!amt) return;
   const u=safeUrl(C.links.giving);
   if(u){toast(T('giveGo')); window.open(u,'_blank','noopener'); return}
+  if(!amt) return;
   const g=st.gifts||[]; g.push({a:amt,f:fundI,d:new Date().toLocaleDateString()}); save('gifts',g);
   toast(T('giveToast').replace('{a}','$'+amt).replace('{f}',T('funds')[fundI])); renderGive();
 }
@@ -160,6 +161,9 @@ function renderChurch(){
   document.getElementById('readTaste').href=safeUrl(C.links.read_taste)||'#';
   document.querySelectorAll('.readOpt').forEach(e=>e.hidden=!readOn());
   document.querySelectorAll('.shareOpt').forEach(e=>e.hidden=!shareOn());
+  document.querySelectorAll('.giveLive').forEach(e=>e.hidden=!giveOn());
+  document.querySelectorAll('.giveDemo').forEach(e=>e.hidden=giveOn());
+  {const dm=document.querySelector('.demo[data-t]'); if(dm){dm.dataset.t=giveOn()?'demoLive':'demo'; dm.textContent=T(dm.dataset.t)}}
   {const ts=document.getElementById('trShow'); if(ts) ts.checked=!st.trOff}
   const pl=document.getElementById('pLang'); if(pl&&!pl.dataset.set){pl.value=LANGS.includes(lang)?lang:'en'}
   {const pn=document.getElementById('pNoteP'); if(pn){pn.dataset.t=shareOn()?'pShareNote':'pNote'; pn.textContent=T(pn.dataset.t)}}
