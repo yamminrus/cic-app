@@ -1,0 +1,186 @@
+
+const ADD = {
+ en:{instH:"Put the app on your phone", instIOS:"On iPhone: tap the Share button in Safari, then Add to Home Screen.",
+     instAnd:"Tap Install. The app opens from your home screen, even with no signal.", instBtn:"Install the app",
+     shareH:"Share the app", shareP:"Send the app link to family and friends.", shareBtn:"Share the link",
+     shareDone:"Link copied. Paste it into a text.", annK:"Announcement", months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+     foodNextL:"Next distribution", giveGo:"Opening the church's giving page..."},
+ ht:{instH:"Mete app la sou telefòn ou", instIOS:"Sou iPhone: peze bouton Pataje nan Safari, apre sa Add to Home Screen.",
+     instAnd:"Peze Enstale. App la ap louvri sou ekran ou, menm san siyal.", instBtn:"Enstale app la",
+     shareH:"Pataje app la", shareP:"Voye lyen app la bay fanmi ak zanmi.", shareBtn:"Pataje lyen an",
+     shareDone:"Lyen an kopye. Kole l nan yon tèks.", annK:"Anons", months:["Jan","Fev","Mas","Avr","Me","Jen","Jiy","Out","Sep","Okt","Nov","Des"],
+     foodNextL:"Pwochen distribisyon", giveGo:"N ap louvri paj pou bay legliz la..."}
+};
+for (const l of ['en','ht']) Object.assign(S[l], ADD[l]);
+
+let C = JSON.parse(document.getElementById('content-fallback').textContent);
+let st={}; try{st=JSON.parse(localStorage.getItem('cic_app')||'{}')}catch(e){st={}}
+function save(k,v){st[k]=v;try{localStorage.setItem('cic_app',JSON.stringify(st))}catch(e){}}
+let lang = st.lang||((navigator.language||'').startsWith('ht')?'ht':'en'), amt=25, fundI=0, freqI=0, whoI=0;
+const T=k=>S[lang][k];
+const L=o=>o[lang]??o.en;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tel=p=>'tel:+1'+String(p).replace(/\D/g,'');
+const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
+function hm(t){let [h,m]=t.split(':').map(Number);return `${h>12?h-12:(h||12)}:${String(m).padStart(2,'0')} ${h>=12?'PM':'AM'}`}
+function parseLocal(s){const [d,t]=s.split('T');const [y,mo,da]=d.split('-').map(Number);const [h,mi]=(t||'0:0').split(':').map(Number);return new Date(y,mo-1,da,h,mi)}
+function fmtDate(s){const d=parseLocal(s);return `${T('days')[d.getDay()]}, ${T('months')[d.getMonth()]} ${d.getDate()} · ${hm(d.getHours()+':'+d.getMinutes())}`}
+const sampleTag=o=>o.sample?`<span class="sample">${T('sample')}</span>`:'';
+
+function setLang(l){lang=l;save('lang',l);render()}
+function go(v){
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
+  document.getElementById('v-'+v).classList.add('on');
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));
+  const tabFor={events:'more',groups:'more',food:'more',kids:'more',grow:'more',connect:'more'}[v]||v;
+  const tb=document.getElementById('tb-'+tabFor); if(tb) tb.classList.add('on');
+  document.getElementById('scroll').scrollTop=0;
+  if(location.hash!=='#'+v) history.replaceState(null,'','#'+v);
+}
+let tt; function toast(h){const t=document.getElementById('toast');t.innerHTML=h;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3600)}
+function openLink(key,demoMsg){const u=safeUrl(C.links[key]); if(u) window.open(u,'_blank','noopener'); else toast(T(demoMsg))}
+
+function chips(id,arr,sel,fn){
+  const el=document.getElementById(id); el.innerHTML='';
+  arr.forEach((a,i)=>{const b=document.createElement('button');b.className='chip'+(i===sel?' on':'');b.textContent=a;b.onclick=()=>fn(i);el.appendChild(b)});
+}
+function toggleChip(id){return i=>document.getElementById(id).children[i].classList.toggle('on')}
+function pickAmt(v,typed){amt=parseFloat(v)||0; if(!typed) document.getElementById('otherAmt').value=''; renderGive()}
+function renderGive(){
+  const el=document.getElementById('amounts'); el.innerHTML='';
+  [10,25,50,100,250].forEach(a=>{const b=document.createElement('button');b.className='chip'+(a===amt?' on':'');b.textContent='$'+a;b.onclick=()=>pickAmt(a);el.appendChild(b)});
+  const f=document.getElementById('fund'); f.innerHTML=T('funds').map((x,i)=>`<option value="${i}"${i===fundI?' selected':''}>${esc(x)}</option>`).join('');
+  f.onchange=()=>{fundI=+f.value;renderGive()};
+  chips('freqs',T('freqs'),freqI,i=>{freqI=i;renderGive()});
+  document.getElementById('giveBtn').textContent=`${T('giveBtnA')} $${amt||0} · ${T('freqs')[freqI]}`;
+  const h=st.gifts||[]; document.getElementById('history').innerHTML = h.length? h.slice(-5).reverse().map(g=>`<li><b>$${esc(g.a)} · ${esc(T('funds')[g.f])}</b><span>${esc(g.d)}</span></li>`).join('') : `<li><span>${T('histNone')}</span></li>`;
+}
+function give(){
+  if(!amt) return;
+  const u=safeUrl(C.links.giving);
+  if(u){toast(T('giveGo')); window.open(u,'_blank','noopener'); return}
+  const g=st.gifts||[]; g.push({a:amt,f:fundI,d:new Date().toLocaleDateString()}); save('gifts',g);
+  toast(T('giveToast').replace('{a}','$'+amt).replace('{f}',T('funds')[fundI])); renderGive();
+}
+
+const seedWall=[{n:"Marie",t:"Healing for my mother after her surgery.",c:7},{n:"Jean",t:"Mwen bezwen travay. Priye pou mwen.",c:12},{n:"Guest",t:"Thank you God for a safe trip home.",c:4}];
+const wallData=()=>st.wall||seedWall.map(x=>({...x}));
+function renderWall(){
+  document.getElementById('wall').innerHTML=wallData().map((p,i)=>`<div class="card pray"><small>${esc(p.n)}</small><p style="color:var(--ink)">${esc(p.t)}</p><div class="row"><small>${T('prayedN').replace('{n}',p.c)}</small><button class="btn ghost" style="min-height:40px" onclick="prayed(${i})">🙏 ${T('prayed')}</button></div></div>`).join('');
+}
+function prayed(i){const w=wallData();w[i].c++;save('wall',w);renderWall()}
+function whoPick(i){whoI=i;chips('pWho',T('who'),whoI,whoPick)}
+function addPrayer(){
+  const t=document.getElementById('pText').value.trim(); if(!t){toast(T('pEmpty'));return}
+  const n=document.getElementById('pName').value.trim()||'Guest';
+  if(whoI===1){const w=wallData();w.unshift({n,t,c:0});save('wall',w);renderWall();toast(T('pThanks'))}
+  else toast(T('pPrivate'));
+  document.getElementById('pText').value='';
+}
+function upcoming(){const now=new Date(Date.now()-6*36e5);return C.events.map((e,i)=>({...e,i})).filter(e=>parseLocal(e.start)>now).sort((a,b)=>parseLocal(a.start)-parseLocal(b.start))}
+function renderEvents(){
+  const ev=upcoming();
+  document.getElementById('events').innerHTML=ev.map(e=>{const d=parseLocal(e.start);
+   return `<div class="card ev"><div class="date"><b>${d.getDate()}</b><span>${T('months')[d.getMonth()]}</span></div><div style="flex:1"><h3>${esc(L(e))}${sampleTag(e)}</h3><p>${esc(fmtDate(e.start))}</p><button class="btn ghost" style="margin-top:8px;min-height:40px" onclick="ics(${e.i})">${T('addCal')}</button></div></div>`}).join('');
+}
+function ics(i){
+  const e=C.events[i]; const d=parseLocal(e.start); const p=n=>String(n).padStart(2,'0');
+  const dt=`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`;
+  const clean=s=>String(s).replace(/[\\;,]/g,m=>'\\'+m).replace(/\r?\n/g,' ');
+  const body=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//CIC app//EN\r\nBEGIN:VEVENT\r\nUID:cic-${i}-${dt}@cic\r\nDTSTAMP:${dt}\r\nDTSTART;TZID=America/New_York:${dt}\r\nDURATION:PT${e.hours||2}H\r\nSUMMARY:${clean(L(e))}\r\nLOCATION:${clean(C.church.address)}\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}));a.download='cic-event.ics';a.click();
+}
+function renderGroups(){
+  document.getElementById('groups').innerHTML=C.groups.map(g=>`<div class="card"><h3>${esc(L(g))}</h3><p>${esc(lang==='ht'?g.d_ht:g.d_en)}</p><button class="btn ghost" style="margin-top:10px;min-height:40px" onclick="toast(T('joined'))">${T('join')}</button></div>`).join('');
+}
+function renderSermons(){
+  document.getElementById('sermons').innerHTML=C.sermons.map((s,i)=>`<li><b>▶ ${esc(L(s))}${sampleTag(s)}</b><span><button class="btn ghost" style="min-height:36px;padding:0 12px" onclick="playSermon(${i})">${T('liveBtn').split(' ')[0]}</button></span></li>`).join('');
+}
+function playSermon(i){const u=safeUrl(C.sermons[i].url); if(u) window.open(u,'_blank','noopener'); else toast(T('sermonNote'))}
+function renderChurch(){
+  const c=C.church;
+  document.getElementById('cShort').textContent=c.short;
+  document.getElementById('cPlace').textContent=lang==='ht'?c.place_ht:c.place_en;
+  document.getElementById('mapsLink').href=safeUrl(c.maps_url)||'#';
+  document.querySelectorAll('.addr').forEach(e=>e.textContent=c.address);
+  const o=document.getElementById('officeTel'); o.textContent=c.office_phone; o.href=tel(c.office_phone);
+  document.querySelectorAll('.plPhone').forEach(e=>e.textContent=C.prayer_line.phone);
+  document.querySelectorAll('.plTel').forEach(e=>e.href=tel(C.prayer_line.phone));
+  document.getElementById('plSched').textContent=L(C.prayer_line);
+  document.getElementById('leaders').innerHTML=C.leaders.map(x=>`<li><b>${esc(x.name)}</b><span>${esc(L(x))}</span></li>`).join('');
+  document.getElementById('affil').textContent=lang==='ht'?c.affiliation_ht:c.affiliation_en;
+  document.getElementById('sundayList').innerHTML=C.sunday.map(x=>`<li><b>${esc(L(x))}</b><span>${hm(x.time)}</span></li>`).join('')+`<li><b>${T('w5')}</b><span>${T('w5s')}</span></li>`;
+  document.getElementById('readTaste').href=safeUrl(C.links.read_taste)||'#';
+  document.getElementById('readFull').href=safeUrl(C.links.read_full)||'#';
+  const f=C.food_next; document.getElementById('foodNext').innerHTML= f? `${T('foodNextL')}: ${esc(fmtDate(f.start))}${sampleTag(f)}`:'';
+  document.getElementById('annBox').innerHTML=(C.announcements||[]).map(a=>`<div class="card ann"><div class="kicker" style="color:var(--navy)">${T('annK')}${sampleTag(a)}</div><p style="color:var(--ink);margin-top:4px">${esc(L(a))}</p></div>`).join('');
+}
+function shareNotes(){const v=document.getElementById('notes').value; if(navigator.clipboard) navigator.clipboard.writeText(v).catch(()=>{}); toast(T('shared'))}
+function shareApp(){
+  const url=location.href.split('#')[0];
+  if(navigator.share) navigator.share({title:C.church.name,url}).catch(()=>{});
+  else {if(navigator.clipboard) navigator.clipboard.writeText(url).catch(()=>{}); toast(T('shareDone'))}
+}
+
+/* next worship service, computed in Eastern time */
+function nowET(){return new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}))}
+function tick(){
+  const n=nowET(); const svc=C.sunday.filter(x=>x.worship); let best=null;
+  for(let add=0;add<8 && !best;add++){
+    const d=new Date(n); d.setDate(n.getDate()+add);
+    if(d.getDay()!==0) continue;
+    for(const x of svc){const [h,m]=x.time.split(':').map(Number);const s=new Date(d);s.setHours(h,m,0,0);const end=new Date(s.getTime()+75*60000);
+      if(end>n){best={s,x,live:s<=n};break}}
+  }
+  if(!best) return;
+  document.getElementById('countdown').textContent= best.live? T('now') : (()=>{let ms=best.s-n;const D=Math.floor(ms/864e5);ms-=D*864e5;const H=Math.floor(ms/36e5);ms-=H*36e5;const M=Math.floor(ms/6e4);return (D?D+T('d')+' ':'')+H+T('h')+' '+M+T('m')})();
+  document.getElementById('nextLabel').textContent=`${L(best.x)} · ${T('days')[best.s.getDay()]} ${hm(best.x.time)}`;
+  document.getElementById('liveState').textContent= best.live? T('liveOn'):T('liveOff');
+}
+function renderQR(){
+  let seed=412; const q=document.getElementById('qr'); q.innerHTML='';
+  for(let r=0;r<21;r++)for(let c=0;c<21;c++){
+    const fin=(r<7&&c<7)||(r<7&&c>13)||(r>13&&c<7);
+    let on; if(fin){const rr=r%14,cc=c%14;const a=rr>6?rr-14:rr,b=cc>6?cc-14:cc;const x=Math.max(Math.abs(a-3),Math.abs(b-3));on=x!==2&&x<=3}
+    else{seed=(seed*1103515245+12345)&0x7fffffff;on=(seed>>16)&1}
+    const d=document.createElement('div');d.style.background=on?'#0F2233':'#fff';q.appendChild(d)}
+}
+
+/* install */
+let deferred=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+function renderInstall(){
+  const card=document.getElementById('installCard');
+  if(standalone() || st.instDismissed){card.hidden=true;return}
+  if(deferred){card.hidden=false;document.getElementById('instP').textContent=T('instAnd');document.getElementById('instBtn').hidden=false}
+  else if(isIOS){card.hidden=false;document.getElementById('instP').textContent=T('instIOS');document.getElementById('instBtn').hidden=true}
+  else card.hidden=true;
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;renderInstall()});
+async function doInstall(){if(!deferred)return;deferred.prompt();const r=await deferred.userChoice.catch(()=>null);deferred=null;if(r&&r.outcome==='accepted')save('instDismissed',true);renderInstall()}
+
+function render(){
+  document.documentElement.lang = lang==='ht'?'ht':'en';
+  document.getElementById('lEN').classList.toggle('on',lang==='en');
+  document.getElementById('lHT').classList.toggle('on',lang==='ht');
+  document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=T(el.dataset.t)});
+  document.querySelectorAll('[data-ph]').forEach(el=>{el.placeholder=T(el.dataset.ph)});
+  const v=VERSES[nowET().getDay()]; document.getElementById('verse').textContent='"'+v[0]+'"'; document.getElementById('verseRef').textContent=v[1];
+  renderChurch(); renderGive(); renderWall(); renderEvents(); renderGroups(); renderSermons(); renderInstall();
+  chips('pWho',T('who'),whoI,whoPick);
+  chips('volRoles',T('vol'),-1,toggleChip('volRoles'));
+  chips('cWant',T('want'),-1,toggleChip('cWant'));
+  tick();
+}
+
+document.getElementById('notes').value=st.notes||'';
+render(); renderQR(); setInterval(tick,30000);
+const start=(location.hash||'').slice(1); if(start && document.getElementById('v-'+start)) go(start);
+addEventListener('hashchange',()=>{const v=location.hash.slice(1); if(v && document.getElementById('v-'+v)) go(v)});
+
+/* live content: fetch the latest content.json when served over http(s) */
+if(location.protocol.startsWith('http')){
+  fetch('content.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.church){C=j;render()}}).catch(()=>{});
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+}

@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00263F">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="The Celebration International Church app: service times, livestream, giving, prayer, events and food distribution, in English and Kreyòl.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CIC">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Celebration International Church</title>
+<style>
+:root{
+  --navy:#00263F; --navy2:#0A3A5C; --gold:#C9A227; --gold2:#E8C766; --goldsoft:#FFF8E1;
+  --bg:#F2F5F7; --card:#FFFFFF; --ink:#0F2233; --muted:#55677A; --line:#DCE6EC; --ok:#1E7A4C;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#cfd8de;color:var(--ink);font-size:16px;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+a{color:inherit}
+.stage{min-height:100%;display:flex;align-items:center;justify-content:center;gap:40px;padding:24px;flex-wrap:wrap}
+.side{max-width:340px;color:var(--ink)}
+.side h1{font-family:Georgia,serif;font-size:28px;line-height:1.15;margin-bottom:10px}
+.side p{color:#33475b;margin-bottom:10px;font-size:16px}
+.side ul{margin:0 0 10px 18px;color:#33475b;font-size:16px}
+.tag{display:inline-block;background:var(--navy);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:4px 10px;margin-bottom:12px;letter-spacing:.04em}
+.phone{width:390px;height:820px;background:var(--bg);border-radius:46px;border:12px solid #0b1620;box-shadow:0 30px 80px rgba(0,30,50,.35);overflow:hidden;position:relative;display:flex;flex-direction:column}
+@media(max-width:520px){
+  body{background:var(--bg)}
+  .stage{padding:0;display:block}
+  .side{display:none}
+  .phone{width:100%;height:100dvh;border:0;border-radius:0;box-shadow:none}
+}
+.demo{background:var(--gold);color:var(--navy);font-size:13px;font-weight:700;text-align:center;padding:6px 10px}
+.top{background:var(--navy);color:#fff;padding:14px 18px 16px;display:flex;align-items:center;gap:12px}
+.mark{width:40px;height:40px;border-radius:12px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:20px;flex:none}
+.top b{display:block;font-family:Georgia,serif;font-size:17px;line-height:1.15}
+.top small{font-size:13px;opacity:.85}
+.lang{margin-left:auto;display:flex;border:1px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden;flex:none}
+.lang button{padding:0 12px;min-height:36px;font-size:14px;font-weight:700;color:#fff}
+.lang button.on{background:var(--gold);color:var(--navy)}
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 16px 24px}
+.view{display:none}.view.on{display:block}
+h2{font-family:Georgia,serif;font-size:24px;line-height:1.15;margin:4px 0 12px}
+h3{font-size:17px;margin-bottom:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.card p{color:var(--muted);font-size:16px}
+.hero{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border:0}
+.hero p{color:rgba(255,255,255,.9)}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}
+.count{font-family:Georgia,serif;font-size:30px;margin:6px 0 2px}
+.row{display:flex;gap:10px;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:0 16px;font-weight:700;text-decoration:none;min-height:46px}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.ghost{border:1.5px solid var(--line);background:#fff;color:var(--navy)}
+.btn.block{width:100%}
+.tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:92px}
+.tile b{font-size:16px}.tile span{font-size:14px;color:var(--muted)}
+.tile i{font-style:normal;font-size:22px}
+.list{list-style:none}
+.list li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.list li:last-child{border-bottom:0}
+.list li span{color:var(--muted);text-align:right}
+label{display:block;font-size:14px;font-weight:700;margin:10px 0 6px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:16px}
+textarea{min-height:96px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:0 16px;font-weight:700;min-height:44px}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.note{font-size:14px;color:var(--muted);background:var(--goldsoft);border-radius:12px;padding:10px 12px;margin-top:10px}
+.pray{border-left:4px solid var(--gold)}
+.pray small{color:var(--muted);font-size:14px}
+.pray .row{justify-content:space-between;margin-top:8px}
+.read{background:linear-gradient(160deg,#fff,var(--goldsoft));border:1.5px solid var(--gold)}
+.ev{display:flex;gap:12px;align-items:flex-start}
+.date{background:var(--navy);color:#fff;border-radius:14px;padding:8px 0;width:58px;text-align:center;flex:none}
+.date b{display:block;font-family:Georgia,serif;font-size:22px;line-height:1}
+.date span{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.sample{display:inline-block;font-size:12px;font-weight:800;color:#8a6d00;background:var(--goldsoft);border-radius:6px;padding:1px 6px;margin-left:6px}
+.qr{width:180px;height:180px;margin:12px auto;display:grid;grid-template-columns:repeat(21,1fr);border:8px solid #fff;outline:1px solid var(--line)}
+.qr div{aspect-ratio:1}
+.back{color:var(--navy);font-weight:700;padding:0;margin-bottom:6px;min-height:36px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:700;color:var(--muted);min-height:52px}
+.tabs button i{font-style:normal;font-size:21px;line-height:1}
+.tabs button.on{color:var(--navy)}
+.tabs button.on i{transform:scale(1.1)}
+.toast{position:absolute;left:14px;right:14px;top:58px;background:#0b1620;color:#fff;border-radius:16px;padding:12px 14px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.3);transform:translateY(-140%);transition:transform .3s;z-index:9}
+.toast{visibility:hidden}.toast.show{transform:none;visibility:visible}
+.toast b{color:var(--gold2)}
+.verse{font-family:Georgia,serif;font-size:18px;line-height:1.5;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+
+@media (display-mode: standalone){.stage{padding:0;display:block}.side{display:none}.phone{width:100%;height:100dvh;border:0;border-radius:0;box-shadow:none}.demo{padding-top:calc(6px + env(safe-area-inset-top))}}
+.install{background:var(--navy);color:#fff;border:0}
+.install p{color:rgba(255,255,255,.9)}
+.ann{border-left:4px solid var(--navy)}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="side">
+    <span class="tag">DEMO FOR REVIEW</span>
+    <h1>Celebration International Church app, a working sample</h1>
+    <p>Everything on the phone can be tapped. Nothing is sent anywhere, and no money moves. What you type stays on this device.</p>
+    <ul>
+      <li>Installs from a link, no app store needed</li>
+      <li>Works offline after the first visit</li>
+      <li>English and Kreyòl in one tap</li>
+      <li>Giving, prayer wall, prayer line</li>
+      <li>Events, groups, food distribution</li>
+      <li>Grow: The Read, from Zealous Mirror</li>
+    </ul>
+    <p>The church office updates times, events and links in one file, content.json, with no coding.</p>
+    <p>Prepared by Zealous Mirror Inc. for Pastor Israel Francois. Kreyòl wording to be checked by a native speaker before anything goes live.</p>
+  </div>
+
+  <div class="phone" id="phone">
+    <div class="demo" data-t="demo"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <header class="top">
+      <div class="mark">✝</div>
+      <div><b id="cShort"></b><small id="cPlace"></small></div>
+      <div class="lang" role="group" aria-label="Language">
+        <button id="lEN" class="on" onclick="setLang('en')">EN</button>
+        <button id="lHT" onclick="setLang('ht')">KR</button>
+      </div>
+    </header>
+
+    <div class="scroll" id="scroll">
+
+      <!-- HOME -->
+      <section class="view on" id="v-home">
+        <div class="card hero">
+          <div class="kicker" data-t="next"></div>
+          <div class="count" id="countdown">...</div>
+          <p id="nextLabel"></p>
+          <div class="row" style="margin-top:12px">
+            <button class="btn gold" onclick="go('watch')" data-t="watchBtn"></button>
+            <a class="btn ghost" id="mapsLink" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)" target="_blank" rel="noopener" data-t="dirBtn"></a>
+          </div>
+        </div>
+
+        <div id="annBox"></div>
+
+        <div class="card install" id="installCard" hidden>
+          <h3 style="color:#fff" data-t="instH"></h3>
+          <p id="instP"></p>
+          <button class="btn gold block" style="margin-top:12px" id="instBtn" onclick="doInstall()" data-t="instBtn" hidden></button>
+        </div>
+
+        <div class="card">
+          <div class="kicker" style="color:#8a6d00" data-t="verseK"></div>
+          <p class="verse" id="verse"></p>
+          <p id="verseRef" style="margin-top:6px;font-size:14px"></p>
+        </div>
+
+        <div class="grid2" style="margin-bottom:14px">
+          <button class="tile" onclick="go('pray')"><i>🙏</i><b data-t="tPray"></b><span data-t="tPrayS"></span></button>
+          <button class="tile" onclick="go('give')"><i>💛</i><b data-t="tGive"></b><span data-t="tGiveS"></span></button>
+          <button class="tile" onclick="go('events')"><i>📅</i><b data-t="tEvents"></b><span data-t="tEventsS"></span></button>
+          <button class="tile" onclick="go('food')"><i>🥫</i><b data-t="tFood"></b><span data-t="tFoodS"></span></button>
+        </div>
+
+        <div class="card read">
+          <div class="kicker" style="color:#8a6d00" data-t="growK"></div>
+          <h3 data-t="readH"></h3>
+          <p data-t="readP"></p>
+          <button class="btn navy block" style="margin-top:12px" onclick="go('grow')" data-t="readBtn"></button>
+        </div>
+
+        <div class="card">
+          <h3 data-t="weekH"></h3>
+          <ul class="list" id="sundayList"></ul>
+        </div>
+      </section>
+
+      <!-- WATCH -->
+      <section class="view" id="v-watch">
+        <h2 data-t="watchH"></h2>
+        <div class="card hero">
+          <div class="kicker" data-t="liveK"></div>
+          <h3 style="color:#fff;margin-top:4px" id="liveState"></h3>
+          <p data-t="liveP"></p>
+          <button class="btn gold block" style="margin-top:12px" onclick="openLink('livestream','liveToast')" data-t="liveBtn"></button>
+        </div>
+        <div class="card">
+          <h3 data-t="recentH"></h3>
+          <ul class="list" id="sermons"></ul>
+        </div>
+        <div class="card">
+          <h3 data-t="notesH"></h3>
+          <p data-t="notesP"></p>
+          <textarea id="notes" data-ph="notesPh" oninput="save('notes',this.value)"></textarea>
+          <button class="btn ghost block" style="margin-top:10px" onclick="shareNotes()" data-t="notesShare"></button>
+        </div>
+      </section>
+
+      <!-- GIVE -->
+      <section class="view" id="v-give">
+        <h2 data-t="giveH"></h2>
+        <div class="card">
+          <label data-t="amount"></label>
+          <div class="chips" id="amounts"></div>
+          <label for="otherAmt" data-t="other"></label>
+          <input id="otherAmt" inputmode="decimal" placeholder="$" oninput="pickAmt(this.value,true)">
+          <label for="fund" data-t="fund"></label>
+          <select id="fund"></select>
+          <label data-t="freq"></label>
+          <div class="chips" id="freqs"></div>
+          <button class="btn gold block" style="margin-top:16px" onclick="give()" id="giveBtn"></button>
+          <p class="note" data-t="giveNote"></p>
+        </div>
+        <div class="card">
+          <h3 data-t="otherWays"></h3>
+          <ul class="list">
+            <li><b data-t="ow1"></b><span data-t="ow1s"></span></li>
+            <li><b data-t="ow2"></b><span class="addr"></span></li>
+          </ul>
+        </div>
+        <div class="card"><h3 data-t="histH"></h3><ul class="list" id="history"></ul></div>
+      </section>
+
+      <!-- PRAY -->
+      <section class="view" id="v-pray">
+        <h2 data-t="prayH"></h2>
+        <div class="card hero">
+          <div class="kicker" data-t="lineK"></div>
+          <h3 style="color:#fff;margin-top:4px" class="plPhone"></h3>
+          <p id="plSched"></p>
+          <a class="btn gold block plTel" style="margin-top:12px" data-t="callBtn"></a>
+        </div>
+        <div class="card">
+          <h3 data-t="reqH"></h3>
+          <label for="pName" data-t="pName"></label>
+          <input id="pName" data-ph="pNamePh">
+          <label for="pText" data-t="pText"></label>
+          <textarea id="pText" data-ph="pTextPh"></textarea>
+          <label data-t="pWho"></label>
+          <div class="chips" id="pWho"></div>
+          <button class="btn navy block" style="margin-top:14px" onclick="addPrayer()" data-t="pSend"></button>
+          <p class="note" data-t="pNote"></p>
+        </div>
+        <h3 style="margin:4px 0 10px" data-t="wallH"></h3>
+        <div id="wall"></div>
+      </section>
+
+      <!-- MORE -->
+      <section class="view" id="v-more">
+        <h2 data-t="moreH"></h2>
+        <div class="grid2">
+          <button class="tile" onclick="go('events')"><i>📅</i><b data-t="tEvents"></b><span data-t="tEventsS"></span></button>
+          <button class="tile" onclick="go('groups')"><i>👥</i><b data-t="tGroups"></b><span data-t="tGroupsS"></span></button>
+          <button class="tile" onclick="go('food')"><i>🥫</i><b data-t="tFood"></b><span data-t="tFoodS"></span></button>
+          <button class="tile" onclick="go('kids')"><i>🧒</i><b data-t="tKids"></b><span data-t="tKidsS"></span></button>
+          <button class="tile" onclick="go('grow')"><i>🌱</i><b data-t="tGrow"></b><span data-t="tGrowS"></span></button>
+          <button class="tile" onclick="go('connect')"><i>👋</i><b data-t="tNew"></b><span data-t="tNewS"></span></button>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <h3 data-t="contactH"></h3>
+          <ul class="list">
+            <li><b data-t="office"></b><a id="officeTel"></a></li>
+            <li><b data-t="pLine"></b><a class="plTel plPhone"></a></li>
+            <li><b data-t="addr"></b><span class="addr"></span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 data-t="leadH"></h3>
+          <ul class="list" id="leaders"></ul>
+          <p style="margin-top:8px;font-size:14px" id="affil"></p>
+        </div>
+        <div class="card">
+          <h3 data-t="notifH"></h3>
+          <p data-t="notifP"></p>
+          <button class="btn ghost block" style="margin-top:10px" onclick="toast(T('notifSample'))" data-t="notifBtn"></button>
+        </div>
+        <div class="card">
+          <h3 data-t="shareH"></h3>
+          <p data-t="shareP"></p>
+          <button class="btn ghost block" style="margin-top:10px" onclick="shareApp()" data-t="shareBtn"></button>
+        </div>
+      </section>
+
+      <section class="view" id="v-events">
+        <button class="back" onclick="go('more')" data-t="back"></button>
+        <h2 data-t="tEvents"></h2>
+        <div id="events"></div>
+      </section>
+
+      <section class="view" id="v-groups">
+        <button class="back" onclick="go('more')" data-t="back"></button>
+        <h2 data-t="tGroups"></h2>
+        <div id="groups"></div>
+      </section>
+
+      <section class="view" id="v-food">
+        <button class="back" onclick="go('more')" data-t="back"></button>
+        <h2 data-t="foodH"></h2>
+        <div class="card hero">
+          <div class="kicker" data-t="foodK"></div>
+          <h3 style="color:#fff;margin-top:4px" id="foodNext"></h3>
+          <p data-t="foodP"></p>
+        </div>
+        <div class="card">
+          <h3 data-t="foodNeedH"></h3>
+          <label for="fHouse" data-t="fHouse"></label>
+          <select id="fHouse"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select>
+          <button class="btn navy block" style="margin-top:12px" onclick="toast(T('foodToast'))" data-t="foodNeedBtn"></button>
+        </div>
+        <div class="card">
+          <h3 data-t="volH"></h3>
+          <p data-t="volP"></p>
+          <div class="chips" id="volRoles" style="margin-top:10px"></div>
+          <button class="btn gold block" style="margin-top:12px" onclick="toast(T('volToast'))" data-t="volBtn"></button>
+        </div>
+      </section>
+
+      <section class="view" id="v-kids">
+        <button class="back" onclick="go('more')" data-t="back"></button>
+        <h2 data-t="kidsH"></h2>
+        <div class="card" style="text-align:center">
+          <p data-t="kidsP"></p>
+          <div class="qr" id="qr" aria-label="Sample check-in code"></div>
+          <b>CIC-0412</b>
+          <p style="font-size:14px;margin-top:6px" data-t="kidsCode"></p>
+        </div>
+        <p class="note" data-t="kidsNote"></p>
+      </section>
+
+      <section class="view" id="v-grow">
+        <button class="back" onclick="go('more')" data-t="back"></button>
+        <h2 data-t="growH"></h2>
+        <div class="card read">
+          <div class="kicker" style="color:#8a6d00">The Read · Zealous Mirror</div>
+          <h3 style="margin-top:4px" data-t="growH2"></h3>
+          <p data-t="growP1"></p>
+          <ul class="list" style="margin-top:8px">
+            <li><b data-t="g1"></b><span data-t="g1s"></span></li>
+            <li><b data-t="g2"></b><span data-t="g2s"></span></li>
+            <li><b data-t="g3"></b><span data-t="g3s"></span></li>
+          </ul>
+          <a class="btn navy block" style="margin-top:12px" target="_blank" rel="noopener" id="readTaste" data-t="tasteBtn"></a>
+          <a class="btn ghost block" style="margin-top:8px" target="_blank" rel="noopener" id="readFull" data-t="fullBtn"></a>
+          <p class="note" data-t="growNote"></p>
+        </div>
+        <div class="card">
+          <h3 data-t="groupReadH"></h3>
+          <p data-t="groupReadP"></p>
+        </div>
+      </section>
+
+      <section class="view" id="v-connect">
+        <button class="back" onclick="go('more')" data-t="back"></button>
+        <h2 data-t="newH"></h2>
+        <div class="card">
+          <p data-t="newP"></p>
+          <label for="cName" data-t="pName"></label><input id="cName">
+          <label for="cPhone" data-t="cPhone"></label><input id="cPhone" inputmode="tel">
+          <label data-t="cWant"></label>
+          <div class="chips" id="cWant"></div>
+          <button class="btn gold block" style="margin-top:14px" onclick="toast(T('newToast'))" data-t="cSend"></button>
+        </div>
+      </section>
+    </div>
+
+    <nav class="tabs" aria-label="App">
+      <button class="on" id="tb-home" onclick="go('home')"><i>⌂</i><span data-t="nHome"></span></button>
+      <button id="tb-watch" onclick="go('watch')"><i>▶</i><span data-t="nWatch"></span></button>
+      <button id="tb-give" onclick="go('give')"><i>♥</i><span data-t="nGive"></span></button>
+      <button id="tb-pray" onclick="go('pray')"><i>✦</i><span data-t="nPray"></span></button>
+      <button id="tb-more" onclick="go('more')"><i>☰</i><span data-t="nMore"></span></button>
+    </nav>
+  </div>
+</div>
+
+<script id="content-fallback" type="application/json">{"_readme": "The church office edits this file to update the app. Times are Eastern. Leave a link empty (\"\") until the church has it; the app then shows a demo message. Set sample to false once an item is real.", "church": {"name": "Celebration International Church", "short": "Celebration International", "place_en": "West Park, Florida", "place_ht": "West Park, Florid", "address": "3210 SW 59 Ter, West Park, FL 33023", "maps_url": "https://maps.apple.com/?q=3210+SW+59+Ter,+West+Park,+FL+33023", "office_phone": "(954) 446-7533", "affiliation_en": "Affiliated with the SBC and the Florida Baptist Convention.", "affiliation_ht": "Afilye ak SBC ak Florida Baptist Convention."}, "links": {"livestream": "", "giving": "", "read_taste": "https://zealousmirror.com/read/taste?ref=cic_app", "read_full": "https://zealousmirror.com/read?ref=cic_app"}, "sunday": [{"time": "10:30", "en": "Creole Connect and Sunday School", "ht": "Creole Connect ak Lekòl Dimanch"}, {"time": "11:00", "en": "English worship", "ht": "Sèvis an Anglè", "worship": true}, {"time": "11:30", "en": "English small group study", "ht": "Ti gwoup etid an Anglè"}, {"time": "12:00", "en": "Creole worship", "ht": "Sèvis an Kreyòl", "worship": true}], "prayer_line": {"phone": "(205) 825-9756", "en": "Creole daily at 5:30 AM and 9:45 PM. English Thursdays at 9:00 PM.", "ht": "Kreyòl chak jou a 5:30 AM ak 9:45 PM. Anglè jedi a 9:00 PM."}, "leaders": [{"name": "Pastor Israel Francois", "en": "Senior Pastor and Founder", "ht": "Pastè Prensipal ak Fondatè"}, {"name": "Eddy Bien Aime", "en": "Associate Pastor of Education", "ht": "Pastè Asosye pou Edikasyon"}, {"name": "Saul Ernest", "en": "Administrator", "ht": "Administratè"}], "events": [{"start": "2026-12-31T22:00", "hours": 2, "en": "Watch night service", "ht": "Sèvis Watch Night", "sample": true}, {"start": "2027-01-09T09:00", "hours": 3, "en": "Community food distribution", "ht": "Distribisyon manje nan kominote a", "sample": true}, {"start": "2027-01-16T08:00", "hours": 2, "en": "Men's ministry breakfast", "ht": "Dejene ministè gason yo", "sample": true}, {"start": "2027-01-23T18:00", "hours": 2, "en": "Sisters of Integrity gathering", "ht": "Rankont Sisters of Integrity", "sample": true}], "food_next": {"start": "2027-01-09T09:00", "sample": true}, "groups": [{"en": "Connect Small Groups", "ht": "Connect Small Groups", "d_en": "Sundays 10:30 AM Creole, 11:30 AM English", "d_ht": "Dimanch 10:30 AM Kreyòl, 11:30 AM Anglè"}, {"en": "Discipleship and Bible Study", "ht": "Disip ak Etid Biblik", "d_en": "Wednesday home Bible studies in Broward", "d_ht": "Etid biblik lakay mèkredi nan Broward"}, {"en": "Men's Ministry", "ht": "Ministè Gason", "d_en": "Ages 13 and up", "d_ht": "13 an oswa plis"}, {"en": "CIC Sisters of Integrity", "ht": "CIC Sisters of Integrity", "d_en": "Women's ministry", "d_ht": "Ministè fanm"}, {"en": "Fellowship Ministry", "ht": "Ministè Fratènite", "d_en": "Meals and gatherings", "d_ht": "Repa ak rankont"}, {"en": "Prayer Line and Intercession", "ht": "Liy Lapriyè ak Entèsesyon", "d_en": "Join the intercessors", "d_ht": "Vin jwenn entèsesè yo"}], "sermons": [{"en": "Faith that acts", "ht": "Lafwa ki aji", "url": "", "sample": true}, {"en": "Carry one another", "ht": "Pote chay youn lòt", "url": "", "sample": true}, {"en": "The good neighbor", "ht": "Bon vwazen an", "url": "", "sample": true}], "announcements": [{"en": "Welcome to the new church app. Tell us what you would like to see in it.", "ht": "Byenvini nan nouvo app legliz la. Di nou sa ou ta renmen wè ladan l.", "sample": true}]}</script>
+<script>
+const S = {
+en:{
+ demo:"DEMO · nothing is sent · no money moves", place:"West Park, Florida",
+ next:"Next service", watchBtn:"▶ Watch", dirBtn:"Directions",
+ verseK:"Verse for today",
+ tPray:"Prayer", tPrayS:"Request or call the line", tGive:"Give", tGiveS:"Tithes and offerings",
+ tEvents:"Events", tEventsS:"What is coming up", tFood:"Food", tFoodS:"Get help or serve",
+ tGroups:"Groups", tGroupsS:"Ministries and Bible study", tKids:"Kids check-in", tKidsS:"Fast, safe pickup",
+ tGrow:"Grow", tGrowS:"The Read", tNew:"I'm new", tNewS:"Say hello",
+ growK:"Grow this week", readH:"Practice what you hear on Sunday",
+ readP:"The Read is a short set of real situations. It shows how you tend to act when it costs something, and gives one practice for the week.",
+ readBtn:"Learn about The Read",
+ weekH:"This Sunday", w1:"Creole Connect and Sunday School", w2:"English worship", w3:"English small group study", w4:"Creole worship",
+ w5:"Prayer line", w5s:"Daily, see Prayer",
+ watchH:"Watch and listen", liveK:"Livestream", liveP:"Sunday worship streams here when the church is live.",
+ liveBtn:"Open the livestream", liveToast:"In the real app this opens the church's YouTube or Facebook live page.",
+ liveOn:"We are live now", liveOff:"Next live: Sunday 11:00 AM",
+ recentH:"Recent messages", sermonNote:"Sample titles. The church adds each Sunday's message from its own recordings.",
+ notesH:"My sermon notes", notesP:"Notes stay on your phone.", notesPh:"Type what stood out to you...", notesShare:"Share my notes",
+ shared:"Notes copied. Paste them into a text or email.",
+ giveH:"Give", amount:"Amount", other:"Other amount", fund:"Give to", freq:"How often",
+ funds:["Tithe","Offering","Food distribution","Building fund","Missions"],
+ freqs:["One time","Weekly","Monthly"],
+ giveBtnA:"Give", giveNote:"Demo only. No payment is taken. Before launch the church picks a giving provider and its own bank account receives the gifts.",
+ giveToast:"Demo: this would send {a} to {f}. Thank you!",
+ otherWays:"Other ways to give", ow1:"In person", ow1s:"Sunday service", ow2:"By mail",
+ histH:"My giving (this device)", histNone:"No gifts yet",
+ prayH:"Prayer", lineK:"Prayer line", lineP:"Creole daily at 5:30 AM and 9:45 PM. English Thursdays at 9:00 PM.",
+ callBtn:"📞 Call the prayer line", reqH:"Send a prayer request",
+ pName:"Your name", pNamePh:"First name is fine", pText:"How can we pray?", pTextPh:"Write your request...",
+ pWho:"Who can see it", who:["Pastors only","Prayer wall"], pSend:"Send request",
+ pNote:"Demo: requests stay on this device. In the real app, private requests go only to the pastors.",
+ wallH:"Prayer wall", prayed:"I prayed", prayedN:"{n} prayed", pThanks:"Received. The church will pray with you.",
+ pPrivate:"Sent to the pastors only.", pEmpty:"Please write a request first.",
+ moreH:"More", contactH:"Contact", office:"Church office", pLine:"Prayer line", addr:"Address",
+ leadH:"Leadership", l1:"Senior Pastor and Founder", l2:"Associate Pastor of Education", l3:"Administrator",
+ sbc:"Affiliated with the SBC and the Florida Baptist Convention.",
+ notifH:"Notifications", notifP:"The church can send a reminder before service, a prayer alert, or a food distribution notice.",
+ notifBtn:"Preview a notification", notifSample:"<b>Celebration International</b><br>Service starts in 30 minutes. English worship at 11:00 AM.",
+ back:"‹ Back", evNote:"Sample events for the demo. The church adds real dates.", addCal:"Add to calendar", sample:"SAMPLE",
+ ev:[["Watch night service","Dec 31 · 10:00 PM"],["Community food distribution","Jan 10 · 9:00 AM"],["Men's ministry breakfast","Jan 17 · 8:00 AM"],["Sisters of Integrity gathering","Jan 24 · 6:00 PM"]],
+ gr:[["Connect Small Groups","Sundays 10:30 AM Creole, 11:30 AM English"],["Discipleship and Bible Study","Wednesday home Bible studies in Broward"],["Men's Ministry","Ages 13 and up"],["CIC Sisters of Integrity","Women's ministry"],["Fellowship Ministry","Meals and gatherings"],["Prayer Line and Intercession","Join the intercessors"]],
+ join:"Ask to join", joined:"Request sent to the group leader (demo).",
+ foodH:"Food distribution", foodK:"Community ministry", foodNext:"Next distribution: Sat, Jan 10 · 9:00 AM",
+ foodP:"Sample date. Everyone is welcome. No one is asked for papers to receive food.",
+ foodNeedH:"Get food for my family", fHouse:"People in my home", foodNeedBtn:"Save my spot",
+ foodToast:"Demo: your spot would be saved and you would get a reminder the day before.",
+ volH:"Serve", volP:"Pick how you can help:", vol:["Set up","Packing","Greeting","Driving","Translation"], volBtn:"Sign me up",
+ volToast:"Demo: the food team leader would get your name and role.",
+ kidsH:"Kids check-in", kidsP:"Show this code at the kids' table. The same code is needed at pickup.",
+ kidsCode:"Sample code. A new code is made each Sunday.",
+ kidsNote:"Demo only. Real check-in needs the church's own child safety policy and trained volunteers.",
+ growH:"Grow", growH2:"The Read: how you act when it costs you",
+ growP1:"Most of us know what is right. The hard part is doing it when it costs something. The Read puts you in real situations and shows your pattern, then gives you one practice for the week.",
+ g1:"Online", g1s:"On your phone", g2:"Private", g2s:"Your result is yours", g3:"Practical", g3s:"One practice to try",
+ tasteBtn:"Try a free sample", fullBtn:"Take The Read",
+ growNote:"The Read is made by Zealous Mirror Inc., a partner of the church. It is a growth tool, not counseling or therapy.",
+ groupReadH:"For small groups", groupReadP:"A group can take The Read together and talk through one situation each week. Ask the church office to set it up.",
+ newH:"I'm new here", newP:"Welcome! Tell us a little and someone from the church will reach out.",
+ cPhone:"Phone", cWant:"I'm interested in", want:["Visiting Sunday","Baptism","Small group","Serving","Prayer"],
+ cSend:"Send", newToast:"Demo: the welcome team would get your card.",
+ nHome:"Home", nWatch:"Watch", nGive:"Give", nPray:"Pray", nMore:"More",
+ days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+ eng:"English worship", cre:"Creole worship", inW:"in", now:"Happening now",
+ d:"d", h:"h", m:"m",
+ sermons:[["Faith that acts","Sunday worship"],["Carry one another","Sunday worship"],["The good neighbor","Sunday worship"]]
+},
+ht:{
+ demo:"DEMO · anyen pa voye · pa gen lajan ki pase", place:"West Park, Florid",
+ next:"Pwochen sèvis", watchBtn:"▶ Gade", dirBtn:"Direksyon",
+ verseK:"Vèsè pou jodi a",
+ tPray:"Lapriyè", tPrayS:"Demann oswa rele liy lan", tGive:"Bay", tGiveS:"Dim ak ofrann",
+ tEvents:"Evènman", tEventsS:"Sa k ap vini", tFood:"Manje", tFoodS:"Jwenn èd oswa sèvi",
+ tGroups:"Gwoup", tGroupsS:"Ministè ak etid biblik", tKids:"Timoun", tKidsS:"Antre ak sòti an sekirite",
+ tGrow:"Grandi", tGrowS:"The Read", tNew:"Mwen nouvo", tNewS:"Di nou bonjou",
+ growK:"Grandi semèn sa a", readH:"Pratike sa ou tande dimanch",
+ readP:"The Read se kèk sitiyasyon reyèl. Li montre kijan ou konn aji lè sa koute w yon bagay, epi li ba w yon pratik pou semèn nan.",
+ readBtn:"Aprann sou The Read",
+ weekH:"Dimanch sa a", w1:"Creole Connect ak Lekòl Dimanch", w2:"Sèvis an Anglè", w3:"Ti gwoup etid an Anglè", w4:"Sèvis an Kreyòl",
+ w5:"Liy lapriyè", w5s:"Chak jou, gade Lapriyè",
+ watchH:"Gade epi tande", liveK:"An dirèk", liveP:"Sèvis dimanch pase la a lè legliz la an dirèk.",
+ liveBtn:"Louvri emisyon an dirèk", liveToast:"Nan vrè app la, sa louvri paj YouTube oswa Facebook legliz la.",
+ liveOn:"Nou an dirèk kounye a", liveOff:"Pwochen an dirèk: Dimanch 11:00 AM",
+ recentH:"Dènye mesaj yo", sermonNote:"Tit egzanp. Legliz la ajoute mesaj chak dimanch.",
+ notesH:"Nòt mwen sou prèch la", notesP:"Nòt yo rete sou telefòn ou.", notesPh:"Ekri sa ki te touche w...", notesShare:"Pataje nòt mwen",
+ shared:"Nòt yo kopye. Kole yo nan yon tèks oswa yon imèl.",
+ giveH:"Bay", amount:"Kantite", other:"Lòt kantite", fund:"Bay pou", freq:"Konbyen fwa",
+ funds:["Dim","Ofrann","Distribisyon manje","Fon bilding","Misyon"],
+ freqs:["Yon fwa","Chak semèn","Chak mwa"],
+ giveBtnA:"Bay", giveNote:"Demo sèlman. Pa gen peman. Anvan lansman, legliz la chwazi yon founisè, epi se kont labank legliz la ki resevwa don yo.",
+ giveToast:"Demo: sa t ap voye {a} pou {f}. Mèsi!",
+ otherWays:"Lòt fason pou bay", ow1:"An pèsòn", ow1s:"Sèvis dimanch", ow2:"Pa lapòs",
+ histH:"Don mwen (telefòn sa a)", histNone:"Poko gen don",
+ prayH:"Lapriyè", lineK:"Liy lapriyè", lineP:"Kreyòl chak jou a 5:30 AM ak 9:45 PM. Anglè jedi a 9:00 PM.",
+ callBtn:"📞 Rele liy lapriyè a", reqH:"Voye yon demann lapriyè",
+ pName:"Non ou", pNamePh:"Premye non an ase", pText:"Kijan nou ka priye pou ou?", pTextPh:"Ekri demann ou...",
+ pWho:"Kiyès ki ka wè l", who:["Pastè yo sèlman","Miray lapriyè"], pSend:"Voye demann lan",
+ pNote:"Demo: demann yo rete sou telefòn sa a. Nan vrè app la, demann prive yo ale sèlman bay pastè yo.",
+ wallH:"Miray lapriyè", prayed:"Mwen priye", prayedN:"{n} priye", pThanks:"Nou resevwa l. Legliz la ap priye avè w.",
+ pPrivate:"Voye bay pastè yo sèlman.", pEmpty:"Tanpri ekri yon demann anvan.",
+ moreH:"Plis", contactH:"Kontak", office:"Biwo legliz la", pLine:"Liy lapriyè", addr:"Adrès",
+ leadH:"Lidèchip", l1:"Pastè Prensipal ak Fondatè", l2:"Pastè Asosye pou Edikasyon", l3:"Administratè",
+ sbc:"Afilye ak SBC ak Florida Baptist Convention.",
+ notifH:"Notifikasyon", notifP:"Legliz la ka voye yon rapèl anvan sèvis, yon alèt lapriyè, oswa yon avi distribisyon manje.",
+ notifBtn:"Gade yon egzanp", notifSample:"<b>Celebration International</b><br>Sèvis la kòmanse nan 30 minit. Sèvis an Anglè a 11:00 AM.",
+ back:"‹ Retounen", evNote:"Evènman egzanp pou demo a. Legliz la ajoute vrè dat yo.", addCal:"Mete nan kalandriye", sample:"EGZANP",
+ ev:[["Sèvis Watch Night","31 Des · 10:00 PM"],["Distribisyon manje nan kominote a","10 Jan · 9:00 AM"],["Dejene ministè gason yo","17 Jan · 8:00 AM"],["Rankont Sisters of Integrity","24 Jan · 6:00 PM"]],
+ gr:[["Connect Small Groups","Dimanch 10:30 AM Kreyòl, 11:30 AM Anglè"],["Disip ak Etid Biblik","Etid biblik lakay mèkredi nan Broward"],["Ministè Gason","13 an oswa plis"],["CIC Sisters of Integrity","Ministè fanm"],["Ministè Fratènite","Repa ak rankont"],["Liy Lapriyè ak Entèsesyon","Vin jwenn entèsesè yo"]],
+ join:"Mande pou antre", joined:"Demann lan ale bay lidè gwoup la (demo).",
+ foodH:"Distribisyon manje", foodK:"Ministè kominotè", foodNext:"Pwochen distribisyon: Samdi 10 Jan · 9:00 AM",
+ foodP:"Dat egzanp. Tout moun byenvini. Pèsonn pa mande papye pou resevwa manje.",
+ foodNeedH:"Jwenn manje pou fanmi mwen", fHouse:"Moun lakay mwen", foodNeedBtn:"Rezève plas mwen",
+ foodToast:"Demo: plas ou t ap rezève epi ou t ap resevwa yon rapèl jou anvan an.",
+ volH:"Sèvi", volP:"Chwazi kijan ou ka ede:", vol:["Enstalasyon","Anbalaj","Akèy","Kondui","Tradiksyon"], volBtn:"Enskri m",
+ volToast:"Demo: lidè ekip manje a t ap resevwa non w ak wòl ou.",
+ kidsH:"Timoun", kidsP:"Montre kòd sa a bò tab timoun yo. Ou bezwen menm kòd la pou vin chèche yo.",
+ kidsCode:"Kòd egzanp. Chak dimanch gen yon nouvo kòd.",
+ kidsNote:"Demo sèlman. Vrè sistèm nan bezwen règleman sekirite timoun legliz la ak volontè ki fòme.",
+ growH:"Grandi", growH2:"The Read: kijan ou aji lè sa koute w",
+ growP1:"Pifò nan nou konnen sa ki byen. Pati ki difisil la se fè l lè sa koute w. The Read mete w nan sitiyasyon reyèl, li montre w jan ou konn aji, epi li ba w yon pratik pou semèn nan.",
+ g1:"Sou entènèt", g1s:"Sou telefòn ou", g2:"Prive", g2s:"Rezilta a se pou ou", g3:"Pratik", g3s:"Yon pratik pou eseye",
+ tasteBtn:"Eseye yon egzanp gratis", fullBtn:"Fè The Read",
+ growNote:"The Read se Zealous Mirror Inc. ki fè l, yon patnè legliz la. Se yon zouti pou grandi, se pa konsèy ni terapi.",
+ groupReadH:"Pou ti gwoup yo", groupReadP:"Yon gwoup ka fè The Read ansanm epi pale sou yon sitiyasyon chak semèn. Mande biwo legliz la pou ranje sa.",
+ newH:"Mwen nouvo isit la", newP:"Byenvini! Di nou yon ti kras sou ou epi yon moun nan legliz la ap kontakte w.",
+ cPhone:"Telefòn", cWant:"Mwen enterese nan", want:["Vizite dimanch","Batèm","Ti gwoup","Sèvi","Lapriyè"],
+ cSend:"Voye", newToast:"Demo: ekip akèy la t ap resevwa kat ou.",
+ nHome:"Lakay", nWatch:"Gade", nGive:"Bay", nPray:"Priye", nMore:"Plis",
+ days:["Dimanch","Lendi","Madi","Mèkredi","Jedi","Vandredi","Samdi"],
+ eng:"Sèvis an Anglè", cre:"Sèvis an Kreyòl", inW:"nan", now:"Ap fèt kounye a",
+ d:"j", h:"è", m:"m",
+ sermons:[["Lafwa ki aji","Sèvis dimanch"],["Pote chay youn lòt","Sèvis dimanch"],["Bon vwazen an","Sèvis dimanch"]]
+}};
+/* KJV is public domain */
+const VERSES=[["Bear ye one another's burdens, and so fulfil the law of Christ.","Galatians 6:2 (KJV)"],
+["Trust in the LORD with all thine heart; and lean not unto thine own understanding.","Proverbs 3:5 (KJV)"],
+["Be ye doers of the word, and not hearers only, deceiving your own selves.","James 1:22 (KJV)"],
+["Let us not be weary in well doing: for in due season we shall reap, if we faint not.","Galatians 6:9 (KJV)"],
+["The LORD is my shepherd; I shall not want.","Psalm 23:1 (KJV)"],
+["For I was an hungred, and ye gave me meat: I was thirsty, and ye gave me drink.","Matthew 25:35 (KJV)"],
+["Pray without ceasing.","1 Thessalonians 5:17 (KJV)"]];
+
+
+const ADD = {
+ en:{instH:"Put the app on your phone", instIOS:"On iPhone: tap the Share button in Safari, then Add to Home Screen.",
+     instAnd:"Tap Install. The app opens from your home screen, even with no signal.", instBtn:"Install the app",
+     shareH:"Share the app", shareP:"Send the app link to family and friends.", shareBtn:"Share the link",
+     shareDone:"Link copied. Paste it into a text.", annK:"Announcement", months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+     foodNextL:"Next distribution", giveGo:"Opening the church's giving page..."},
+ ht:{instH:"Mete app la sou telefòn ou", instIOS:"Sou iPhone: peze bouton Pataje nan Safari, apre sa Add to Home Screen.",
+     instAnd:"Peze Enstale. App la ap louvri sou ekran ou, menm san siyal.", instBtn:"Enstale app la",
+     shareH:"Pataje app la", shareP:"Voye lyen app la bay fanmi ak zanmi.", shareBtn:"Pataje lyen an",
+     shareDone:"Lyen an kopye. Kole l nan yon tèks.", annK:"Anons", months:["Jan","Fev","Mas","Avr","Me","Jen","Jiy","Out","Sep","Okt","Nov","Des"],
+     foodNextL:"Pwochen distribisyon", giveGo:"N ap louvri paj pou bay legliz la..."}
+};
+for (const l of ['en','ht']) Object.assign(S[l], ADD[l]);
+
+let C = JSON.parse(document.getElementById('content-fallback').textContent);
+let st={}; try{st=JSON.parse(localStorage.getItem('cic_app')||'{}')}catch(e){st={}}
+function save(k,v){st[k]=v;try{localStorage.setItem('cic_app',JSON.stringify(st))}catch(e){}}
+let lang = st.lang||((navigator.language||'').startsWith('ht')?'ht':'en'), amt=25, fundI=0, freqI=0, whoI=0;
+const T=k=>S[lang][k];
+const L=o=>o[lang]??o.en;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tel=p=>'tel:+1'+String(p).replace(/\D/g,'');
+const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
+function hm(t){let [h,m]=t.split(':').map(Number);return `${h>12?h-12:(h||12)}:${String(m).padStart(2,'0')} ${h>=12?'PM':'AM'}`}
+function parseLocal(s){const [d,t]=s.split('T');const [y,mo,da]=d.split('-').map(Number);const [h,mi]=(t||'0:0').split(':').map(Number);return new Date(y,mo-1,da,h,mi)}
+function fmtDate(s){const d=parseLocal(s);return `${T('days')[d.getDay()]}, ${T('months')[d.getMonth()]} ${d.getDate()} · ${hm(d.getHours()+':'+d.getMinutes())}`}
+const sampleTag=o=>o.sample?`<span class="sample">${T('sample')}</span>`:'';
+
+function setLang(l){lang=l;save('lang',l);render()}
+function go(v){
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
+  document.getElementById('v-'+v).classList.add('on');
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));
+  const tabFor={events:'more',groups:'more',food:'more',kids:'more',grow:'more',connect:'more'}[v]||v;
+  const tb=document.getElementById('tb-'+tabFor); if(tb) tb.classList.add('on');
+  document.getElementById('scroll').scrollTop=0;
+  if(location.hash!=='#'+v) history.replaceState(null,'','#'+v);
+}
+let tt; function toast(h){const t=document.getElementById('toast');t.innerHTML=h;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3600)}
+function openLink(key,demoMsg){const u=safeUrl(C.links[key]); if(u) window.open(u,'_blank','noopener'); else toast(T(demoMsg))}
+
+function chips(id,arr,sel,fn){
+  const el=document.getElementById(id); el.innerHTML='';
+  arr.forEach((a,i)=>{const b=document.createElement('button');b.className='chip'+(i===sel?' on':'');b.textContent=a;b.onclick=()=>fn(i);el.appendChild(b)});
+}
+function toggleChip(id){return i=>document.getElementById(id).children[i].classList.toggle('on')}
+function pickAmt(v,typed){amt=parseFloat(v)||0; if(!typed) document.getElementById('otherAmt').value=''; renderGive()}
+function renderGive(){
+  const el=document.getElementById('amounts'); el.innerHTML='';
+  [10,25,50,100,250].forEach(a=>{const b=document.createElement('button');b.className='chip'+(a===amt?' on':'');b.textContent='$'+a;b.onclick=()=>pickAmt(a);el.appendChild(b)});
+  const f=document.getElementById('fund'); f.innerHTML=T('funds').map((x,i)=>`<option value="${i}"${i===fundI?' selected':''}>${esc(x)}</option>`).join('');
+  f.onchange=()=>{fundI=+f.value;renderGive()};
+  chips('freqs',T('freqs'),freqI,i=>{freqI=i;renderGive()});
+  document.getElementById('giveBtn').textContent=`${T('giveBtnA')} $${amt||0} · ${T('freqs')[freqI]}`;
+  const h=st.gifts||[]; document.getElementById('history').innerHTML = h.length? h.slice(-5).reverse().map(g=>`<li><b>$${esc(g.a)} · ${esc(T('funds')[g.f])}</b><span>${esc(g.d)}</span></li>`).join('') : `<li><span>${T('histNone')}</span></li>`;
+}
+function give(){
+  if(!amt) return;
+  const u=safeUrl(C.links.giving);
+  if(u){toast(T('giveGo')); window.open(u,'_blank','noopener'); return}
+  const g=st.gifts||[]; g.push({a:amt,f:fundI,d:new Date().toLocaleDateString()}); save('gifts',g);
+  toast(T('giveToast').replace('{a}','$'+amt).replace('{f}',T('funds')[fundI])); renderGive();
+}
+
+const seedWall=[{n:"Marie",t:"Healing for my mother after her surgery.",c:7},{n:"Jean",t:"Mwen bezwen travay. Priye pou mwen.",c:12},{n:"Guest",t:"Thank you God for a safe trip home.",c:4}];
+const wallData=()=>st.wall||seedWall.map(x=>({...x}));
+function renderWall(){
+  document.getElementById('wall').innerHTML=wallData().map((p,i)=>`<div class="card pray"><small>${esc(p.n)}</small><p style="color:var(--ink)">${esc(p.t)}</p><div class="row"><small>${T('prayedN').replace('{n}',p.c)}</small><button class="btn ghost" style="min-height:40px" onclick="prayed(${i})">🙏 ${T('prayed')}</button></div></div>`).join('');
+}
+function prayed(i){const w=wallData();w[i].c++;save('wall',w);renderWall()}
+function whoPick(i){whoI=i;chips('pWho',T('who'),whoI,whoPick)}
+function addPrayer(){
+  const t=document.getElementById('pText').value.trim(); if(!t){toast(T('pEmpty'));return}
+  const n=document.getElementById('pName').value.trim()||'Guest';
+  if(whoI===1){const w=wallData();w.unshift({n,t,c:0});save('wall',w);renderWall();toast(T('pThanks'))}
+  else toast(T('pPrivate'));
+  document.getElementById('pText').value='';
+}
+function upcoming(){const now=new Date(Date.now()-6*36e5);return C.events.map((e,i)=>({...e,i})).filter(e=>parseLocal(e.start)>now).sort((a,b)=>parseLocal(a.start)-parseLocal(b.start))}
+function renderEvents(){
+  const ev=upcoming();
+  document.getElementById('events').innerHTML=ev.map(e=>{const d=parseLocal(e.start);
+   return `<div class="card ev"><div class="date"><b>${d.getDate()}</b><span>${T('months')[d.getMonth()]}</span></div><div style="flex:1"><h3>${esc(L(e))}${sampleTag(e)}</h3><p>${esc(fmtDate(e.start))}</p><button class="btn ghost" style="margin-top:8px;min-height:40px" onclick="ics(${e.i})">${T('addCal')}</button></div></div>`}).join('');
+}
+function ics(i){
+  const e=C.events[i]; const d=parseLocal(e.start); const p=n=>String(n).padStart(2,'0');
+  const dt=`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`;
+  const clean=s=>String(s).replace(/[\\;,]/g,m=>'\\'+m).replace(/\r?\n/g,' ');
+  const body=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//CIC app//EN\r\nBEGIN:VEVENT\r\nUID:cic-${i}-${dt}@cic\r\nDTSTAMP:${dt}\r\nDTSTART;TZID=America/New_York:${dt}\r\nDURATION:PT${e.hours||2}H\r\nSUMMARY:${clean(L(e))}\r\nLOCATION:${clean(C.church.address)}\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}));a.download='cic-event.ics';a.click();
+}
+function renderGroups(){
+  document.getElementById('groups').innerHTML=C.groups.map(g=>`<div class="card"><h3>${esc(L(g))}</h3><p>${esc(lang==='ht'?g.d_ht:g.d_en)}</p><button class="btn ghost" style="margin-top:10px;min-height:40px" onclick="toast(T('joined'))">${T('join')}</button></div>`).join('');
+}
+function renderSermons(){
+  document.getElementById('sermons').innerHTML=C.sermons.map((s,i)=>`<li><b>▶ ${esc(L(s))}${sampleTag(s)}</b><span><button class="btn ghost" style="min-height:36px;padding:0 12px" onclick="playSermon(${i})">${T('liveBtn').split(' ')[0]}</button></span></li>`).join('');
+}
+function playSermon(i){const u=safeUrl(C.sermons[i].url); if(u) window.open(u,'_blank','noopener'); else toast(T('sermonNote'))}
+function renderChurch(){
+  const c=C.church;
+  document.getElementById('cShort').textContent=c.short;
+  document.getElementById('cPlace').textContent=lang==='ht'?c.place_ht:c.place_en;
+  document.getElementById('mapsLink').href=safeUrl(c.maps_url)||'#';
+  document.querySelectorAll('.addr').forEach(e=>e.textContent=c.address);
+  const o=document.getElementById('officeTel'); o.textContent=c.office_phone; o.href=tel(c.office_phone);
+  document.querySelectorAll('.plPhone').forEach(e=>e.textContent=C.prayer_line.phone);
+  document.querySelectorAll('.plTel').forEach(e=>e.href=tel(C.prayer_line.phone));
+  document.getElementById('plSched').textContent=L(C.prayer_line);
+  document.getElementById('leaders').innerHTML=C.leaders.map(x=>`<li><b>${esc(x.name)}</b><span>${esc(L(x))}</span></li>`).join('');
+  document.getElementById('affil').textContent=lang==='ht'?c.affiliation_ht:c.affiliation_en;
+  document.getElementById('sundayList').innerHTML=C.sunday.map(x=>`<li><b>${esc(L(x))}</b><span>${hm(x.time)}</span></li>`).join('')+`<li><b>${T('w5')}</b><span>${T('w5s')}</span></li>`;
+  document.getElementById('readTaste').href=safeUrl(C.links.read_taste)||'#';
+  document.getElementById('readFull').href=safeUrl(C.links.read_full)||'#';
+  const f=C.food_next; document.getElementById('foodNext').innerHTML= f? `${T('foodNextL')}: ${esc(fmtDate(f.start))}${sampleTag(f)}`:'';
+  document.getElementById('annBox').innerHTML=(C.announcements||[]).map(a=>`<div class="card ann"><div class="kicker" style="color:var(--navy)">${T('annK')}${sampleTag(a)}</div><p style="color:var(--ink);margin-top:4px">${esc(L(a))}</p></div>`).join('');
+}
+function shareNotes(){const v=document.getElementById('notes').value; if(navigator.clipboard) navigator.clipboard.writeText(v).catch(()=>{}); toast(T('shared'))}
+function shareApp(){
+  const url=location.href.split('#')[0];
+  if(navigator.share) navigator.share({title:C.church.name,url}).catch(()=>{});
+  else {if(navigator.clipboard) navigator.clipboard.writeText(url).catch(()=>{}); toast(T('shareDone'))}
+}
+
+/* next worship service, computed in Eastern time */
+function nowET(){return new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}))}
+function tick(){
+  const n=nowET(); const svc=C.sunday.filter(x=>x.worship); let best=null;
+  for(let add=0;add<8 && !best;add++){
+    const d=new Date(n); d.setDate(n.getDate()+add);
+    if(d.getDay()!==0) continue;
+    for(const x of svc){const [h,m]=x.time.split(':').map(Number);const s=new Date(d);s.setHours(h,m,0,0);const end=new Date(s.getTime()+75*60000);
+      if(end>n){best={s,x,live:s<=n};break}}
+  }
+  if(!best) return;
+  document.getElementById('countdown').textContent= best.live? T('now') : (()=>{let ms=best.s-n;const D=Math.floor(ms/864e5);ms-=D*864e5;const H=Math.floor(ms/36e5);ms-=H*36e5;const M=Math.floor(ms/6e4);return (D?D+T('d')+' ':'')+H+T('h')+' '+M+T('m')})();
+  document.getElementById('nextLabel').textContent=`${L(best.x)} · ${T('days')[best.s.getDay()]} ${hm(best.x.time)}`;
+  document.getElementById('liveState').textContent= best.live? T('liveOn'):T('liveOff');
+}
+function renderQR(){
+  let seed=412; const q=document.getElementById('qr'); q.innerHTML='';
+  for(let r=0;r<21;r++)for(let c=0;c<21;c++){
+    const fin=(r<7&&c<7)||(r<7&&c>13)||(r>13&&c<7);
+    let on; if(fin){const rr=r%14,cc=c%14;const a=rr>6?rr-14:rr,b=cc>6?cc-14:cc;const x=Math.max(Math.abs(a-3),Math.abs(b-3));on=x!==2&&x<=3}
+    else{seed=(seed*1103515245+12345)&0x7fffffff;on=(seed>>16)&1}
+    const d=document.createElement('div');d.style.background=on?'#0F2233':'#fff';q.appendChild(d)}
+}
+
+/* install */
+let deferred=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+function renderInstall(){
+  const card=document.getElementById('installCard');
+  if(standalone() || st.instDismissed){card.hidden=true;return}
+  if(deferred){card.hidden=false;document.getElementById('instP').textContent=T('instAnd');document.getElementById('instBtn').hidden=false}
+  else if(isIOS){card.hidden=false;document.getElementById('instP').textContent=T('instIOS');document.getElementById('instBtn').hidden=true}
+  else card.hidden=true;
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;renderInstall()});
+async function doInstall(){if(!deferred)return;deferred.prompt();const r=await deferred.userChoice.catch(()=>null);deferred=null;if(r&&r.outcome==='accepted')save('instDismissed',true);renderInstall()}
+
+function render(){
+  document.documentElement.lang = lang==='ht'?'ht':'en';
+  document.getElementById('lEN').classList.toggle('on',lang==='en');
+  document.getElementById('lHT').classList.toggle('on',lang==='ht');
+  document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=T(el.dataset.t)});
+  document.querySelectorAll('[data-ph]').forEach(el=>{el.placeholder=T(el.dataset.ph)});
+  const v=VERSES[nowET().getDay()]; document.getElementById('verse').textContent='"'+v[0]+'"'; document.getElementById('verseRef').textContent=v[1];
+  renderChurch(); renderGive(); renderWall(); renderEvents(); renderGroups(); renderSermons(); renderInstall();
+  chips('pWho',T('who'),whoI,whoPick);
+  chips('volRoles',T('vol'),-1,toggleChip('volRoles'));
+  chips('cWant',T('want'),-1,toggleChip('cWant'));
+  tick();
+}
+
+document.getElementById('notes').value=st.notes||'';
+render(); renderQR(); setInterval(tick,30000);
+const start=(location.hash||'').slice(1); if(start && document.getElementById('v-'+start)) go(start);
+addEventListener('hashchange',()=>{const v=location.hash.slice(1); if(v && document.getElementById('v-'+v)) go(v)});
+
+/* live content: fetch the latest content.json when served over http(s) */
+if(location.protocol.startsWith('http')){
+  fetch('content.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.church){C=j;render()}}).catch(()=>{});
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+
+</script>
+</body>
+</html>

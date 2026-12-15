@@ -1,0 +1,29 @@
+# The church app: how the office keeps it up to date
+
+Everything the church changes lives in one file: content.json. You do not need to touch anything else.
+
+## What you can change in content.json
+
+- **sunday**: service times and names, in English (en) and Kreyòl (ht). Mark the worship services with "worship": true, and the countdown on the home screen follows them.
+- **prayer_line**: the number and the schedule.
+- **events**: name, date and time (for example "2027-01-09T09:00"), and how many hours it lasts. Set "sample" to false once it is real. Past events drop off by themselves.
+- **food_next**: the next food distribution date.
+- **groups**, **leaders**, **sermons**, **announcements**.
+- **links**:
+  - **livestream**: the YouTube or Facebook live page.
+  - **giving**: the church's own giving page. Until it is filled in, the Give button only shows a demo message.
+
+Every link must start with https://. If one does not, the app ignores it.
+
+## After you change it
+
+Whoever looks after the app runs `python3 build.py` in this folder, then uploads the folder to the web host. Phones pick up the change the next time the app opens with a connection.
+
+## How people install it
+
+Send them the link.
+
+- **iPhone:** open the link in Safari, tap Share, then Add to Home Screen.
+- **Android:** open the link in Chrome and tap Install when it is offered.
+
+The app opens full screen and works with no signal after the first visit.

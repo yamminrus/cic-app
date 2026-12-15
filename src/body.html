@@ -1,0 +1,274 @@
+<div class="stage">
+  <div class="side">
+    <span class="tag">DEMO FOR REVIEW</span>
+    <h1>Celebration International Church app, a working sample</h1>
+    <p>Everything on the phone can be tapped. Nothing is sent anywhere, and no money moves. What you type stays on this device.</p>
+    <ul>
+      <li>Installs from a link, no app store needed</li>
+      <li>Works offline after the first visit</li>
+      <li>English and Kreyòl in one tap</li>
+      <li>Giving, prayer wall, prayer line</li>
+      <li>Events, groups, food distribution</li>
+      <li>Grow: The Read, from Zealous Mirror</li>
+    </ul>
+    <p>The church office updates times, events and links in one file, content.json, with no coding.</p>
+    <p>Prepared by Zealous Mirror Inc. for Pastor Israel Francois. Kreyòl wording to be checked by a native speaker before anything goes live.</p>
+  </div>
+
+  <div class="phone" id="phone">
+    <div class="demo" data-t="demo"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <header class="top">
+      <div class="mark">✝</div>
+      <div><b id="cShort"></b><small id="cPlace"></small></div>
+      <div class="lang" role="group" aria-label="Language">
+        <button id="lEN" class="on" onclick="setLang('en')">EN</button>
+        <button id="lHT" onclick="setLang('ht')">KR</button>
+      </div>
+    </header>
+
+    <div class="scroll" id="scroll">
+
+      <!-- HOME -->
+      <section class="view on" id="v-home">
+        <div class="card hero">
+          <div class="kicker" data-t="next"></div>
+          <div class="count" id="countdown">...</div>
+          <p id="nextLabel"></p>
+          <div class="row" style="margin-top:12px">
+            <button class="btn gold" onclick="go('watch')" data-t="watchBtn"></button>
+            <a class="btn ghost" id="mapsLink" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)" target="_blank" rel="noopener" data-t="dirBtn"></a>
+          </div>
+        </div>
+
+        <div id="annBox"></div>
+
+        <div class="card install" id="installCard" hidden>
+          <h3 style="color:#fff" data-t="instH"></h3>
+          <p id="instP"></p>
+          <button class="btn gold block" style="margin-top:12px" id="instBtn" onclick="doInstall()" data-t="instBtn" hidden></button>
+        </div>
+
+        <div class="card">
+          <div class="kicker" style="color:#8a6d00" data-t="verseK"></div>
+          <p class="verse" id="verse"></p>
+          <p id="verseRef" style="margin-top:6px;font-size:14px"></p>
+        </div>
+
+        <div class="grid2" style="margin-bottom:14px">
+          <button class="tile" onclick="go('pray')"><i>🙏</i><b data-t="tPray"></b><span data-t="tPrayS"></span></button>
+          <button class="tile" onclick="go('give')"><i>💛</i><b data-t="tGive"></b><span data-t="tGiveS"></span></button>
+          <button class="tile" onclick="go('events')"><i>📅</i><b data-t="tEvents"></b><span data-t="tEventsS"></span></button>
+          <button class="tile" onclick="go('food')"><i>🥫</i><b data-t="tFood"></b><span data-t="tFoodS"></span></button>
+        </div>
+
+        <div class="card read">
+          <div class="kicker" style="color:#8a6d00" data-t="growK"></div>
+          <h3 data-t="readH"></h3>
+          <p data-t="readP"></p>
+          <button class="btn navy block" style="margin-top:12px" onclick="go('grow')" data-t="readBtn"></button>
+        </div>
+
+        <div class="card">
+          <h3 data-t="weekH"></h3>
+          <ul class="list" id="sundayList"></ul>
+        </div>
+      </section>
+
+      <!-- WATCH -->
+      <section class="view" id="v-watch">
+        <h2 data-t="watchH"></h2>
+        <div class="card hero">
+          <div class="kicker" data-t="liveK"></div>
+          <h3 style="color:#fff;margin-top:4px" id="liveState"></h3>
+          <p data-t="liveP"></p>
+          <button class="btn gold block" style="margin-top:12px" onclick="openLink('livestream','liveToast')" data-t="liveBtn"></button>
+        </div>
+        <div class="card">
+          <h3 data-t="recentH"></h3>
+          <ul class="list" id="sermons"></ul>
+        </div>
+        <div class="card">
+          <h3 data-t="notesH"></h3>
+          <p data-t="notesP"></p>
+          <textarea id="notes" data-ph="notesPh" oninput="save('notes',this.value)"></textarea>
+          <button class="btn ghost block" style="margin-top:10px" onclick="shareNotes()" data-t="notesShare"></button>
+        </div>
+      </section>
+
+      <!-- GIVE -->
+      <section class="view" id="v-give">
+        <h2 data-t="giveH"></h2>
+        <div class="card">
+          <label data-t="amount"></label>
+          <div class="chips" id="amounts"></div>
+          <label for="otherAmt" data-t="other"></label>
+          <input id="otherAmt" inputmode="decimal" placeholder="$" oninput="pickAmt(this.value,true)">
+          <label for="fund" data-t="fund"></label>
+          <select id="fund"></select>
+          <label data-t="freq"></label>
+          <div class="chips" id="freqs"></div>
+          <button class="btn gold block" style="margin-top:16px" onclick="give()" id="giveBtn"></button>
+          <p class="note" data-t="giveNote"></p>
+        </div>
+        <div class="card">
+          <h3 data-t="otherWays"></h3>
+          <ul class="list">
+            <li><b data-t="ow1"></b><span data-t="ow1s"></span></li>
+            <li><b data-t="ow2"></b><span class="addr"></span></li>
+          </ul>
+        </div>
+        <div class="card"><h3 data-t="histH"></h3><ul class="list" id="history"></ul></div>
+      </section>
+
+      <!-- PRAY -->
+      <section class="view" id="v-pray">
+        <h2 data-t="prayH"></h2>
+        <div class="card hero">
+          <div class="kicker" data-t="lineK"></div>
+          <h3 style="color:#fff;margin-top:4px" class="plPhone"></h3>
+          <p id="plSched"></p>
+          <a class="btn gold block plTel" style="margin-top:12px" data-t="callBtn"></a>
+        </div>
+        <div class="card">
+          <h3 data-t="reqH"></h3>
+          <label for="pName" data-t="pName"></label>
+          <input id="pName" data-ph="pNamePh">
+          <label for="pText" data-t="pText"></label>
+          <textarea id="pText" data-ph="pTextPh"></textarea>
+          <label data-t="pWho"></label>
+          <div class="chips" id="pWho"></div>
+          <button class="btn navy block" style="margin-top:14px" onclick="addPrayer()" data-t="pSend"></button>
+          <p class="note" data-t="pNote"></p>
+        </div>
+        <h3 style="margin:4px 0 10px" data-t="wallH"></h3>
+        <div id="wall"></div>
+      </section>
+
+      <!-- MORE -->
+      <section class="view" id="v-more">
+        <h2 data-t="moreH"></h2>
+        <div class="grid2">
+          <button class="tile" onclick="go('events')"><i>📅</i><b data-t="tEvents"></b><span data-t="tEventsS"></span></button>
+          <button class="tile" onclick="go('groups')"><i>👥</i><b data-t="tGroups"></b><span data-t="tGroupsS"></span></button>
+          <button class="tile" onclick="go('food')"><i>🥫</i><b data-t="tFood"></b><span data-t="tFoodS"></span></button>
+          <button class="tile" onclick="go('kids')"><i>🧒</i><b data-t="tKids"></b><span data-t="tKidsS"></span></button>
+          <button class="tile" onclick="go('grow')"><i>🌱</i><b data-t="tGrow"></b><span data-t="tGrowS"></span></button>
+          <button class="tile" onclick="go('connect')"><i>👋</i><b data-t="tNew"></b><span data-t="tNewS"></span></button>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <h3 data-t="contactH"></h3>
+          <ul class="list">
+            <li><b data-t="office"></b><a id="officeTel"></a></li>
+            <li><b data-t="pLine"></b><a class="plTel plPhone"></a></li>
+            <li><b data-t="addr"></b><span class="addr"></span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 data-t="leadH"></h3>
+          <ul class="list" id="leaders"></ul>
+          <p style="margin-top:8px;font-size:14px" id="affil"></p>
+        </div>
+        <div class="card">
+          <h3 data-t="notifH"></h3>
+          <p data-t="notifP"></p>
+          <button class="btn ghost block" style="margin-top:10px" onclick="toast(T('notifSample'))" data-t="notifBtn"></button>
+        </div>
+        <div class="card">
+          <h3 data-t="shareH"></h3>
+          <p data-t="shareP"></p>
+          <button class="btn ghost block" style="margin-top:10px" onclick="shareApp()" data-t="shareBtn"></button>
+        </div>
+      </section>
+
+      <section class="view" id="v-events">
+        <button class="back" onclick="go('more')" data-t="back"></button>
+        <h2 data-t="tEvents"></h2>
+        <div id="events"></div>
+      </section>
+
+      <section class="view" id="v-groups">
+        <button class="back" onclick="go('more')" data-t="back"></button>
+        <h2 data-t="tGroups"></h2>
+        <div id="groups"></div>
+      </section>
+
+      <section class="view" id="v-food">
+        <button class="back" onclick="go('more')" data-t="back"></button>
+        <h2 data-t="foodH"></h2>
+        <div class="card hero">
+          <div class="kicker" data-t="foodK"></div>
+          <h3 style="color:#fff;margin-top:4px" id="foodNext"></h3>
+          <p data-t="foodP"></p>
+        </div>
+        <div class="card">
+          <h3 data-t="foodNeedH"></h3>
+          <label for="fHouse" data-t="fHouse"></label>
+          <select id="fHouse"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select>
+          <button class="btn navy block" style="margin-top:12px" onclick="toast(T('foodToast'))" data-t="foodNeedBtn"></button>
+        </div>
+        <div class="card">
+          <h3 data-t="volH"></h3>
+          <p data-t="volP"></p>
+          <div class="chips" id="volRoles" style="margin-top:10px"></div>
+          <button class="btn gold block" style="margin-top:12px" onclick="toast(T('volToast'))" data-t="volBtn"></button>
+        </div>
+      </section>
+
+      <section class="view" id="v-kids">
+        <button class="back" onclick="go('more')" data-t="back"></button>
+        <h2 data-t="kidsH"></h2>
+        <div class="card" style="text-align:center">
+          <p data-t="kidsP"></p>
+          <div class="qr" id="qr" aria-label="Sample check-in code"></div>
+          <b>CIC-0412</b>
+          <p style="font-size:14px;margin-top:6px" data-t="kidsCode"></p>
+        </div>
+        <p class="note" data-t="kidsNote"></p>
+      </section>
+
+      <section class="view" id="v-grow">
+        <button class="back" onclick="go('more')" data-t="back"></button>
+        <h2 data-t="growH"></h2>
+        <div class="card read">
+          <div class="kicker" style="color:#8a6d00">The Read · Zealous Mirror</div>
+          <h3 style="margin-top:4px" data-t="growH2"></h3>
+          <p data-t="growP1"></p>
+          <ul class="list" style="margin-top:8px">
+            <li><b data-t="g1"></b><span data-t="g1s"></span></li>
+            <li><b data-t="g2"></b><span data-t="g2s"></span></li>
+            <li><b data-t="g3"></b><span data-t="g3s"></span></li>
+          </ul>
+          <a class="btn navy block" style="margin-top:12px" target="_blank" rel="noopener" id="readTaste" data-t="tasteBtn"></a>
+          <a class="btn ghost block" style="margin-top:8px" target="_blank" rel="noopener" id="readFull" data-t="fullBtn"></a>
+          <p class="note" data-t="growNote"></p>
+        </div>
+        <div class="card">
+          <h3 data-t="groupReadH"></h3>
+          <p data-t="groupReadP"></p>
+        </div>
+      </section>
+
+      <section class="view" id="v-connect">
+        <button class="back" onclick="go('more')" data-t="back"></button>
+        <h2 data-t="newH"></h2>
+        <div class="card">
+          <p data-t="newP"></p>
+          <label for="cName" data-t="pName"></label><input id="cName">
+          <label for="cPhone" data-t="cPhone"></label><input id="cPhone" inputmode="tel">
+          <label data-t="cWant"></label>
+          <div class="chips" id="cWant"></div>
+          <button class="btn gold block" style="margin-top:14px" onclick="toast(T('newToast'))" data-t="cSend"></button>
+        </div>
+      </section>
+    </div>
+
+    <nav class="tabs" aria-label="App">
+      <button class="on" id="tb-home" onclick="go('home')"><i>⌂</i><span data-t="nHome"></span></button>
+      <button id="tb-watch" onclick="go('watch')"><i>▶</i><span data-t="nWatch"></span></button>
+      <button id="tb-give" onclick="go('give')"><i>♥</i><span data-t="nGive"></span></button>
+      <button id="tb-pray" onclick="go('pray')"><i>✦</i><span data-t="nPray"></span></button>
+      <button id="tb-more" onclick="go('more')"><i>☰</i><span data-t="nMore"></span></button>
+    </nav>
+  </div>
+</div>

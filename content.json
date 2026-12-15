@@ -1,0 +1,165 @@
+{
+  "_readme": "The church office edits this file to update the app. Times are Eastern. Leave a link empty (\"\") until the church has it; the app then shows a demo message. Set sample to false once an item is real.",
+  "church": {
+    "name": "Celebration International Church",
+    "short": "Celebration International",
+    "place_en": "West Park, Florida",
+    "place_ht": "West Park, Florid",
+    "address": "3210 SW 59 Ter, West Park, FL 33023",
+    "maps_url": "https://maps.apple.com/?q=3210+SW+59+Ter,+West+Park,+FL+33023",
+    "office_phone": "(954) 446-7533",
+    "affiliation_en": "Affiliated with the SBC and the Florida Baptist Convention.",
+    "affiliation_ht": "Afilye ak SBC ak Florida Baptist Convention."
+  },
+  "links": {
+    "livestream": "",
+    "giving": "",
+    "read_taste": "https://zealousmirror.com/read/taste?ref=cic_app",
+    "read_full": "https://zealousmirror.com/read?ref=cic_app"
+  },
+  "sunday": [
+    {
+      "time": "10:30",
+      "en": "Creole Connect and Sunday School",
+      "ht": "Creole Connect ak Lekòl Dimanch"
+    },
+    {
+      "time": "11:00",
+      "en": "English worship",
+      "ht": "Sèvis an Anglè",
+      "worship": true
+    },
+    {
+      "time": "11:30",
+      "en": "English small group study",
+      "ht": "Ti gwoup etid an Anglè"
+    },
+    {
+      "time": "12:00",
+      "en": "Creole worship",
+      "ht": "Sèvis an Kreyòl",
+      "worship": true
+    }
+  ],
+  "prayer_line": {
+    "phone": "(205) 825-9756",
+    "en": "Creole daily at 5:30 AM and 9:45 PM. English Thursdays at 9:00 PM.",
+    "ht": "Kreyòl chak jou a 5:30 AM ak 9:45 PM. Anglè jedi a 9:00 PM."
+  },
+  "leaders": [
+    {
+      "name": "Pastor Israel Francois",
+      "en": "Senior Pastor and Founder",
+      "ht": "Pastè Prensipal ak Fondatè"
+    },
+    {
+      "name": "Eddy Bien Aime",
+      "en": "Associate Pastor of Education",
+      "ht": "Pastè Asosye pou Edikasyon"
+    },
+    {
+      "name": "Saul Ernest",
+      "en": "Administrator",
+      "ht": "Administratè"
+    }
+  ],
+  "events": [
+    {
+      "start": "2026-12-31T22:00",
+      "hours": 2,
+      "en": "Watch night service",
+      "ht": "Sèvis Watch Night",
+      "sample": true
+    },
+    {
+      "start": "2027-01-09T09:00",
+      "hours": 3,
+      "en": "Community food distribution",
+      "ht": "Distribisyon manje nan kominote a",
+      "sample": true
+    },
+    {
+      "start": "2027-01-16T08:00",
+      "hours": 2,
+      "en": "Men's ministry breakfast",
+      "ht": "Dejene ministè gason yo",
+      "sample": true
+    },
+    {
+      "start": "2027-01-23T18:00",
+      "hours": 2,
+      "en": "Sisters of Integrity gathering",
+      "ht": "Rankont Sisters of Integrity",
+      "sample": true
+    }
+  ],
+  "food_next": {
+    "start": "2027-01-09T09:00",
+    "sample": true
+  },
+  "groups": [
+    {
+      "en": "Connect Small Groups",
+      "ht": "Connect Small Groups",
+      "d_en": "Sundays 10:30 AM Creole, 11:30 AM English",
+      "d_ht": "Dimanch 10:30 AM Kreyòl, 11:30 AM Anglè"
+    },
+    {
+      "en": "Discipleship and Bible Study",
+      "ht": "Disip ak Etid Biblik",
+      "d_en": "Wednesday home Bible studies in Broward",
+      "d_ht": "Etid biblik lakay mèkredi nan Broward"
+    },
+    {
+      "en": "Men's Ministry",
+      "ht": "Ministè Gason",
+      "d_en": "Ages 13 and up",
+      "d_ht": "13 an oswa plis"
+    },
+    {
+      "en": "CIC Sisters of Integrity",
+      "ht": "CIC Sisters of Integrity",
+      "d_en": "Women's ministry",
+      "d_ht": "Ministè fanm"
+    },
+    {
+      "en": "Fellowship Ministry",
+      "ht": "Ministè Fratènite",
+      "d_en": "Meals and gatherings",
+      "d_ht": "Repa ak rankont"
+    },
+    {
+      "en": "Prayer Line and Intercession",
+      "ht": "Liy Lapriyè ak Entèsesyon",
+      "d_en": "Join the intercessors",
+      "d_ht": "Vin jwenn entèsesè yo"
+    }
+  ],
+  "sermons": [
+    {
+      "en": "Faith that acts",
+      "ht": "Lafwa ki aji",
+      "url": "",
+      "sample": true
+    },
+    {
+      "en": "Carry one another",
+      "ht": "Pote chay youn lòt",
+      "url": "",
+      "sample": true
+    },
+    {
+      "en": "The good neighbor",
+      "ht": "Bon vwazen an",
+      "url": "",
+      "sample": true
+    }
+  ],
+  "announcements": [
+    {
+      "en": "Welcome to the new church app. Tell us what you would like to see in it.",
+      "ht": "Byenvini nan nouvo app legliz la. Di nou sa ou ta renmen wè ladan l.",
+      "sample": true
+    }
+  ]
+}
