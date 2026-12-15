@@ -92,3 +92,7 @@ textarea{min-height:96px;resize:vertical}
 [hidden]{display:none!important}
 .pray .tr{font-size:14px;color:var(--muted,#5a6773);margin-top:6px;font-style:italic}
 .replies{border-top:1px solid var(--line);margin-top:10px;padding-top:6px}.reply{padding:6px 0 6px 10px;border-left:3px solid var(--line);margin:6px 0}.reply p{margin:2px 0;font-size:15px;color:var(--ink)}.linkbtn{background:none;border:0;padding:8px 0;color:var(--muted,#5a6773);font-size:14px;cursor:pointer;text-decoration:underline}.replyBox{display:flex;gap:8px;margin-top:6px}.replyBox input{flex:1}
+
+.trSwitch{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:16px;color:var(--muted)}
+.trSwitch input{width:22px;height:22px}
+.trSwitch[hidden]{display:none}

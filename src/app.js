@@ -88,7 +88,7 @@ const wallData=()=>st.wall||seedWall.map(x=>({...x}));
 function renderWall(){
   if(shareOn()){
     if(liveWall===null){loadWall();return}
-    const tr=x=>x.lang!=='en'&&x.en?`<p class="tr">${esc(T('trLabel'))}: ${esc(x.en)}</p>`:'';
+    const tr=x=>!st.trOff&&x.lang!=='en'&&x.en?`<p class="tr">${esc(T('trLabel'))}: ${esc(x.en)}</p>`:'';
     const reps=p=>(p.replies||[]).map(r=>`<div class="reply"><small>${esc(r.name)}</small><p>${esc(r.text)}</p>${tr(r)}<button class="linkbtn" data-act="reportReply" data-arg="${+r.id}">${esc(T('report'))}</button></div>`).join('');
     const box=p=>openReplies.has(+p.id)?`<div class="replyBox"><input id="rp-${+p.id}" maxlength="200" placeholder="${esc(T('replyPh'))}"><button class="btn" style="min-height:40px" data-act="sendReply" data-arg="${+p.id}">${esc(T('send'))}</button></div>`:'';
     document.getElementById('wall').innerHTML=liveWall.length?liveWall.map(p=>`<div class="card pray"><small>${esc(p.name)}</small><p style="color:var(--ink)">${esc(p.text)}</p>${tr(p)}<div class="row"><small>${T('prayedN').replace('{n}',+p.prayed||0)}</small><button class="btn ghost" style="min-height:40px" data-act="prayed" data-arg="${+p.id}">🙏 ${T('prayed')}</button></div>${(p.replies||[]).length?`<div class="replies">${reps(p)}</div>`:''}<button class="linkbtn" data-act="toggleReply" data-arg="${+p.id}">💬 ${esc(T('reply'))}${(p.replies||[]).length?' ('+p.replies.length+')':''}</button>${box(p)}</div>`).join(''):`<p class="note">${esc(T('wallEmpty'))}</p>`;
@@ -160,6 +160,7 @@ function renderChurch(){
   document.getElementById('readTaste').href=safeUrl(C.links.read_taste)||'#';
   document.querySelectorAll('.readOpt').forEach(e=>e.hidden=!readOn());
   document.querySelectorAll('.shareOpt').forEach(e=>e.hidden=!shareOn());
+  {const ts=document.getElementById('trShow'); if(ts) ts.checked=!st.trOff}
   const pl=document.getElementById('pLang'); if(pl&&!pl.dataset.set){pl.value=LANGS.includes(lang)?lang:'en'}
   {const pn=document.getElementById('pNoteP'); if(pn){pn.dataset.t=shareOn()?'pShareNote':'pNote'; pn.textContent=T(pn.dataset.t)}}
   const f=C.food_next; document.getElementById('foodNext').innerHTML= f? `${T('foodNextL')}: ${esc(fmtDate(f.start))}${sampleTag(f)}`:'';
@@ -241,5 +242,6 @@ const ACTIONS={go,setLang,give,addPrayer,shareApp,shareNotes,doInstall,openLink,
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]'); if(!el) return;
   if(!Object.prototype.hasOwnProperty.call(ACTIONS,el.dataset.act)) return;
   if(el.tagName==='A') e.preventDefault(); ACTIONS[el.dataset.act](el.dataset.arg,el.dataset.arg2)});
+document.addEventListener('change',e=>{if(e.target.id==='trShow'&&!!st.trOff===e.target.checked){save('trOff',!e.target.checked);renderWall()}});
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.in;
-  if(k==='plang') e.target.dataset.set='1'; else if(k==='amt') pickAmt(e.target.value,true); else if(k==='notes') save('notes',e.target.value)});
+  if(k==='plang') e.target.dataset.set='1'; else if(k==='trshow'){save('trOff',!e.target.checked);renderWall()} else if(k==='amt') pickAmt(e.target.value,true); else if(k==='notes') save('notes',e.target.value)});
