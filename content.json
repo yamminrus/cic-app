@@ -17,7 +17,9 @@
   "livestream": "",
   "giving": "",
   "read_taste": "https://zealousmirror.com/read/taste?ref=cic_app",
-  "show_read": true
+  "show_read": true,
+  "prayer_api": "https://app.zealousmirror.com/cic-prayer",
+  "prayer_share": false
  },
  "sunday": [
   {

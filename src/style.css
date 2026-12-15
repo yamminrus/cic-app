@@ -90,3 +90,4 @@ textarea{min-height:96px;resize:vertical}
 .install p{color:rgba(255,255,255,.9)}
 .ann{border-left:4px solid var(--navy)}
 [hidden]{display:none!important}
+.pray .tr{font-size:14px;color:var(--muted,#5a6773);margin-top:6px;font-style:italic}

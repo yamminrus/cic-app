@@ -74,16 +74,40 @@ function give(){
   toast(T('giveToast').replace('{a}','$'+amt).replace('{f}',T('funds')[fundI])); renderGive();
 }
 
+const shareOn=()=>!!(C.links&&C.links.prayer_share&&safeUrl(C.links.prayer_api));
+const api=p=>safeUrl(C.links.prayer_api).replace(/\/$/,'')+p;
+let liveWall=null;
+async function loadWall(){
+  try{const r=await fetch(api('/api/wall'),{cache:'no-store',credentials:'omit'}); if(!r.ok) throw 0;
+    liveWall=((await r.json()).items||[]).slice(0,100)}catch(e){liveWall=liveWall||[]; toast(T('pErr'))}
+  renderWall();
+}
+async function post(p,b){const r=await fetch(api(p),{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});return r}
 const seedWall=[{n:"Marie",t:"Healing for my mother after her surgery.",c:7},{n:"Jean",t:"Mwen bezwen travay. Priye pou mwen.",c:12},{n:"Guest",t:"Thank you God for a safe trip home.",c:4}];
 const wallData=()=>st.wall||seedWall.map(x=>({...x}));
 function renderWall(){
+  if(shareOn()){
+    if(liveWall===null){loadWall();return}
+    document.getElementById('wall').innerHTML=liveWall.length?liveWall.map(p=>`<div class="card pray"><small>${esc(p.name)}</small><p style="color:var(--ink)">${esc(p.text)}</p>${p.lang!=='en'&&p.en?`<p class="tr">${esc(T('trLabel'))}: ${esc(p.en)}</p>`:''}<div class="row"><small>${T('prayedN').replace('{n}',+p.prayed||0)}</small><button class="btn ghost" style="min-height:40px" data-act="prayed" data-arg="${+p.id}">🙏 ${T('prayed')}</button></div></div>`).join(''):`<p class="note">${esc(T('wallEmpty'))}</p>`;
+    return;
+  }
   document.getElementById('wall').innerHTML=wallData().map((p,i)=>`<div class="card pray"><small>${esc(p.n)}</small><p style="color:var(--ink)">${esc(p.t)}</p><div class="row"><small>${T('prayedN').replace('{n}',p.c)}</small><button class="btn ghost" style="min-height:40px" data-act="prayed" data-arg="${i}">🙏 ${T('prayed')}</button></div></div>`).join('');
 }
-function prayed(i){const w=wallData();w[i].c++;save('wall',w);renderWall()}
+async function prayedShared(id){const p=(liveWall||[]).find(x=>x.id===id); try{const r=await post('/api/prayed',{id}); const j=await r.json(); if(p&&j.counted){p.prayed++;renderWall()}}catch(e){toast(T('pErr'))}}
+function prayed(i){if(shareOn()) return prayedShared(i);const w=wallData();w[i].c++;save('wall',w);renderWall()}
 function whoPick(i){whoI=i;chips('pWho',T('who'),whoI,whoPick)}
-function addPrayer(){
+async function addPrayer(){
   const t=document.getElementById('pText').value.trim(); if(!t){toast(T('pEmpty'));return}
   const n=document.getElementById('pName').value.trim()||'Guest';
+  if(shareOn()){
+    const lg=document.getElementById('pLang').value;
+    try{const r=await post('/api/request',{name:n,text:t,lang:['en','ht','es','fr'].includes(lg)?lg:'en',audience:whoI===1?'wall':'pastors'});
+      if(r.status===429){toast(T('pSlow'));return}
+      if(!r.ok) throw 0;
+      toast(T(whoI===1?'pSentWall':'pPrivate')); document.getElementById('pText').value='';
+    }catch(e){toast(T('pErr'))}
+    return;
+  }
   if(whoI===1){const w=wallData();w.unshift({n,t,c:0});save('wall',w);renderWall();toast(T('pThanks'))}
   else toast(T('pPrivate'));
   document.getElementById('pText').value='';
@@ -123,6 +147,9 @@ function renderChurch(){
   document.getElementById('sundayList').innerHTML=C.sunday.map(x=>`<li><b>${esc(L(x))}</b><span>${esc(hm(x.time))}</span></li>`).join('')+`<li><b>${T('w5')}</b><span>${T('w5s')}</span></li>`;
   document.getElementById('readTaste').href=safeUrl(C.links.read_taste)||'#';
   document.querySelectorAll('.readOpt').forEach(e=>e.hidden=!readOn());
+  document.querySelectorAll('.shareOpt').forEach(e=>e.hidden=!shareOn());
+  const pl=document.getElementById('pLang'); if(pl&&!pl.dataset.set){pl.value=LANGS.includes(lang)?lang:'en'}
+  {const pn=document.getElementById('pNoteP'); if(pn){pn.dataset.t=shareOn()?'pShareNote':'pNote'; pn.textContent=T(pn.dataset.t)}}
   const f=C.food_next; document.getElementById('foodNext').innerHTML= f? `${T('foodNextL')}: ${esc(fmtDate(f.start))}${sampleTag(f)}`:'';
   document.getElementById('annBox').innerHTML=(C.announcements||[]).map(a=>`<div class="card ann"><div class="kicker" style="color:var(--navy)">${T('annK')}${sampleTag(a)}</div><p style="color:var(--ink);margin-top:4px">${esc(L(a))}</p></div>`).join('');
 }
@@ -203,4 +230,4 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]'); i
   if(!Object.prototype.hasOwnProperty.call(ACTIONS,el.dataset.act)) return;
   if(el.tagName==='A') e.preventDefault(); ACTIONS[el.dataset.act](el.dataset.arg,el.dataset.arg2)});
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.in;
-  if(k==='amt') pickAmt(e.target.value,true); else if(k==='notes') save('notes',e.target.value)});
+  if(k==='plang') e.target.dataset.set='1'; else if(k==='amt') pickAmt(e.target.value,true); else if(k==='notes') save('notes',e.target.value)});

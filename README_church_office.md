@@ -14,6 +14,9 @@ Everything the church changes lives in one file: content.json. You do not need t
   - **giving**: the church's own giving page. Until it is filled in, the Give button only shows a demo message.
   - **show_read**: `true` shows the Grow page, with a link to 5 free practice questions from The Read (no price, no account, answers not shared with the church). `false` hides it everywhere in the app.
   - **read_taste**: the address of those free questions. Leave it as is.
+  - **prayer_share**: `false` keeps prayer requests on each phone (the demo). `true` sends them to the church's leaders: Prayer wall requests appear for everyone only after a leader approves them, and Pastors only requests are seen only by leaders. Requests written in Kreyol, Spanish or French show an automatic English translation underneath, in smaller type.
+  - **prayer_api**: the address of the prayer server. Leave it as is.
+  - Leaders read and approve requests at https://app.zealousmirror.com/cic-prayer/leader with the leader code.
 
 Every link must start with https://. If one does not, the app ignores it.
 

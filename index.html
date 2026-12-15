@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-siKA7+7B+azq8Ozc162Dgw60HiAn+rcpEZDMP7MLLGo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MLztp9r9/GZCfLLSL0aAjLzwkyiIwV0G8sEVrnO0naw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://app.zealousmirror.com; manifest-src 'self'; worker-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#00263F">
@@ -107,6 +107,7 @@ textarea{min-height:96px;resize:vertical}
 .install p{color:rgba(255,255,255,.9)}
 .ann{border-left:4px solid var(--navy)}
 [hidden]{display:none!important}
+.pray .tr{font-size:14px;color:var(--muted,#5a6773);margin-top:6px;font-style:italic}
 </style>
 </head>
 <body>
@@ -251,8 +252,10 @@ textarea{min-height:96px;resize:vertical}
           <textarea id="pText" data-ph="pTextPh"></textarea>
           <label data-t="pWho"></label>
           <div class="chips" id="pWho"></div>
+          <div class="shareOpt"><label for="pLang" data-t="pLangL"></label>
+          <select id="pLang" data-in="plang"><option value="en">English</option><option value="ht">Kreyòl</option><option value="es">Español</option><option value="fr">Français</option></select></div>
           <button class="btn navy block" style="margin-top:14px" data-act="addPrayer" data-t="pSend"></button>
-          <p class="note" data-t="pNote"></p>
+          <p class="note" id="pNoteP" data-t="pNote"></p>
         </div>
         <h3 style="margin:4px 0 10px" data-t="wallH"></h3>
         <div id="wall"></div>
@@ -386,7 +389,7 @@ textarea{min-height:96px;resize:vertical}
   </div>
 </div>
 
-<script id="content-fallback" type="application/json">{"_readme": "The church office edits this file to update the app. Times are Eastern. Leave a link empty (\"\") until the church has it; the app then shows a demo message. Set sample to false once an item is real.", "church": {"name": "Celebration International Church", "short": "Celebration International", "place_en": "West Park, Florida", "place_ht": "West Park, Florid", "address": "3210 SW 59 Ter, West Park, FL 33023", "maps_url": "https://maps.apple.com/?q=3210+SW+59+Ter,+West+Park,+FL+33023", "office_phone": "(954) 446-7533", "affiliation_en": "Affiliated with the SBC and the Florida Baptist Convention.", "affiliation_ht": "Afilye ak SBC ak Florida Baptist Convention.", "place_es": "West Park, Florida", "affiliation_es": "Afiliada a la SBC y a la Convención Bautista de Florida."}, "links": {"livestream": "", "giving": "", "read_taste": "https://zealousmirror.com/read/taste?ref=cic_app", "show_read": true}, "sunday": [{"time": "10:30", "en": "Creole Connect and Sunday School", "ht": "Creole Connect ak Lekòl Dimanch", "es": "Creole Connect y escuela dominical"}, {"time": "11:00", "en": "English worship", "ht": "Sèvis an Anglè", "worship": true, "es": "Culto en inglés"}, {"time": "11:30", "en": "English small group study", "ht": "Ti gwoup etid an Anglè", "es": "Estudio en grupo pequeño en inglés"}, {"time": "12:00", "en": "Creole worship", "ht": "Sèvis an Kreyòl", "worship": true, "es": "Culto en criollo"}], "prayer_line": {"phone": "(205) 825-9756", "en": "Creole daily at 5:30 AM and 9:45 PM. English Thursdays at 9:00 PM.", "ht": "Kreyòl chak jou a 5:30 AM ak 9:45 PM. Anglè jedi a 9:00 PM.", "es": "Criollo todos los días a las 5:30 AM y 9:45 PM. Inglés los jueves a las 9:00 PM."}, "leaders": [{"name": "Pastor Israel Francois", "en": "Senior Pastor and Founder", "ht": "Pastè Prensipal ak Fondatè", "es": "Pastor principal y fundador"}, {"name": "Eddy Bien Aime", "en": "Associate Pastor of Education", "ht": "Pastè Asosye pou Edikasyon", "es": "Pastor asociado de educación"}, {"name": "Saul Ernest", "en": "Administrator", "ht": "Administratè", "es": "Administrador"}], "events": [{"start": "2026-12-31T22:00", "hours": 2, "en": "Watch night service", "ht": "Sèvis Watch Night", "sample": true, "es": "Culto de vigilia de fin de año"}, {"start": "2027-01-09T09:00", "hours": 3, "en": "Community food distribution", "ht": "Distribisyon manje nan kominote a", "sample": true, "es": "Distribución de comida para la comunidad"}, {"start": "2027-01-16T08:00", "hours": 2, "en": "Men's ministry breakfast", "ht": "Dejene ministè gason yo", "sample": true, "es": "Desayuno del ministerio de hombres"}, {"start": "2027-01-23T18:00", "hours": 2, "en": "Sisters of Integrity gathering", "ht": "Rankont Sisters of Integrity", "sample": true, "es": "Reunión de Sisters of Integrity"}], "food_next": {"start": "2027-01-09T09:00", "sample": true}, "groups": [{"en": "Connect Small Groups", "ht": "Connect Small Groups", "d_en": "Sundays 10:30 AM Creole, 11:30 AM English", "d_ht": "Dimanch 10:30 AM Kreyòl, 11:30 AM Anglè", "es": "Grupos pequeños Connect", "d_es": "Domingos 10:30 AM en criollo, 11:30 AM en inglés"}, {"en": "Discipleship and Bible Study", "ht": "Disip ak Etid Biblik", "d_en": "Wednesday home Bible studies in Broward", "d_ht": "Etid biblik lakay mèkredi nan Broward", "es": "Discipulado y estudio bíblico", "d_es": "Estudios bíblicos en hogares los miércoles en Broward"}, {"en": "Men's Ministry", "ht": "Ministè Gason", "d_en": "Ages 13 and up", "d_ht": "13 an oswa plis", "es": "Ministerio de hombres", "d_es": "De 13 años en adelante"}, {"en": "CIC Sisters of Integrity", "ht": "CIC Sisters of Integrity", "d_en": "Women's ministry", "d_ht": "Ministè fanm", "es": "CIC Sisters of Integrity", "d_es": "Ministerio de mujeres"}, {"en": "Fellowship Ministry", "ht": "Ministè Fratènite", "d_en": "Meals and gatherings", "d_ht": "Repa ak rankont", "es": "Ministerio de compañerismo", "d_es": "Comidas y reuniones"}, {"en": "Prayer Line and Intercession", "ht": "Liy Lapriyè ak Entèsesyon", "d_en": "Join the intercessors", "d_ht": "Vin jwenn entèsesè yo", "es": "Línea de oración e intercesión", "d_es": "Únase a los intercesores"}], "sermons": [{"en": "Faith that acts", "ht": "Lafwa ki aji", "url": "", "sample": true, "es": "Una fe que actúa"}, {"en": "Carry one another", "ht": "Pote chay youn lòt", "url": "", "sample": true, "es": "Ayúdense unos a otros"}, {"en": "The good neighbor", "ht": "Bon vwazen an", "url": "", "sample": true, "es": "El buen prójimo"}], "announcements": [{"en": "Welcome to the new church app. Tell us what you would like to see in it.", "ht": "Byenvini nan nouvo app legliz la. Di nou sa ou ta renmen wè ladan l.", "sample": true, "es": "Bienvenido a la nueva app de la iglesia. Díganos qué le gustaría ver en ella."}]}</script>
+<script id="content-fallback" type="application/json">{"_readme": "The church office edits this file to update the app. Times are Eastern. Leave a link empty (\"\") until the church has it; the app then shows a demo message. Set sample to false once an item is real.", "church": {"name": "Celebration International Church", "short": "Celebration International", "place_en": "West Park, Florida", "place_ht": "West Park, Florid", "address": "3210 SW 59 Ter, West Park, FL 33023", "maps_url": "https://maps.apple.com/?q=3210+SW+59+Ter,+West+Park,+FL+33023", "office_phone": "(954) 446-7533", "affiliation_en": "Affiliated with the SBC and the Florida Baptist Convention.", "affiliation_ht": "Afilye ak SBC ak Florida Baptist Convention.", "place_es": "West Park, Florida", "affiliation_es": "Afiliada a la SBC y a la Convención Bautista de Florida."}, "links": {"livestream": "", "giving": "", "read_taste": "https://zealousmirror.com/read/taste?ref=cic_app", "show_read": true, "prayer_api": "https://app.zealousmirror.com/cic-prayer", "prayer_share": false}, "sunday": [{"time": "10:30", "en": "Creole Connect and Sunday School", "ht": "Creole Connect ak Lekòl Dimanch", "es": "Creole Connect y escuela dominical"}, {"time": "11:00", "en": "English worship", "ht": "Sèvis an Anglè", "worship": true, "es": "Culto en inglés"}, {"time": "11:30", "en": "English small group study", "ht": "Ti gwoup etid an Anglè", "es": "Estudio en grupo pequeño en inglés"}, {"time": "12:00", "en": "Creole worship", "ht": "Sèvis an Kreyòl", "worship": true, "es": "Culto en criollo"}], "prayer_line": {"phone": "(205) 825-9756", "en": "Creole daily at 5:30 AM and 9:45 PM. English Thursdays at 9:00 PM.", "ht": "Kreyòl chak jou a 5:30 AM ak 9:45 PM. Anglè jedi a 9:00 PM.", "es": "Criollo todos los días a las 5:30 AM y 9:45 PM. Inglés los jueves a las 9:00 PM."}, "leaders": [{"name": "Pastor Israel Francois", "en": "Senior Pastor and Founder", "ht": "Pastè Prensipal ak Fondatè", "es": "Pastor principal y fundador"}, {"name": "Eddy Bien Aime", "en": "Associate Pastor of Education", "ht": "Pastè Asosye pou Edikasyon", "es": "Pastor asociado de educación"}, {"name": "Saul Ernest", "en": "Administrator", "ht": "Administratè", "es": "Administrador"}], "events": [{"start": "2026-12-31T22:00", "hours": 2, "en": "Watch night service", "ht": "Sèvis Watch Night", "sample": true, "es": "Culto de vigilia de fin de año"}, {"start": "2027-01-09T09:00", "hours": 3, "en": "Community food distribution", "ht": "Distribisyon manje nan kominote a", "sample": true, "es": "Distribución de comida para la comunidad"}, {"start": "2027-01-16T08:00", "hours": 2, "en": "Men's ministry breakfast", "ht": "Dejene ministè gason yo", "sample": true, "es": "Desayuno del ministerio de hombres"}, {"start": "2027-01-23T18:00", "hours": 2, "en": "Sisters of Integrity gathering", "ht": "Rankont Sisters of Integrity", "sample": true, "es": "Reunión de Sisters of Integrity"}], "food_next": {"start": "2027-01-09T09:00", "sample": true}, "groups": [{"en": "Connect Small Groups", "ht": "Connect Small Groups", "d_en": "Sundays 10:30 AM Creole, 11:30 AM English", "d_ht": "Dimanch 10:30 AM Kreyòl, 11:30 AM Anglè", "es": "Grupos pequeños Connect", "d_es": "Domingos 10:30 AM en criollo, 11:30 AM en inglés"}, {"en": "Discipleship and Bible Study", "ht": "Disip ak Etid Biblik", "d_en": "Wednesday home Bible studies in Broward", "d_ht": "Etid biblik lakay mèkredi nan Broward", "es": "Discipulado y estudio bíblico", "d_es": "Estudios bíblicos en hogares los miércoles en Broward"}, {"en": "Men's Ministry", "ht": "Ministè Gason", "d_en": "Ages 13 and up", "d_ht": "13 an oswa plis", "es": "Ministerio de hombres", "d_es": "De 13 años en adelante"}, {"en": "CIC Sisters of Integrity", "ht": "CIC Sisters of Integrity", "d_en": "Women's ministry", "d_ht": "Ministè fanm", "es": "CIC Sisters of Integrity", "d_es": "Ministerio de mujeres"}, {"en": "Fellowship Ministry", "ht": "Ministè Fratènite", "d_en": "Meals and gatherings", "d_ht": "Repa ak rankont", "es": "Ministerio de compañerismo", "d_es": "Comidas y reuniones"}, {"en": "Prayer Line and Intercession", "ht": "Liy Lapriyè ak Entèsesyon", "d_en": "Join the intercessors", "d_ht": "Vin jwenn entèsesè yo", "es": "Línea de oración e intercesión", "d_es": "Únase a los intercesores"}], "sermons": [{"en": "Faith that acts", "ht": "Lafwa ki aji", "url": "", "sample": true, "es": "Una fe que actúa"}, {"en": "Carry one another", "ht": "Pote chay youn lòt", "url": "", "sample": true, "es": "Ayúdense unos a otros"}, {"en": "The good neighbor", "ht": "Bon vwazen an", "url": "", "sample": true, "es": "El buen prójimo"}], "announcements": [{"en": "Welcome to the new church app. Tell us what you would like to see in it.", "ht": "Byenvini nan nouvo app legliz la. Di nou sa ou ta renmen wè ladan l.", "sample": true, "es": "Bienvenido a la nueva app de la iglesia. Díganos qué le gustaría ver en ella."}]}</script>
 <script>if (window.top !== window.self) document.documentElement.style.display = 'none';
 const S = {
 en:{
@@ -421,7 +424,7 @@ en:{
  pWho:"Who can see it", who:["Pastors only","Prayer wall"], pSend:"Send request",
  pNote:"Demo: requests stay on this device. In the real app, private requests go only to the pastors.",
  wallH:"Prayer wall", prayed:"I prayed", prayedN:"{n} prayed", pThanks:"Received. The church will pray with you.",
- pPrivate:"Sent to the pastors only.", pEmpty:"Please write a request first.",
+ pPrivate:"Sent to the pastors only.", pLangL:"I am writing in", pSentWall:"Sent. A leader reads every request before it is shared.", trLabel:"English (automatic)", wallEmpty:"No shared requests yet.", pErr:"Could not reach the prayer wall. Check your connection and try again.", pSlow:"Please wait a little before sending another request.", pShareNote:"Prayer wall requests are shared only after a leader approves them. Pastors-only requests are seen only by the pastors. Please leave out last names and other people's private details.", pEmpty:"Please write a request first.",
  moreH:"More", contactH:"Contact", office:"Church office", pLine:"Prayer line", addr:"Address",
  leadH:"Leadership", l1:"Senior Pastor and Founder", l2:"Associate Pastor of Education", l3:"Administrator",
  sbc:"Affiliated with the SBC and the Florida Baptist Convention.",
@@ -487,7 +490,7 @@ ht:{
  pWho:"Kiyès ki ka wè l", who:["Pastè yo sèlman","Miray lapriyè"], pSend:"Voye demann lan",
  pNote:"Demo: demann yo rete sou telefòn sa a. Nan vrè app la, demann prive yo ale sèlman bay pastè yo.",
  wallH:"Miray lapriyè", prayed:"Mwen priye", prayedN:"{n} priye", pThanks:"Nou resevwa l. Legliz la ap priye avè w.",
- pPrivate:"Voye bay pastè yo sèlman.", pEmpty:"Tanpri ekri yon demann anvan.",
+ pPrivate:"Voye bay pastè yo sèlman.", pLangL:"M ap ekri an", pSentWall:"Voye. Yon lidè li chak demann anvan yo pataje l.", trLabel:"Angle (otomatik)", wallEmpty:"Poko gen demann ki pataje.", pErr:"Nou pa ka rive jwenn miray lapriyè a. Tcheke koneksyon w epi eseye ankò.", pSlow:"Tanpri tann yon ti moman anvan ou voye yon lòt demann.", pShareNote:"Demann pou miray lapriyè a pataje sèlman apre yon lidè apwouve yo. Se pastè yo sèlman ki wè demann pou pastè yo. Tanpri pa mete siyati moun ni detay prive lòt moun.", pEmpty:"Tanpri ekri yon demann anvan.",
  moreH:"Plis", contactH:"Kontak", office:"Biwo legliz la", pLine:"Liy lapriyè", addr:"Adrès",
  leadH:"Lidèchip", l1:"Pastè Prensipal ak Fondatè", l2:"Pastè Asosye pou Edikasyon", l3:"Administratè",
  sbc:"Afilye ak SBC ak Florida Baptist Convention.",
@@ -553,7 +556,7 @@ es:{
  pWho:"Quién puede verla", who:["Solo los pastores","Muro de oración"], pSend:"Enviar petición",
  pNote:"Demo: las peticiones se quedan en este teléfono. En la app real, las peticiones privadas van solo a los pastores.",
  wallH:"Muro de oración", prayed:"Oré", prayedN:"{n} oraron", pThanks:"Recibida. La iglesia orará con usted.",
- pPrivate:"Enviada solo a los pastores.", pEmpty:"Primero escriba una petición.",
+ pPrivate:"Enviada solo a los pastores.", pLangL:"Estoy escribiendo en", pSentWall:"Enviada. Un líder lee cada petición antes de compartirla.", trLabel:"Inglés (automático)", wallEmpty:"Todavía no hay peticiones compartidas.", pErr:"No se pudo conectar con el muro de oración. Revise su conexión e intente de nuevo.", pSlow:"Espere un poco antes de enviar otra petición.", pShareNote:"Las peticiones del muro se comparten solo después de que un líder las aprueba. Las peticiones para los pastores solo las ven los pastores. Por favor no incluya apellidos ni detalles privados de otras personas.", pEmpty:"Primero escriba una petición.",
  moreH:"Más", contactH:"Contacto", office:"Oficina de la iglesia", pLine:"Línea de oración", addr:"Dirección",
  leadH:"Liderazgo", l1:"Pastor principal y fundador", l2:"Pastor asociado de educación", l3:"Administrador",
  sbc:"Afiliada a la SBC y a la Convención Bautista de Florida.",
@@ -669,16 +672,40 @@ function give(){
   toast(T('giveToast').replace('{a}','$'+amt).replace('{f}',T('funds')[fundI])); renderGive();
 }
 
+const shareOn=()=>!!(C.links&&C.links.prayer_share&&safeUrl(C.links.prayer_api));
+const api=p=>safeUrl(C.links.prayer_api).replace(/\/$/,'')+p;
+let liveWall=null;
+async function loadWall(){
+  try{const r=await fetch(api('/api/wall'),{cache:'no-store',credentials:'omit'}); if(!r.ok) throw 0;
+    liveWall=((await r.json()).items||[]).slice(0,100)}catch(e){liveWall=liveWall||[]; toast(T('pErr'))}
+  renderWall();
+}
+async function post(p,b){const r=await fetch(api(p),{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});return r}
 const seedWall=[{n:"Marie",t:"Healing for my mother after her surgery.",c:7},{n:"Jean",t:"Mwen bezwen travay. Priye pou mwen.",c:12},{n:"Guest",t:"Thank you God for a safe trip home.",c:4}];
 const wallData=()=>st.wall||seedWall.map(x=>({...x}));
 function renderWall(){
+  if(shareOn()){
+    if(liveWall===null){loadWall();return}
+    document.getElementById('wall').innerHTML=liveWall.length?liveWall.map(p=>`<div class="card pray"><small>${esc(p.name)}</small><p style="color:var(--ink)">${esc(p.text)}</p>${p.lang!=='en'&&p.en?`<p class="tr">${esc(T('trLabel'))}: ${esc(p.en)}</p>`:''}<div class="row"><small>${T('prayedN').replace('{n}',+p.prayed||0)}</small><button class="btn ghost" style="min-height:40px" data-act="prayed" data-arg="${+p.id}">🙏 ${T('prayed')}</button></div></div>`).join(''):`<p class="note">${esc(T('wallEmpty'))}</p>`;
+    return;
+  }
   document.getElementById('wall').innerHTML=wallData().map((p,i)=>`<div class="card pray"><small>${esc(p.n)}</small><p style="color:var(--ink)">${esc(p.t)}</p><div class="row"><small>${T('prayedN').replace('{n}',p.c)}</small><button class="btn ghost" style="min-height:40px" data-act="prayed" data-arg="${i}">🙏 ${T('prayed')}</button></div></div>`).join('');
 }
-function prayed(i){const w=wallData();w[i].c++;save('wall',w);renderWall()}
+async function prayedShared(id){const p=(liveWall||[]).find(x=>x.id===id); try{const r=await post('/api/prayed',{id}); const j=await r.json(); if(p&&j.counted){p.prayed++;renderWall()}}catch(e){toast(T('pErr'))}}
+function prayed(i){if(shareOn()) return prayedShared(i);const w=wallData();w[i].c++;save('wall',w);renderWall()}
 function whoPick(i){whoI=i;chips('pWho',T('who'),whoI,whoPick)}
-function addPrayer(){
+async function addPrayer(){
   const t=document.getElementById('pText').value.trim(); if(!t){toast(T('pEmpty'));return}
   const n=document.getElementById('pName').value.trim()||'Guest';
+  if(shareOn()){
+    const lg=document.getElementById('pLang').value;
+    try{const r=await post('/api/request',{name:n,text:t,lang:['en','ht','es','fr'].includes(lg)?lg:'en',audience:whoI===1?'wall':'pastors'});
+      if(r.status===429){toast(T('pSlow'));return}
+      if(!r.ok) throw 0;
+      toast(T(whoI===1?'pSentWall':'pPrivate')); document.getElementById('pText').value='';
+    }catch(e){toast(T('pErr'))}
+    return;
+  }
   if(whoI===1){const w=wallData();w.unshift({n,t,c:0});save('wall',w);renderWall();toast(T('pThanks'))}
   else toast(T('pPrivate'));
   document.getElementById('pText').value='';
@@ -718,6 +745,9 @@ function renderChurch(){
   document.getElementById('sundayList').innerHTML=C.sunday.map(x=>`<li><b>${esc(L(x))}</b><span>${esc(hm(x.time))}</span></li>`).join('')+`<li><b>${T('w5')}</b><span>${T('w5s')}</span></li>`;
   document.getElementById('readTaste').href=safeUrl(C.links.read_taste)||'#';
   document.querySelectorAll('.readOpt').forEach(e=>e.hidden=!readOn());
+  document.querySelectorAll('.shareOpt').forEach(e=>e.hidden=!shareOn());
+  const pl=document.getElementById('pLang'); if(pl&&!pl.dataset.set){pl.value=LANGS.includes(lang)?lang:'en'}
+  {const pn=document.getElementById('pNoteP'); if(pn){pn.dataset.t=shareOn()?'pShareNote':'pNote'; pn.textContent=T(pn.dataset.t)}}
   const f=C.food_next; document.getElementById('foodNext').innerHTML= f? `${T('foodNextL')}: ${esc(fmtDate(f.start))}${sampleTag(f)}`:'';
   document.getElementById('annBox').innerHTML=(C.announcements||[]).map(a=>`<div class="card ann"><div class="kicker" style="color:var(--navy)">${T('annK')}${sampleTag(a)}</div><p style="color:var(--ink);margin-top:4px">${esc(L(a))}</p></div>`).join('');
 }
@@ -798,7 +828,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]'); i
   if(!Object.prototype.hasOwnProperty.call(ACTIONS,el.dataset.act)) return;
   if(el.tagName==='A') e.preventDefault(); ACTIONS[el.dataset.act](el.dataset.arg,el.dataset.arg2)});
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.in;
-  if(k==='amt') pickAmt(e.target.value,true); else if(k==='notes') save('notes',e.target.value)});
+  if(k==='plang') e.target.dataset.set='1'; else if(k==='amt') pickAmt(e.target.value,true); else if(k==='notes') save('notes',e.target.value)});
 </script>
 </body>
 </html>

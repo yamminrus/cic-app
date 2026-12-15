@@ -8,9 +8,13 @@ content = json.loads((H / 'content.json').read_text())
 embedded = json.dumps(content, ensure_ascii=False).replace('<', '\\u003c')
 FRAME_GUARD = "if (window.top !== window.self) document.documentElement.style.display = 'none';\n"
 script = FRAME_GUARD + (src/'strings.js').read_text() + "\n" + (src/'app.js').read_text()
+from urllib.parse import urlparse
+_api = content.get('links', {}).get('prayer_api', '')
+_u = urlparse(_api)
+API_ORIGIN = f'{_u.scheme}://{_u.netloc}' if _u.scheme == 'https' and _u.netloc else ''
 script_hash = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
 CSP = ("default-src 'none'; script-src 'sha256-" + script_hash + "'; style-src 'self' 'unsafe-inline'; "
-       "img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; "
+       "img-src 'self' data: blob:; connect-src 'self'" + (' ' + API_ORIGIN if API_ORIGIN else '') + "; manifest-src 'self'; worker-src 'self'; "
        "font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'")
 page = f"""<!doctype html>
 <html lang="en">

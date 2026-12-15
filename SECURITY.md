@@ -26,3 +26,13 @@ Every commit runs `tools/gate_cycle.sh`, which checks all of these. Each check h
 - **Apple rejects apps that are only a website in a wrapper.** The store version should use real phone features, such as service-time notifications and an offline schedule.
 - **Giving inside a store app follows each store's donation rules.** The safe pattern, which this app already uses, is to open the church's own giving page in the browser.
 - **Signing keys.** The keys that sign store builds are kept off any shared machine, backed up, and never committed to this repository.
+
+## Shared prayer wall (built 2026-12-15, OFF until the church agrees)
+
+- Server: `server/prayer_server.py`, running as its own locked-down user on our server (cic-prayer.service), behind https://app.zealousmirror.com/cic-prayer/.
+- Translation runs on that server with open models (Helsinki-NLP opus-mt, Apache 2.0). No request text is sent to any outside service.
+- Stored per request: first name (optional), text, language, English translation, audience, status, prayed count, time. No email, phone or device details. Addresses are used in memory, hashed, only to slow down floods, and never written to disk. No request logs.
+- Nothing reaches the wall until a leader approves it. Removed requests are deleted at once; everything is deleted after 60 days; the wall shows 30 days.
+- The leader page flags requests that mention self-harm, with 988 and 911.
+- Only the church app's own addresses may read the wall from a browser (CORS).
+- Before turning it on: the church agrees, names who holds the leader code, and a privacy notice goes in the app. Change the demo banner, which says nothing is sent.
