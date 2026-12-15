@@ -37,7 +37,9 @@ function fmtDate(s){const d=parseLocal(s);return `${T('days')[d.getDay()]}, ${T(
 const sampleTag=o=>o.sample?`<span class="sample">${T('sample')}</span>`:'';
 
 function setLang(l){if(!LANGS.includes(l))return;lang=l;save('lang',l);render()}
+const readOn=()=>!!(C.links&&C.links.show_read&&safeUrl(C.links.read_taste));
 function go(v){
+  if(v==='grow'&&!readOn()) v='more';
   document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
   document.getElementById('v-'+v).classList.add('on');
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));
@@ -120,7 +122,7 @@ function renderChurch(){
   document.getElementById('affil').textContent=Lf(c,'affiliation');
   document.getElementById('sundayList').innerHTML=C.sunday.map(x=>`<li><b>${esc(L(x))}</b><span>${esc(hm(x.time))}</span></li>`).join('')+`<li><b>${T('w5')}</b><span>${T('w5s')}</span></li>`;
   document.getElementById('readTaste').href=safeUrl(C.links.read_taste)||'#';
-  document.getElementById('readFull').href=safeUrl(C.links.read_full)||'#';
+  document.querySelectorAll('.readOpt').forEach(e=>e.hidden=!readOn());
   const f=C.food_next; document.getElementById('foodNext').innerHTML= f? `${T('foodNextL')}: ${esc(fmtDate(f.start))}${sampleTag(f)}`:'';
   document.getElementById('annBox').innerHTML=(C.announcements||[]).map(a=>`<div class="card ann"><div class="kicker" style="color:var(--navy)">${T('annK')}${sampleTag(a)}</div><p style="color:var(--ink);margin-top:4px">${esc(L(a))}</p></div>`).join('');
 }

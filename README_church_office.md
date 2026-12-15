@@ -12,6 +12,8 @@ Everything the church changes lives in one file: content.json. You do not need t
 - **links**:
   - **livestream**: the YouTube or Facebook live page.
   - **giving**: the church's own giving page. Until it is filled in, the Give button only shows a demo message.
+  - **show_read**: `true` shows the Grow page, with a link to 5 free practice questions from The Read (no price, no account, answers not shared with the church). `false` hides it everywhere in the app.
+  - **read_taste**: the address of those free questions. Leave it as is.
 
 Every link must start with https://. If one does not, the app ignores it.
 

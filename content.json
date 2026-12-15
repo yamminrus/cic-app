@@ -17,7 +17,7 @@
   "livestream": "",
   "giving": "",
   "read_taste": "https://zealousmirror.com/read/taste?ref=cic_app",
-  "read_full": "https://zealousmirror.com/read?ref=cic_app"
+  "show_read": true
  },
  "sunday": [
   {

@@ -89,3 +89,4 @@ textarea{min-height:96px;resize:vertical}
 .install{background:var(--navy);color:#fff;border:0}
 .install p{color:rgba(255,255,255,.9)}
 .ann{border-left:4px solid var(--navy)}
+[hidden]{display:none!important}
