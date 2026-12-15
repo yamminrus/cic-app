@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bpyiNqBsOEP/4V7Ky/+5aEI6ZV2+jiuPEgFiOTP5v3A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-A9T8jISGnUsisFiBx7+V4aVXj30VhJRc8wOkSpUhXD8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#00263F">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="The Celebration International Church app: service times, livestream, giving, prayer, events and food distribution, in English and Kreyòl.">
+<meta name="description" content="The Celebration International Church app: service times, livestream, giving, prayer, events and food distribution, in English, Kreyòl and Spanish.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -117,13 +117,13 @@ textarea{min-height:96px;resize:vertical}
     <ul>
       <li>Installs from a link, no app store needed</li>
       <li>Works offline after the first visit</li>
-      <li>English and Kreyòl in one tap</li>
+      <li>English, Kreyòl and Spanish in one tap</li>
       <li>Giving, prayer wall, prayer line</li>
       <li>Events, groups, food distribution</li>
       <li>Grow: The Read, from Zealous Mirror</li>
     </ul>
     <p>The church office updates times, events and links in one file, content.json, with no coding.</p>
-    <p>Prepared by Zealous Mirror Inc. for Pastor Israel Francois. Kreyòl wording to be checked by a native speaker before anything goes live.</p>
+    <p>Prepared by Zealous Mirror Inc. for Pastor Israel Francois. Kreyòl and Spanish wording to be checked by native speakers before anything goes live.</p>
   </div>
 
   <div class="phone" id="phone">
@@ -135,6 +135,7 @@ textarea{min-height:96px;resize:vertical}
       <div class="lang" role="group" aria-label="Language">
         <button id="lEN" class="on" data-act="setLang" data-arg="en">EN</button>
         <button id="lHT" data-act="setLang" data-arg="ht">KR</button>
+        <button id="lES" data-act="setLang" data-arg="es">ES</button>
       </div>
     </header>
 
@@ -384,7 +385,7 @@ textarea{min-height:96px;resize:vertical}
   </div>
 </div>
 
-<script id="content-fallback" type="application/json">{"_readme": "The church office edits this file to update the app. Times are Eastern. Leave a link empty (\"\") until the church has it; the app then shows a demo message. Set sample to false once an item is real.", "church": {"name": "Celebration International Church", "short": "Celebration International", "place_en": "West Park, Florida", "place_ht": "West Park, Florid", "address": "3210 SW 59 Ter, West Park, FL 33023", "maps_url": "https://maps.apple.com/?q=3210+SW+59+Ter,+West+Park,+FL+33023", "office_phone": "(954) 446-7533", "affiliation_en": "Affiliated with the SBC and the Florida Baptist Convention.", "affiliation_ht": "Afilye ak SBC ak Florida Baptist Convention."}, "links": {"livestream": "", "giving": "", "read_taste": "https://zealousmirror.com/read/taste?ref=cic_app", "read_full": "https://zealousmirror.com/read?ref=cic_app"}, "sunday": [{"time": "10:30", "en": "Creole Connect and Sunday School", "ht": "Creole Connect ak Lekòl Dimanch"}, {"time": "11:00", "en": "English worship", "ht": "Sèvis an Anglè", "worship": true}, {"time": "11:30", "en": "English small group study", "ht": "Ti gwoup etid an Anglè"}, {"time": "12:00", "en": "Creole worship", "ht": "Sèvis an Kreyòl", "worship": true}], "prayer_line": {"phone": "(205) 825-9756", "en": "Creole daily at 5:30 AM and 9:45 PM. English Thursdays at 9:00 PM.", "ht": "Kreyòl chak jou a 5:30 AM ak 9:45 PM. Anglè jedi a 9:00 PM."}, "leaders": [{"name": "Pastor Israel Francois", "en": "Senior Pastor and Founder", "ht": "Pastè Prensipal ak Fondatè"}, {"name": "Eddy Bien Aime", "en": "Associate Pastor of Education", "ht": "Pastè Asosye pou Edikasyon"}, {"name": "Saul Ernest", "en": "Administrator", "ht": "Administratè"}], "events": [{"start": "2026-12-31T22:00", "hours": 2, "en": "Watch night service", "ht": "Sèvis Watch Night", "sample": true}, {"start": "2027-01-09T09:00", "hours": 3, "en": "Community food distribution", "ht": "Distribisyon manje nan kominote a", "sample": true}, {"start": "2027-01-16T08:00", "hours": 2, "en": "Men's ministry breakfast", "ht": "Dejene ministè gason yo", "sample": true}, {"start": "2027-01-23T18:00", "hours": 2, "en": "Sisters of Integrity gathering", "ht": "Rankont Sisters of Integrity", "sample": true}], "food_next": {"start": "2027-01-09T09:00", "sample": true}, "groups": [{"en": "Connect Small Groups", "ht": "Connect Small Groups", "d_en": "Sundays 10:30 AM Creole, 11:30 AM English", "d_ht": "Dimanch 10:30 AM Kreyòl, 11:30 AM Anglè"}, {"en": "Discipleship and Bible Study", "ht": "Disip ak Etid Biblik", "d_en": "Wednesday home Bible studies in Broward", "d_ht": "Etid biblik lakay mèkredi nan Broward"}, {"en": "Men's Ministry", "ht": "Ministè Gason", "d_en": "Ages 13 and up", "d_ht": "13 an oswa plis"}, {"en": "CIC Sisters of Integrity", "ht": "CIC Sisters of Integrity", "d_en": "Women's ministry", "d_ht": "Ministè fanm"}, {"en": "Fellowship Ministry", "ht": "Ministè Fratènite", "d_en": "Meals and gatherings", "d_ht": "Repa ak rankont"}, {"en": "Prayer Line and Intercession", "ht": "Liy Lapriyè ak Entèsesyon", "d_en": "Join the intercessors", "d_ht": "Vin jwenn entèsesè yo"}], "sermons": [{"en": "Faith that acts", "ht": "Lafwa ki aji", "url": "", "sample": true}, {"en": "Carry one another", "ht": "Pote chay youn lòt", "url": "", "sample": true}, {"en": "The good neighbor", "ht": "Bon vwazen an", "url": "", "sample": true}], "announcements": [{"en": "Welcome to the new church app. Tell us what you would like to see in it.", "ht": "Byenvini nan nouvo app legliz la. Di nou sa ou ta renmen wè ladan l.", "sample": true}]}</script>
+<script id="content-fallback" type="application/json">{"_readme": "The church office edits this file to update the app. Times are Eastern. Leave a link empty (\"\") until the church has it; the app then shows a demo message. Set sample to false once an item is real.", "church": {"name": "Celebration International Church", "short": "Celebration International", "place_en": "West Park, Florida", "place_ht": "West Park, Florid", "address": "3210 SW 59 Ter, West Park, FL 33023", "maps_url": "https://maps.apple.com/?q=3210+SW+59+Ter,+West+Park,+FL+33023", "office_phone": "(954) 446-7533", "affiliation_en": "Affiliated with the SBC and the Florida Baptist Convention.", "affiliation_ht": "Afilye ak SBC ak Florida Baptist Convention.", "place_es": "West Park, Florida", "affiliation_es": "Afiliada a la SBC y a la Convención Bautista de Florida."}, "links": {"livestream": "", "giving": "", "read_taste": "https://zealousmirror.com/read/taste?ref=cic_app", "read_full": "https://zealousmirror.com/read?ref=cic_app"}, "sunday": [{"time": "10:30", "en": "Creole Connect and Sunday School", "ht": "Creole Connect ak Lekòl Dimanch", "es": "Creole Connect y escuela dominical"}, {"time": "11:00", "en": "English worship", "ht": "Sèvis an Anglè", "worship": true, "es": "Culto en inglés"}, {"time": "11:30", "en": "English small group study", "ht": "Ti gwoup etid an Anglè", "es": "Estudio en grupo pequeño en inglés"}, {"time": "12:00", "en": "Creole worship", "ht": "Sèvis an Kreyòl", "worship": true, "es": "Culto en criollo"}], "prayer_line": {"phone": "(205) 825-9756", "en": "Creole daily at 5:30 AM and 9:45 PM. English Thursdays at 9:00 PM.", "ht": "Kreyòl chak jou a 5:30 AM ak 9:45 PM. Anglè jedi a 9:00 PM.", "es": "Criollo todos los días a las 5:30 AM y 9:45 PM. Inglés los jueves a las 9:00 PM."}, "leaders": [{"name": "Pastor Israel Francois", "en": "Senior Pastor and Founder", "ht": "Pastè Prensipal ak Fondatè", "es": "Pastor principal y fundador"}, {"name": "Eddy Bien Aime", "en": "Associate Pastor of Education", "ht": "Pastè Asosye pou Edikasyon", "es": "Pastor asociado de educación"}, {"name": "Saul Ernest", "en": "Administrator", "ht": "Administratè", "es": "Administrador"}], "events": [{"start": "2026-12-31T22:00", "hours": 2, "en": "Watch night service", "ht": "Sèvis Watch Night", "sample": true, "es": "Culto de vigilia de fin de año"}, {"start": "2027-01-09T09:00", "hours": 3, "en": "Community food distribution", "ht": "Distribisyon manje nan kominote a", "sample": true, "es": "Distribución de comida para la comunidad"}, {"start": "2027-01-16T08:00", "hours": 2, "en": "Men's ministry breakfast", "ht": "Dejene ministè gason yo", "sample": true, "es": "Desayuno del ministerio de hombres"}, {"start": "2027-01-23T18:00", "hours": 2, "en": "Sisters of Integrity gathering", "ht": "Rankont Sisters of Integrity", "sample": true, "es": "Reunión de Sisters of Integrity"}], "food_next": {"start": "2027-01-09T09:00", "sample": true}, "groups": [{"en": "Connect Small Groups", "ht": "Connect Small Groups", "d_en": "Sundays 10:30 AM Creole, 11:30 AM English", "d_ht": "Dimanch 10:30 AM Kreyòl, 11:30 AM Anglè", "es": "Grupos pequeños Connect", "d_es": "Domingos 10:30 AM en criollo, 11:30 AM en inglés"}, {"en": "Discipleship and Bible Study", "ht": "Disip ak Etid Biblik", "d_en": "Wednesday home Bible studies in Broward", "d_ht": "Etid biblik lakay mèkredi nan Broward", "es": "Discipulado y estudio bíblico", "d_es": "Estudios bíblicos en hogares los miércoles en Broward"}, {"en": "Men's Ministry", "ht": "Ministè Gason", "d_en": "Ages 13 and up", "d_ht": "13 an oswa plis", "es": "Ministerio de hombres", "d_es": "De 13 años en adelante"}, {"en": "CIC Sisters of Integrity", "ht": "CIC Sisters of Integrity", "d_en": "Women's ministry", "d_ht": "Ministè fanm", "es": "CIC Sisters of Integrity", "d_es": "Ministerio de mujeres"}, {"en": "Fellowship Ministry", "ht": "Ministè Fratènite", "d_en": "Meals and gatherings", "d_ht": "Repa ak rankont", "es": "Ministerio de compañerismo", "d_es": "Comidas y reuniones"}, {"en": "Prayer Line and Intercession", "ht": "Liy Lapriyè ak Entèsesyon", "d_en": "Join the intercessors", "d_ht": "Vin jwenn entèsesè yo", "es": "Línea de oración e intercesión", "d_es": "Únase a los intercesores"}], "sermons": [{"en": "Faith that acts", "ht": "Lafwa ki aji", "url": "", "sample": true, "es": "Una fe que actúa"}, {"en": "Carry one another", "ht": "Pote chay youn lòt", "url": "", "sample": true, "es": "Ayúdense unos a otros"}, {"en": "The good neighbor", "ht": "Bon vwazen an", "url": "", "sample": true, "es": "El buen prójimo"}], "announcements": [{"en": "Welcome to the new church app. Tell us what you would like to see in it.", "ht": "Byenvini nan nouvo app legliz la. Di nou sa ou ta renmen wè ladan l.", "sample": true, "es": "Bienvenido a la nueva app de la iglesia. Díganos qué le gustaría ver en ella."}]}</script>
 <script>if (window.top !== window.self) document.documentElement.style.display = 'none';
 const S = {
 en:{
@@ -518,6 +519,69 @@ ht:{
  eng:"Sèvis an Anglè", cre:"Sèvis an Kreyòl", inW:"nan", now:"Ap fèt kounye a",
  d:"j", h:"è", m:"m",
  sermons:[["Lafwa ki aji","Sèvis dimanch"],["Pote chay youn lòt","Sèvis dimanch"],["Bon vwazen an","Sèvis dimanch"]]
+},
+es:{
+ demo:"DEMO · no se envía nada · no se mueve dinero", place:"West Park, Florida",
+ next:"Próximo servicio", watchBtn:"▶ Ver", dirBtn:"Cómo llegar",
+ verseK:"Versículo de hoy",
+ tPray:"Oración", tPrayS:"Pida oración o llame a la línea", tGive:"Dar", tGiveS:"Diezmos y ofrendas",
+ tEvents:"Eventos", tEventsS:"Lo que viene", tFood:"Comida", tFoodS:"Reciba ayuda o sirva",
+ tGroups:"Grupos", tGroupsS:"Ministerios y estudio bíblico", tKids:"Registro de niños", tKidsS:"Entrega rápida y segura",
+ tGrow:"Crecer", tGrowS:"The Read", tNew:"Soy nuevo", tNewS:"Salude",
+ growK:"Crezca esta semana", readH:"Practique lo que escucha el domingo",
+ readP:"The Read es un grupo corto de situaciones reales. Muestra cómo tiende a actuar cuando algo le cuesta, y le da una práctica para la semana.",
+ readBtn:"Conozca The Read",
+ weekH:"Este domingo", w1:"Creole Connect y escuela dominical", w2:"Culto en inglés", w3:"Grupo pequeño en inglés", w4:"Culto en criollo",
+ w5:"Línea de oración", w5s:"Diaria, vea Oración",
+ watchH:"Vea y escuche", liveK:"En vivo", liveP:"El culto del domingo se transmite aquí cuando la iglesia está en vivo.",
+ liveBtn:"Abrir la transmisión", liveToast:"En la app real, esto abre la página en vivo de la iglesia en YouTube o Facebook.",
+ liveOn:"Estamos en vivo", liveOff:"Próxima transmisión: domingo 11:00 AM",
+ recentH:"Mensajes recientes", sermonNote:"Títulos de ejemplo. La iglesia agrega el mensaje de cada domingo desde sus propias grabaciones.",
+ notesH:"Mis notas del sermón", notesP:"Las notas se quedan en su teléfono.", notesPh:"Escriba lo que le llamó la atención...", notesShare:"Compartir mis notas",
+ shared:"Notas copiadas. Péguelas en un mensaje o correo.",
+ giveH:"Dar", amount:"Cantidad", other:"Otra cantidad", fund:"Dar para", freq:"Con qué frecuencia",
+ funds:["Diezmo","Ofrenda","Distribución de comida","Fondo de construcción","Misiones"],
+ freqs:["Una vez","Semanal","Mensual"],
+ giveBtnA:"Dar", giveNote:"Solo demostración. No se cobra nada. Antes del lanzamiento, la iglesia elige un servicio de donaciones y su propia cuenta bancaria recibe las ofrendas.",
+ giveToast:"Demo: esto enviaría {a} a {f}. ¡Gracias!",
+ otherWays:"Otras formas de dar", ow1:"En persona", ow1s:"Servicio del domingo", ow2:"Por correo",
+ histH:"Mis ofrendas (este teléfono)", histNone:"Todavía no hay ofrendas",
+ prayH:"Oración", lineK:"Línea de oración", lineP:"Criollo todos los días a las 5:30 AM y 9:45 PM. Inglés los jueves a las 9:00 PM.",
+ callBtn:"📞 Llamar a la línea de oración", reqH:"Envíe una petición de oración",
+ pName:"Su nombre", pNamePh:"El primer nombre está bien", pText:"¿Cómo podemos orar por usted?", pTextPh:"Escriba su petición...",
+ pWho:"Quién puede verla", who:["Solo los pastores","Muro de oración"], pSend:"Enviar petición",
+ pNote:"Demo: las peticiones se quedan en este teléfono. En la app real, las peticiones privadas van solo a los pastores.",
+ wallH:"Muro de oración", prayed:"Oré", prayedN:"{n} oraron", pThanks:"Recibida. La iglesia orará con usted.",
+ pPrivate:"Enviada solo a los pastores.", pEmpty:"Primero escriba una petición.",
+ moreH:"Más", contactH:"Contacto", office:"Oficina de la iglesia", pLine:"Línea de oración", addr:"Dirección",
+ leadH:"Liderazgo", l1:"Pastor principal y fundador", l2:"Pastor asociado de educación", l3:"Administrador",
+ sbc:"Afiliada a la SBC y a la Convención Bautista de Florida.",
+ notifH:"Notificaciones", notifP:"La iglesia puede enviar un recordatorio antes del servicio, una alerta de oración o un aviso de distribución de comida.",
+ notifBtn:"Ver un ejemplo", notifSample:"Celebration International\nEl servicio empieza en 30 minutos. Culto en inglés a las 11:00 AM.",
+ back:"‹ Atrás", evNote:"Eventos de ejemplo para la demostración. La iglesia agrega las fechas reales.", addCal:"Agregar al calendario", sample:"EJEMPLO",
+ join:"Pedir unirme", joined:"Petición enviada al líder del grupo (demo).",
+ foodH:"Distribución de comida", foodK:"Ministerio comunitario",
+ foodP:"Fecha de ejemplo. Todos son bienvenidos. A nadie se le piden papeles para recibir comida.",
+ foodNeedH:"Comida para mi familia", fHouse:"Personas en mi casa", foodNeedBtn:"Guardar mi lugar",
+ foodToast:"Demo: su lugar quedaría guardado y recibiría un recordatorio el día antes.",
+ volH:"Servir", volP:"Escoja cómo puede ayudar:", vol:["Preparar","Empacar","Recibir","Manejar","Traducir"], volBtn:"Anótenme",
+ volToast:"Demo: el líder del equipo de comida recibiría su nombre y su tarea.",
+ kidsH:"Registro de niños", kidsP:"Muestre este código en la mesa de niños. Se necesita el mismo código para recogerlos.",
+ kidsCode:"Código de ejemplo. Cada domingo se hace un código nuevo.",
+ kidsNote:"Solo demostración. El registro real necesita la política de protección infantil de la iglesia y voluntarios capacitados.",
+ growH:"Crecer", growH2:"The Read: cómo actúa cuando le cuesta",
+ growP1:"La mayoría sabemos lo que es correcto. Lo difícil es hacerlo cuando cuesta algo. The Read le presenta situaciones reales, le muestra su patrón y le da una práctica para la semana.",
+ g1:"En línea", g1s:"En su teléfono", g2:"Privado", g2s:"Su resultado es suyo", g3:"Práctico", g3s:"Una práctica para probar",
+ tasteBtn:"Pruebe una muestra gratis", fullBtn:"Haga The Read",
+ growNote:"The Read es de Zealous Mirror Inc., socio de la iglesia. Es una herramienta de crecimiento, no consejería ni terapia.",
+ groupReadH:"Para grupos pequeños", groupReadP:"Un grupo puede hacer The Read junto y hablar de una situación cada semana. Pida a la oficina de la iglesia que lo organice.",
+ newH:"Soy nuevo aquí", newP:"¡Bienvenido! Cuéntenos un poco y alguien de la iglesia se comunicará con usted.",
+ cPhone:"Teléfono", cWant:"Me interesa", want:["Visitar el domingo","Bautismo","Grupo pequeño","Servir","Oración"],
+ cSend:"Enviar", newToast:"Demo: el equipo de bienvenida recibiría su tarjeta.",
+ nHome:"Inicio", nWatch:"Ver", nGive:"Dar", nPray:"Orar", nMore:"Más",
+ days:["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"],
+ eng:"Culto en inglés", cre:"Culto en criollo", inW:"en", now:"Ahora mismo",
+ d:"d", h:"h", m:"m"
 }};
 /* KJV is public domain */
 const VERSES=[["Bear ye one another's burdens, and so fulfil the law of Christ.","Galatians 6:2 (KJV)"],
@@ -539,16 +603,25 @@ const ADD = {
      instAnd:"Peze Enstale. App la ap louvri sou ekran ou, menm san siyal.", instBtn:"Enstale app la",
      shareH:"Pataje app la", shareP:"Voye lyen app la bay fanmi ak zanmi.", shareBtn:"Pataje lyen an",
      shareDone:"Lyen an kopye. Kole l nan yon tèks.", annK:"Anons", months:["Jan","Fev","Mas","Avr","Me","Jen","Jiy","Out","Sep","Okt","Nov","Des"],
-     foodNextL:"Pwochen distribisyon", giveGo:"N ap louvri paj pou bay legliz la..."}
+     foodNextL:"Pwochen distribisyon", giveGo:"N ap louvri paj pou bay legliz la..."},
+ es:{instH:"Ponga la app en su teléfono", instIOS:"En iPhone: toque el botón Compartir en Safari y luego Agregar a inicio.",
+     instAnd:"Toque Instalar. La app se abre desde su pantalla de inicio, aun sin señal.", instBtn:"Instalar la app",
+     shareH:"Compartir la app", shareP:"Envíe el enlace de la app a familiares y amigos.", shareBtn:"Compartir el enlace",
+     shareDone:"Enlace copiado. Péguelo en un mensaje.", annK:"Anuncio", months:["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"],
+     foodNextL:"Próxima distribución", giveGo:"Abriendo la página de ofrendas de la iglesia..."}
 };
-for (const l of ['en','ht']) Object.assign(S[l], ADD[l]);
+for (const l of Object.keys(ADD)) Object.assign(S[l], ADD[l]);
+// Languages offered. To add one: a block in S and ADD, a button in body.html, and its fields in content.json.
+const LANGS=['en','ht','es'];
 
 let C = JSON.parse(document.getElementById('content-fallback').textContent);
 let st={}; try{st=JSON.parse(localStorage.getItem('cic_app')||'{}')}catch(e){st={}}
 function save(k,v){st[k]=v;try{localStorage.setItem('cic_app',JSON.stringify(st))}catch(e){}}
-let lang = st.lang||((navigator.language||'').startsWith('ht')?'ht':'en'), amt=25, fundI=0, freqI=0, whoI=0;
-const T=k=>S[lang][k];
+const navLang=(navigator.language||'').slice(0,2);
+let lang = LANGS.includes(st.lang)?st.lang:(LANGS.includes(navLang)?navLang:'en'), amt=25, fundI=0, freqI=0, whoI=0;
+const T=k=>S[lang][k]??S.en[k];
 const L=o=>o[lang]??o.en;
+const Lf=(o,base)=>o[base+'_'+lang]??o[base+'_en'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tel=p=>'tel:+1'+String(p).replace(/\D/g,'');
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
@@ -557,7 +630,7 @@ function parseLocal(s){const [d,t]=s.split('T');const [y,mo,da]=d.split('-').map
 function fmtDate(s){const d=parseLocal(s);return `${T('days')[d.getDay()]}, ${T('months')[d.getMonth()]} ${d.getDate()} · ${hm(d.getHours()+':'+d.getMinutes())}`}
 const sampleTag=o=>o.sample?`<span class="sample">${T('sample')}</span>`:'';
 
-function setLang(l){lang=l;save('lang',l);render()}
+function setLang(l){if(!LANGS.includes(l))return;lang=l;save('lang',l);render()}
 function go(v){
   document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
   document.getElementById('v-'+v).classList.add('on');
@@ -621,7 +694,7 @@ function ics(i){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}));a.download='cic-event.ics';a.click();
 }
 function renderGroups(){
-  document.getElementById('groups').innerHTML=C.groups.map(g=>`<div class="card"><h3>${esc(L(g))}</h3><p>${esc(lang==='ht'?g.d_ht:g.d_en)}</p><button class="btn ghost" style="margin-top:10px;min-height:40px" data-act="toastT" data-arg="joined">${T('join')}</button></div>`).join('');
+  document.getElementById('groups').innerHTML=C.groups.map(g=>`<div class="card"><h3>${esc(L(g))}</h3><p>${esc(Lf(g,'d'))}</p><button class="btn ghost" style="margin-top:10px;min-height:40px" data-act="toastT" data-arg="joined">${T('join')}</button></div>`).join('');
 }
 function renderSermons(){
   document.getElementById('sermons').innerHTML=C.sermons.map((s,i)=>`<li><b>▶ ${esc(L(s))}${sampleTag(s)}</b><span><button class="btn ghost" style="min-height:36px;padding:0 12px" data-act="playSermon" data-arg="${i}">${T('liveBtn').split(' ')[0]}</button></span></li>`).join('');
@@ -630,7 +703,7 @@ function playSermon(i){const u=safeUrl(C.sermons[i].url); if(u) window.open(u,'_
 function renderChurch(){
   const c=C.church;
   document.getElementById('cShort').textContent=c.short;
-  document.getElementById('cPlace').textContent=lang==='ht'?c.place_ht:c.place_en;
+  document.getElementById('cPlace').textContent=Lf(c,'place');
   document.getElementById('mapsLink').href=safeUrl(c.maps_url)||'#';
   document.querySelectorAll('.addr').forEach(e=>e.textContent=c.address);
   const o=document.getElementById('officeTel'); o.textContent=c.office_phone; o.href=tel(c.office_phone);
@@ -638,7 +711,7 @@ function renderChurch(){
   document.querySelectorAll('.plTel').forEach(e=>e.href=tel(C.prayer_line.phone));
   document.getElementById('plSched').textContent=L(C.prayer_line);
   document.getElementById('leaders').innerHTML=C.leaders.map(x=>`<li><b>${esc(x.name)}</b><span>${esc(L(x))}</span></li>`).join('');
-  document.getElementById('affil').textContent=lang==='ht'?c.affiliation_ht:c.affiliation_en;
+  document.getElementById('affil').textContent=Lf(c,'affiliation');
   document.getElementById('sundayList').innerHTML=C.sunday.map(x=>`<li><b>${esc(L(x))}</b><span>${esc(hm(x.time))}</span></li>`).join('')+`<li><b>${T('w5')}</b><span>${T('w5s')}</span></li>`;
   document.getElementById('readTaste').href=safeUrl(C.links.read_taste)||'#';
   document.getElementById('readFull').href=safeUrl(C.links.read_full)||'#';
@@ -691,9 +764,8 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;renderI
 async function doInstall(){if(!deferred)return;deferred.prompt();const r=await deferred.userChoice.catch(()=>null);deferred=null;if(r&&r.outcome==='accepted')save('instDismissed',true);renderInstall()}
 
 function render(){
-  document.documentElement.lang = lang==='ht'?'ht':'en';
-  document.getElementById('lEN').classList.toggle('on',lang==='en');
-  document.getElementById('lHT').classList.toggle('on',lang==='ht');
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-act="setLang"]').forEach(b=>b.classList.toggle('on',b.dataset.arg===lang));
   document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=T(el.dataset.t)});
   document.querySelectorAll('[data-ph]').forEach(el=>{el.placeholder=T(el.dataset.ph)});
   const v=VERSES[nowET().getDay()]; document.getElementById('verse').textContent='"'+v[0]+'"'; document.getElementById('verseRef').textContent=v[1];

@@ -21,7 +21,7 @@ page = f"""<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#00263F">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="The Celebration International Church app: service times, livestream, giving, prayer, events and food distribution, in English and Kreyòl.">
+<meta name="description" content="The Celebration International Church app: service times, livestream, giving, prayer, events and food distribution, in English, Kreyòl and Spanish.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">

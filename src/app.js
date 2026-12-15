@@ -9,16 +9,25 @@ const ADD = {
      instAnd:"Peze Enstale. App la ap louvri sou ekran ou, menm san siyal.", instBtn:"Enstale app la",
      shareH:"Pataje app la", shareP:"Voye lyen app la bay fanmi ak zanmi.", shareBtn:"Pataje lyen an",
      shareDone:"Lyen an kopye. Kole l nan yon tèks.", annK:"Anons", months:["Jan","Fev","Mas","Avr","Me","Jen","Jiy","Out","Sep","Okt","Nov","Des"],
-     foodNextL:"Pwochen distribisyon", giveGo:"N ap louvri paj pou bay legliz la..."}
+     foodNextL:"Pwochen distribisyon", giveGo:"N ap louvri paj pou bay legliz la..."},
+ es:{instH:"Ponga la app en su teléfono", instIOS:"En iPhone: toque el botón Compartir en Safari y luego Agregar a inicio.",
+     instAnd:"Toque Instalar. La app se abre desde su pantalla de inicio, aun sin señal.", instBtn:"Instalar la app",
+     shareH:"Compartir la app", shareP:"Envíe el enlace de la app a familiares y amigos.", shareBtn:"Compartir el enlace",
+     shareDone:"Enlace copiado. Péguelo en un mensaje.", annK:"Anuncio", months:["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"],
+     foodNextL:"Próxima distribución", giveGo:"Abriendo la página de ofrendas de la iglesia..."}
 };
-for (const l of ['en','ht']) Object.assign(S[l], ADD[l]);
+for (const l of Object.keys(ADD)) Object.assign(S[l], ADD[l]);
+// Languages offered. To add one: a block in S and ADD, a button in body.html, and its fields in content.json.
+const LANGS=['en','ht','es'];
 
 let C = JSON.parse(document.getElementById('content-fallback').textContent);
 let st={}; try{st=JSON.parse(localStorage.getItem('cic_app')||'{}')}catch(e){st={}}
 function save(k,v){st[k]=v;try{localStorage.setItem('cic_app',JSON.stringify(st))}catch(e){}}
-let lang = st.lang||((navigator.language||'').startsWith('ht')?'ht':'en'), amt=25, fundI=0, freqI=0, whoI=0;
-const T=k=>S[lang][k];
+const navLang=(navigator.language||'').slice(0,2);
+let lang = LANGS.includes(st.lang)?st.lang:(LANGS.includes(navLang)?navLang:'en'), amt=25, fundI=0, freqI=0, whoI=0;
+const T=k=>S[lang][k]??S.en[k];
 const L=o=>o[lang]??o.en;
+const Lf=(o,base)=>o[base+'_'+lang]??o[base+'_en'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tel=p=>'tel:+1'+String(p).replace(/\D/g,'');
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
@@ -27,7 +36,7 @@ function parseLocal(s){const [d,t]=s.split('T');const [y,mo,da]=d.split('-').map
 function fmtDate(s){const d=parseLocal(s);return `${T('days')[d.getDay()]}, ${T('months')[d.getMonth()]} ${d.getDate()} · ${hm(d.getHours()+':'+d.getMinutes())}`}
 const sampleTag=o=>o.sample?`<span class="sample">${T('sample')}</span>`:'';
 
-function setLang(l){lang=l;save('lang',l);render()}
+function setLang(l){if(!LANGS.includes(l))return;lang=l;save('lang',l);render()}
 function go(v){
   document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
   document.getElementById('v-'+v).classList.add('on');
@@ -91,7 +100,7 @@ function ics(i){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}));a.download='cic-event.ics';a.click();
 }
 function renderGroups(){
-  document.getElementById('groups').innerHTML=C.groups.map(g=>`<div class="card"><h3>${esc(L(g))}</h3><p>${esc(lang==='ht'?g.d_ht:g.d_en)}</p><button class="btn ghost" style="margin-top:10px;min-height:40px" data-act="toastT" data-arg="joined">${T('join')}</button></div>`).join('');
+  document.getElementById('groups').innerHTML=C.groups.map(g=>`<div class="card"><h3>${esc(L(g))}</h3><p>${esc(Lf(g,'d'))}</p><button class="btn ghost" style="margin-top:10px;min-height:40px" data-act="toastT" data-arg="joined">${T('join')}</button></div>`).join('');
 }
 function renderSermons(){
   document.getElementById('sermons').innerHTML=C.sermons.map((s,i)=>`<li><b>▶ ${esc(L(s))}${sampleTag(s)}</b><span><button class="btn ghost" style="min-height:36px;padding:0 12px" data-act="playSermon" data-arg="${i}">${T('liveBtn').split(' ')[0]}</button></span></li>`).join('');
@@ -100,7 +109,7 @@ function playSermon(i){const u=safeUrl(C.sermons[i].url); if(u) window.open(u,'_
 function renderChurch(){
   const c=C.church;
   document.getElementById('cShort').textContent=c.short;
-  document.getElementById('cPlace').textContent=lang==='ht'?c.place_ht:c.place_en;
+  document.getElementById('cPlace').textContent=Lf(c,'place');
   document.getElementById('mapsLink').href=safeUrl(c.maps_url)||'#';
   document.querySelectorAll('.addr').forEach(e=>e.textContent=c.address);
   const o=document.getElementById('officeTel'); o.textContent=c.office_phone; o.href=tel(c.office_phone);
@@ -108,7 +117,7 @@ function renderChurch(){
   document.querySelectorAll('.plTel').forEach(e=>e.href=tel(C.prayer_line.phone));
   document.getElementById('plSched').textContent=L(C.prayer_line);
   document.getElementById('leaders').innerHTML=C.leaders.map(x=>`<li><b>${esc(x.name)}</b><span>${esc(L(x))}</span></li>`).join('');
-  document.getElementById('affil').textContent=lang==='ht'?c.affiliation_ht:c.affiliation_en;
+  document.getElementById('affil').textContent=Lf(c,'affiliation');
   document.getElementById('sundayList').innerHTML=C.sunday.map(x=>`<li><b>${esc(L(x))}</b><span>${esc(hm(x.time))}</span></li>`).join('')+`<li><b>${T('w5')}</b><span>${T('w5s')}</span></li>`;
   document.getElementById('readTaste').href=safeUrl(C.links.read_taste)||'#';
   document.getElementById('readFull').href=safeUrl(C.links.read_full)||'#';
@@ -161,9 +170,8 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;renderI
 async function doInstall(){if(!deferred)return;deferred.prompt();const r=await deferred.userChoice.catch(()=>null);deferred=null;if(r&&r.outcome==='accepted')save('instDismissed',true);renderInstall()}
 
 function render(){
-  document.documentElement.lang = lang==='ht'?'ht':'en';
-  document.getElementById('lEN').classList.toggle('on',lang==='en');
-  document.getElementById('lHT').classList.toggle('on',lang==='ht');
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-act="setLang"]').forEach(b=>b.classList.toggle('on',b.dataset.arg===lang));
   document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=T(el.dataset.t)});
   document.querySelectorAll('[data-ph]').forEach(el=>{el.placeholder=T(el.dataset.ph)});
   const v=VERSES[nowET().getDay()]; document.getElementById('verse').textContent='"'+v[0]+'"'; document.getElementById('verseRef').textContent=v[1];

@@ -4,7 +4,7 @@ Everything the church changes lives in one file: content.json. You do not need t
 
 ## What you can change in content.json
 
-- **sunday**: service times and names, in English (en) and Kreyòl (ht). Mark the worship services with "worship": true, and the countdown on the home screen follows them.
+- **sunday**: service times and names, in English (en), Kreyòl (ht) and Spanish (es). Every name and description has the same three versions. Mark the worship services with "worship": true, and the countdown on the home screen follows them.
 - **prayer_line**: the number and the schedule.
 - **events**: name, date and time (for example "2027-01-09T09:00"), and how many hours it lasts. Set "sample" to false once it is real. Past events drop off by themselves.
 - **food_next**: the next food distribution date.

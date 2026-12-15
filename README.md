@@ -1,6 +1,6 @@
 # cic-app
 
-Celebration International Church app: installable, bilingual (English and Kreyol), offline-ready
+Celebration International Church app: installable, in English, Kreyol and Spanish, offline-ready
 
 ## What this is not
 

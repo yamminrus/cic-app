@@ -1,7 +1,7 @@
 {
   "name": "Celebration International Church",
   "short_name": "CIC",
-  "description": "Service times, livestream, giving, prayer, events and food distribution, in English and Kreyòl.",
+  "description": "Service times, livestream, giving, prayer, events and food distribution, in English, Kreyòl and Spanish.",
   "start_url": "./index.html#home",
   "scope": "./",
   "display": "standalone",
