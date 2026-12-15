@@ -37,7 +37,7 @@ function go(v){
   document.getElementById('scroll').scrollTop=0;
   if(location.hash!=='#'+v) history.replaceState(null,'','#'+v);
 }
-let tt; function toast(h){const t=document.getElementById('toast');t.innerHTML=h;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3600)}
+let tt; function toast(h){const t=document.getElementById('toast');t.textContent=h;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3600)}
 function openLink(key,demoMsg){const u=safeUrl(C.links[key]); if(u) window.open(u,'_blank','noopener'); else toast(T(demoMsg))}
 
 function chips(id,arr,sel,fn){
@@ -66,7 +66,7 @@ function give(){
 const seedWall=[{n:"Marie",t:"Healing for my mother after her surgery.",c:7},{n:"Jean",t:"Mwen bezwen travay. Priye pou mwen.",c:12},{n:"Guest",t:"Thank you God for a safe trip home.",c:4}];
 const wallData=()=>st.wall||seedWall.map(x=>({...x}));
 function renderWall(){
-  document.getElementById('wall').innerHTML=wallData().map((p,i)=>`<div class="card pray"><small>${esc(p.n)}</small><p style="color:var(--ink)">${esc(p.t)}</p><div class="row"><small>${T('prayedN').replace('{n}',p.c)}</small><button class="btn ghost" style="min-height:40px" onclick="prayed(${i})">🙏 ${T('prayed')}</button></div></div>`).join('');
+  document.getElementById('wall').innerHTML=wallData().map((p,i)=>`<div class="card pray"><small>${esc(p.n)}</small><p style="color:var(--ink)">${esc(p.t)}</p><div class="row"><small>${T('prayedN').replace('{n}',p.c)}</small><button class="btn ghost" style="min-height:40px" data-act="prayed" data-arg="${i}">🙏 ${T('prayed')}</button></div></div>`).join('');
 }
 function prayed(i){const w=wallData();w[i].c++;save('wall',w);renderWall()}
 function whoPick(i){whoI=i;chips('pWho',T('who'),whoI,whoPick)}
@@ -81,7 +81,7 @@ function upcoming(){const now=new Date(Date.now()-6*36e5);return C.events.map((e
 function renderEvents(){
   const ev=upcoming();
   document.getElementById('events').innerHTML=ev.map(e=>{const d=parseLocal(e.start);
-   return `<div class="card ev"><div class="date"><b>${d.getDate()}</b><span>${T('months')[d.getMonth()]}</span></div><div style="flex:1"><h3>${esc(L(e))}${sampleTag(e)}</h3><p>${esc(fmtDate(e.start))}</p><button class="btn ghost" style="margin-top:8px;min-height:40px" onclick="ics(${e.i})">${T('addCal')}</button></div></div>`}).join('');
+   return `<div class="card ev"><div class="date"><b>${d.getDate()}</b><span>${T('months')[d.getMonth()]}</span></div><div style="flex:1"><h3>${esc(L(e))}${sampleTag(e)}</h3><p>${esc(fmtDate(e.start))}</p><button class="btn ghost" style="margin-top:8px;min-height:40px" data-act="ics" data-arg="${e.i}">${T('addCal')}</button></div></div>`}).join('');
 }
 function ics(i){
   const e=C.events[i]; const d=parseLocal(e.start); const p=n=>String(n).padStart(2,'0');
@@ -91,10 +91,10 @@ function ics(i){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}));a.download='cic-event.ics';a.click();
 }
 function renderGroups(){
-  document.getElementById('groups').innerHTML=C.groups.map(g=>`<div class="card"><h3>${esc(L(g))}</h3><p>${esc(lang==='ht'?g.d_ht:g.d_en)}</p><button class="btn ghost" style="margin-top:10px;min-height:40px" onclick="toast(T('joined'))">${T('join')}</button></div>`).join('');
+  document.getElementById('groups').innerHTML=C.groups.map(g=>`<div class="card"><h3>${esc(L(g))}</h3><p>${esc(lang==='ht'?g.d_ht:g.d_en)}</p><button class="btn ghost" style="margin-top:10px;min-height:40px" data-act="toastT" data-arg="joined">${T('join')}</button></div>`).join('');
 }
 function renderSermons(){
-  document.getElementById('sermons').innerHTML=C.sermons.map((s,i)=>`<li><b>▶ ${esc(L(s))}${sampleTag(s)}</b><span><button class="btn ghost" style="min-height:36px;padding:0 12px" onclick="playSermon(${i})">${T('liveBtn').split(' ')[0]}</button></span></li>`).join('');
+  document.getElementById('sermons').innerHTML=C.sermons.map((s,i)=>`<li><b>▶ ${esc(L(s))}${sampleTag(s)}</b><span><button class="btn ghost" style="min-height:36px;padding:0 12px" data-act="playSermon" data-arg="${i}">${T('liveBtn').split(' ')[0]}</button></span></li>`).join('');
 }
 function playSermon(i){const u=safeUrl(C.sermons[i].url); if(u) window.open(u,'_blank','noopener'); else toast(T('sermonNote'))}
 function renderChurch(){
@@ -109,7 +109,7 @@ function renderChurch(){
   document.getElementById('plSched').textContent=L(C.prayer_line);
   document.getElementById('leaders').innerHTML=C.leaders.map(x=>`<li><b>${esc(x.name)}</b><span>${esc(L(x))}</span></li>`).join('');
   document.getElementById('affil').textContent=lang==='ht'?c.affiliation_ht:c.affiliation_en;
-  document.getElementById('sundayList').innerHTML=C.sunday.map(x=>`<li><b>${esc(L(x))}</b><span>${hm(x.time)}</span></li>`).join('')+`<li><b>${T('w5')}</b><span>${T('w5s')}</span></li>`;
+  document.getElementById('sundayList').innerHTML=C.sunday.map(x=>`<li><b>${esc(L(x))}</b><span>${esc(hm(x.time))}</span></li>`).join('')+`<li><b>${T('w5')}</b><span>${T('w5s')}</span></li>`;
   document.getElementById('readTaste').href=safeUrl(C.links.read_taste)||'#';
   document.getElementById('readFull').href=safeUrl(C.links.read_full)||'#';
   const f=C.food_next; document.getElementById('foodNext').innerHTML= f? `${T('foodNextL')}: ${esc(fmtDate(f.start))}${sampleTag(f)}`:'';
@@ -184,3 +184,13 @@ if(location.protocol.startsWith('http')){
   fetch('content.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.church){C=j;render()}}).catch(()=>{});
   if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
+
+// One listener for every button: no inline handlers, so the page can run under a strict
+// Content Security Policy. Only the actions named here can be triggered from the markup.
+const ACTIONS={go,setLang,give,addPrayer,shareApp,shareNotes,doInstall,openLink,
+  toastT:k=>toast(T(k)), ics:i=>ics(+i), playSermon:i=>playSermon(+i), prayed:i=>prayed(+i)};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]'); if(!el) return;
+  if(!Object.prototype.hasOwnProperty.call(ACTIONS,el.dataset.act)) return;
+  if(el.tagName==='A') e.preventDefault(); ACTIONS[el.dataset.act](el.dataset.arg,el.dataset.arg2)});
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.in;
+  if(k==='amt') pickAmt(e.target.value,true); else if(k==='notes') save('notes',e.target.value)});

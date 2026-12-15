@@ -14,6 +14,10 @@ run () {
 # public and the author's private work is not.
 run "no private code" "$PY" tools/selftest_no_ecosystem_code.py
 
+# The app itself: CSP, no inline handlers, text-only notices, https-only links.
+run "app security" "$PY" tools/selftest_app_security.py
+run "app security proven" "$PY" tools/selftest_app_security.py --prove
+
 printf '\n'
 if [ "$fail" -eq 0 ]; then printf '\033[32mALL GATES GREEN\033[0m\n'
 else printf '\033[31m%d GATE(S) RED\033[0m\n' "$fail"; fi

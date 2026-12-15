@@ -1,4 +1,4 @@
-const CACHE = 'cic-app-ebfe82bfc5';
+const CACHE = 'cic-app-5001a74250';
 const CORE = ['./', 'index.html', 'content.json', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
@@ -13,6 +13,7 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
   // network first for content and the page, so updates show up; cache when offline
   e.respondWith(fetch(e.request).then(r => {
-    const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r;
+    if (r.ok && r.type === 'basic') { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
+    return r;
   }).catch(() => caches.match(e.request).then(m => m || caches.match('index.html'))));
 });

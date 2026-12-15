@@ -81,7 +81,7 @@ textarea{min-height:96px;resize:vertical}
 .tabs button.on i{transform:scale(1.1)}
 .toast{position:absolute;left:14px;right:14px;top:58px;background:#0b1620;color:#fff;border-radius:16px;padding:12px 14px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.3);transform:translateY(-140%);transition:transform .3s;z-index:9}
 .toast{visibility:hidden}.toast.show{transform:none;visibility:visible}
-.toast b{color:var(--gold2)}
+.toast{white-space:pre-line}
 .verse{font-family:Georgia,serif;font-size:18px;line-height:1.5;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 

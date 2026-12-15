@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bpyiNqBsOEP/4V7Ky/+5aEI6ZV2+jiuPEgFiOTP5v3A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#00263F">
 <meta name="robots" content="noindex, nofollow">
@@ -96,7 +98,7 @@ textarea{min-height:96px;resize:vertical}
 .tabs button.on i{transform:scale(1.1)}
 .toast{position:absolute;left:14px;right:14px;top:58px;background:#0b1620;color:#fff;border-radius:16px;padding:12px 14px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.3);transform:translateY(-140%);transition:transform .3s;z-index:9}
 .toast{visibility:hidden}.toast.show{transform:none;visibility:visible}
-.toast b{color:var(--gold2)}
+.toast{white-space:pre-line}
 .verse{font-family:Georgia,serif;font-size:18px;line-height:1.5;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 
@@ -131,8 +133,8 @@ textarea{min-height:96px;resize:vertical}
       <div class="mark">✝</div>
       <div><b id="cShort"></b><small id="cPlace"></small></div>
       <div class="lang" role="group" aria-label="Language">
-        <button id="lEN" class="on" onclick="setLang('en')">EN</button>
-        <button id="lHT" onclick="setLang('ht')">KR</button>
+        <button id="lEN" class="on" data-act="setLang" data-arg="en">EN</button>
+        <button id="lHT" data-act="setLang" data-arg="ht">KR</button>
       </div>
     </header>
 
@@ -145,7 +147,7 @@ textarea{min-height:96px;resize:vertical}
           <div class="count" id="countdown">...</div>
           <p id="nextLabel"></p>
           <div class="row" style="margin-top:12px">
-            <button class="btn gold" onclick="go('watch')" data-t="watchBtn"></button>
+            <button class="btn gold" data-act="go" data-arg="watch" data-t="watchBtn"></button>
             <a class="btn ghost" id="mapsLink" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)" target="_blank" rel="noopener" data-t="dirBtn"></a>
           </div>
         </div>
@@ -155,7 +157,7 @@ textarea{min-height:96px;resize:vertical}
         <div class="card install" id="installCard" hidden>
           <h3 style="color:#fff" data-t="instH"></h3>
           <p id="instP"></p>
-          <button class="btn gold block" style="margin-top:12px" id="instBtn" onclick="doInstall()" data-t="instBtn" hidden></button>
+          <button class="btn gold block" style="margin-top:12px" id="instBtn" data-act="doInstall" data-t="instBtn" hidden></button>
         </div>
 
         <div class="card">
@@ -165,17 +167,17 @@ textarea{min-height:96px;resize:vertical}
         </div>
 
         <div class="grid2" style="margin-bottom:14px">
-          <button class="tile" onclick="go('pray')"><i>🙏</i><b data-t="tPray"></b><span data-t="tPrayS"></span></button>
-          <button class="tile" onclick="go('give')"><i>💛</i><b data-t="tGive"></b><span data-t="tGiveS"></span></button>
-          <button class="tile" onclick="go('events')"><i>📅</i><b data-t="tEvents"></b><span data-t="tEventsS"></span></button>
-          <button class="tile" onclick="go('food')"><i>🥫</i><b data-t="tFood"></b><span data-t="tFoodS"></span></button>
+          <button class="tile" data-act="go" data-arg="pray"><i>🙏</i><b data-t="tPray"></b><span data-t="tPrayS"></span></button>
+          <button class="tile" data-act="go" data-arg="give"><i>💛</i><b data-t="tGive"></b><span data-t="tGiveS"></span></button>
+          <button class="tile" data-act="go" data-arg="events"><i>📅</i><b data-t="tEvents"></b><span data-t="tEventsS"></span></button>
+          <button class="tile" data-act="go" data-arg="food"><i>🥫</i><b data-t="tFood"></b><span data-t="tFoodS"></span></button>
         </div>
 
         <div class="card read">
           <div class="kicker" style="color:#8a6d00" data-t="growK"></div>
           <h3 data-t="readH"></h3>
           <p data-t="readP"></p>
-          <button class="btn navy block" style="margin-top:12px" onclick="go('grow')" data-t="readBtn"></button>
+          <button class="btn navy block" style="margin-top:12px" data-act="go" data-arg="grow" data-t="readBtn"></button>
         </div>
 
         <div class="card">
@@ -191,7 +193,7 @@ textarea{min-height:96px;resize:vertical}
           <div class="kicker" data-t="liveK"></div>
           <h3 style="color:#fff;margin-top:4px" id="liveState"></h3>
           <p data-t="liveP"></p>
-          <button class="btn gold block" style="margin-top:12px" onclick="openLink('livestream','liveToast')" data-t="liveBtn"></button>
+          <button class="btn gold block" style="margin-top:12px" data-act="openLink" data-arg="livestream" data-arg2="liveToast" data-t="liveBtn"></button>
         </div>
         <div class="card">
           <h3 data-t="recentH"></h3>
@@ -200,8 +202,8 @@ textarea{min-height:96px;resize:vertical}
         <div class="card">
           <h3 data-t="notesH"></h3>
           <p data-t="notesP"></p>
-          <textarea id="notes" data-ph="notesPh" oninput="save('notes',this.value)"></textarea>
-          <button class="btn ghost block" style="margin-top:10px" onclick="shareNotes()" data-t="notesShare"></button>
+          <textarea id="notes" data-ph="notesPh" data-in="notes"></textarea>
+          <button class="btn ghost block" style="margin-top:10px" data-act="shareNotes" data-t="notesShare"></button>
         </div>
       </section>
 
@@ -212,12 +214,12 @@ textarea{min-height:96px;resize:vertical}
           <label data-t="amount"></label>
           <div class="chips" id="amounts"></div>
           <label for="otherAmt" data-t="other"></label>
-          <input id="otherAmt" inputmode="decimal" placeholder="$" oninput="pickAmt(this.value,true)">
+          <input id="otherAmt" inputmode="decimal" placeholder="$" data-in="amt">
           <label for="fund" data-t="fund"></label>
           <select id="fund"></select>
           <label data-t="freq"></label>
           <div class="chips" id="freqs"></div>
-          <button class="btn gold block" style="margin-top:16px" onclick="give()" id="giveBtn"></button>
+          <button class="btn gold block" style="margin-top:16px" data-act="give" id="giveBtn"></button>
           <p class="note" data-t="giveNote"></p>
         </div>
         <div class="card">
@@ -247,7 +249,7 @@ textarea{min-height:96px;resize:vertical}
           <textarea id="pText" data-ph="pTextPh"></textarea>
           <label data-t="pWho"></label>
           <div class="chips" id="pWho"></div>
-          <button class="btn navy block" style="margin-top:14px" onclick="addPrayer()" data-t="pSend"></button>
+          <button class="btn navy block" style="margin-top:14px" data-act="addPrayer" data-t="pSend"></button>
           <p class="note" data-t="pNote"></p>
         </div>
         <h3 style="margin:4px 0 10px" data-t="wallH"></h3>
@@ -258,12 +260,12 @@ textarea{min-height:96px;resize:vertical}
       <section class="view" id="v-more">
         <h2 data-t="moreH"></h2>
         <div class="grid2">
-          <button class="tile" onclick="go('events')"><i>📅</i><b data-t="tEvents"></b><span data-t="tEventsS"></span></button>
-          <button class="tile" onclick="go('groups')"><i>👥</i><b data-t="tGroups"></b><span data-t="tGroupsS"></span></button>
-          <button class="tile" onclick="go('food')"><i>🥫</i><b data-t="tFood"></b><span data-t="tFoodS"></span></button>
-          <button class="tile" onclick="go('kids')"><i>🧒</i><b data-t="tKids"></b><span data-t="tKidsS"></span></button>
-          <button class="tile" onclick="go('grow')"><i>🌱</i><b data-t="tGrow"></b><span data-t="tGrowS"></span></button>
-          <button class="tile" onclick="go('connect')"><i>👋</i><b data-t="tNew"></b><span data-t="tNewS"></span></button>
+          <button class="tile" data-act="go" data-arg="events"><i>📅</i><b data-t="tEvents"></b><span data-t="tEventsS"></span></button>
+          <button class="tile" data-act="go" data-arg="groups"><i>👥</i><b data-t="tGroups"></b><span data-t="tGroupsS"></span></button>
+          <button class="tile" data-act="go" data-arg="food"><i>🥫</i><b data-t="tFood"></b><span data-t="tFoodS"></span></button>
+          <button class="tile" data-act="go" data-arg="kids"><i>🧒</i><b data-t="tKids"></b><span data-t="tKidsS"></span></button>
+          <button class="tile" data-act="go" data-arg="grow"><i>🌱</i><b data-t="tGrow"></b><span data-t="tGrowS"></span></button>
+          <button class="tile" data-act="go" data-arg="connect"><i>👋</i><b data-t="tNew"></b><span data-t="tNewS"></span></button>
         </div>
         <div class="card" style="margin-top:14px">
           <h3 data-t="contactH"></h3>
@@ -281,29 +283,29 @@ textarea{min-height:96px;resize:vertical}
         <div class="card">
           <h3 data-t="notifH"></h3>
           <p data-t="notifP"></p>
-          <button class="btn ghost block" style="margin-top:10px" onclick="toast(T('notifSample'))" data-t="notifBtn"></button>
+          <button class="btn ghost block" style="margin-top:10px" data-act="toastT" data-arg="notifSample" data-t="notifBtn"></button>
         </div>
         <div class="card">
           <h3 data-t="shareH"></h3>
           <p data-t="shareP"></p>
-          <button class="btn ghost block" style="margin-top:10px" onclick="shareApp()" data-t="shareBtn"></button>
+          <button class="btn ghost block" style="margin-top:10px" data-act="shareApp" data-t="shareBtn"></button>
         </div>
       </section>
 
       <section class="view" id="v-events">
-        <button class="back" onclick="go('more')" data-t="back"></button>
+        <button class="back" data-act="go" data-arg="more" data-t="back"></button>
         <h2 data-t="tEvents"></h2>
         <div id="events"></div>
       </section>
 
       <section class="view" id="v-groups">
-        <button class="back" onclick="go('more')" data-t="back"></button>
+        <button class="back" data-act="go" data-arg="more" data-t="back"></button>
         <h2 data-t="tGroups"></h2>
         <div id="groups"></div>
       </section>
 
       <section class="view" id="v-food">
-        <button class="back" onclick="go('more')" data-t="back"></button>
+        <button class="back" data-act="go" data-arg="more" data-t="back"></button>
         <h2 data-t="foodH"></h2>
         <div class="card hero">
           <div class="kicker" data-t="foodK"></div>
@@ -314,18 +316,18 @@ textarea{min-height:96px;resize:vertical}
           <h3 data-t="foodNeedH"></h3>
           <label for="fHouse" data-t="fHouse"></label>
           <select id="fHouse"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select>
-          <button class="btn navy block" style="margin-top:12px" onclick="toast(T('foodToast'))" data-t="foodNeedBtn"></button>
+          <button class="btn navy block" style="margin-top:12px" data-act="toastT" data-arg="foodToast" data-t="foodNeedBtn"></button>
         </div>
         <div class="card">
           <h3 data-t="volH"></h3>
           <p data-t="volP"></p>
           <div class="chips" id="volRoles" style="margin-top:10px"></div>
-          <button class="btn gold block" style="margin-top:12px" onclick="toast(T('volToast'))" data-t="volBtn"></button>
+          <button class="btn gold block" style="margin-top:12px" data-act="toastT" data-arg="volToast" data-t="volBtn"></button>
         </div>
       </section>
 
       <section class="view" id="v-kids">
-        <button class="back" onclick="go('more')" data-t="back"></button>
+        <button class="back" data-act="go" data-arg="more" data-t="back"></button>
         <h2 data-t="kidsH"></h2>
         <div class="card" style="text-align:center">
           <p data-t="kidsP"></p>
@@ -337,7 +339,7 @@ textarea{min-height:96px;resize:vertical}
       </section>
 
       <section class="view" id="v-grow">
-        <button class="back" onclick="go('more')" data-t="back"></button>
+        <button class="back" data-act="go" data-arg="more" data-t="back"></button>
         <h2 data-t="growH"></h2>
         <div class="card read">
           <div class="kicker" style="color:#8a6d00">The Read · Zealous Mirror</div>
@@ -359,7 +361,7 @@ textarea{min-height:96px;resize:vertical}
       </section>
 
       <section class="view" id="v-connect">
-        <button class="back" onclick="go('more')" data-t="back"></button>
+        <button class="back" data-act="go" data-arg="more" data-t="back"></button>
         <h2 data-t="newH"></h2>
         <div class="card">
           <p data-t="newP"></p>
@@ -367,23 +369,23 @@ textarea{min-height:96px;resize:vertical}
           <label for="cPhone" data-t="cPhone"></label><input id="cPhone" inputmode="tel">
           <label data-t="cWant"></label>
           <div class="chips" id="cWant"></div>
-          <button class="btn gold block" style="margin-top:14px" onclick="toast(T('newToast'))" data-t="cSend"></button>
+          <button class="btn gold block" style="margin-top:14px" data-act="toastT" data-arg="newToast" data-t="cSend"></button>
         </div>
       </section>
     </div>
 
     <nav class="tabs" aria-label="App">
-      <button class="on" id="tb-home" onclick="go('home')"><i>⌂</i><span data-t="nHome"></span></button>
-      <button id="tb-watch" onclick="go('watch')"><i>▶</i><span data-t="nWatch"></span></button>
-      <button id="tb-give" onclick="go('give')"><i>♥</i><span data-t="nGive"></span></button>
-      <button id="tb-pray" onclick="go('pray')"><i>✦</i><span data-t="nPray"></span></button>
-      <button id="tb-more" onclick="go('more')"><i>☰</i><span data-t="nMore"></span></button>
+      <button class="on" id="tb-home" data-act="go" data-arg="home"><i>⌂</i><span data-t="nHome"></span></button>
+      <button id="tb-watch" data-act="go" data-arg="watch"><i>▶</i><span data-t="nWatch"></span></button>
+      <button id="tb-give" data-act="go" data-arg="give"><i>♥</i><span data-t="nGive"></span></button>
+      <button id="tb-pray" data-act="go" data-arg="pray"><i>✦</i><span data-t="nPray"></span></button>
+      <button id="tb-more" data-act="go" data-arg="more"><i>☰</i><span data-t="nMore"></span></button>
     </nav>
   </div>
 </div>
 
 <script id="content-fallback" type="application/json">{"_readme": "The church office edits this file to update the app. Times are Eastern. Leave a link empty (\"\") until the church has it; the app then shows a demo message. Set sample to false once an item is real.", "church": {"name": "Celebration International Church", "short": "Celebration International", "place_en": "West Park, Florida", "place_ht": "West Park, Florid", "address": "3210 SW 59 Ter, West Park, FL 33023", "maps_url": "https://maps.apple.com/?q=3210+SW+59+Ter,+West+Park,+FL+33023", "office_phone": "(954) 446-7533", "affiliation_en": "Affiliated with the SBC and the Florida Baptist Convention.", "affiliation_ht": "Afilye ak SBC ak Florida Baptist Convention."}, "links": {"livestream": "", "giving": "", "read_taste": "https://zealousmirror.com/read/taste?ref=cic_app", "read_full": "https://zealousmirror.com/read?ref=cic_app"}, "sunday": [{"time": "10:30", "en": "Creole Connect and Sunday School", "ht": "Creole Connect ak Lekòl Dimanch"}, {"time": "11:00", "en": "English worship", "ht": "Sèvis an Anglè", "worship": true}, {"time": "11:30", "en": "English small group study", "ht": "Ti gwoup etid an Anglè"}, {"time": "12:00", "en": "Creole worship", "ht": "Sèvis an Kreyòl", "worship": true}], "prayer_line": {"phone": "(205) 825-9756", "en": "Creole daily at 5:30 AM and 9:45 PM. English Thursdays at 9:00 PM.", "ht": "Kreyòl chak jou a 5:30 AM ak 9:45 PM. Anglè jedi a 9:00 PM."}, "leaders": [{"name": "Pastor Israel Francois", "en": "Senior Pastor and Founder", "ht": "Pastè Prensipal ak Fondatè"}, {"name": "Eddy Bien Aime", "en": "Associate Pastor of Education", "ht": "Pastè Asosye pou Edikasyon"}, {"name": "Saul Ernest", "en": "Administrator", "ht": "Administratè"}], "events": [{"start": "2026-12-31T22:00", "hours": 2, "en": "Watch night service", "ht": "Sèvis Watch Night", "sample": true}, {"start": "2027-01-09T09:00", "hours": 3, "en": "Community food distribution", "ht": "Distribisyon manje nan kominote a", "sample": true}, {"start": "2027-01-16T08:00", "hours": 2, "en": "Men's ministry breakfast", "ht": "Dejene ministè gason yo", "sample": true}, {"start": "2027-01-23T18:00", "hours": 2, "en": "Sisters of Integrity gathering", "ht": "Rankont Sisters of Integrity", "sample": true}], "food_next": {"start": "2027-01-09T09:00", "sample": true}, "groups": [{"en": "Connect Small Groups", "ht": "Connect Small Groups", "d_en": "Sundays 10:30 AM Creole, 11:30 AM English", "d_ht": "Dimanch 10:30 AM Kreyòl, 11:30 AM Anglè"}, {"en": "Discipleship and Bible Study", "ht": "Disip ak Etid Biblik", "d_en": "Wednesday home Bible studies in Broward", "d_ht": "Etid biblik lakay mèkredi nan Broward"}, {"en": "Men's Ministry", "ht": "Ministè Gason", "d_en": "Ages 13 and up", "d_ht": "13 an oswa plis"}, {"en": "CIC Sisters of Integrity", "ht": "CIC Sisters of Integrity", "d_en": "Women's ministry", "d_ht": "Ministè fanm"}, {"en": "Fellowship Ministry", "ht": "Ministè Fratènite", "d_en": "Meals and gatherings", "d_ht": "Repa ak rankont"}, {"en": "Prayer Line and Intercession", "ht": "Liy Lapriyè ak Entèsesyon", "d_en": "Join the intercessors", "d_ht": "Vin jwenn entèsesè yo"}], "sermons": [{"en": "Faith that acts", "ht": "Lafwa ki aji", "url": "", "sample": true}, {"en": "Carry one another", "ht": "Pote chay youn lòt", "url": "", "sample": true}, {"en": "The good neighbor", "ht": "Bon vwazen an", "url": "", "sample": true}], "announcements": [{"en": "Welcome to the new church app. Tell us what you would like to see in it.", "ht": "Byenvini nan nouvo app legliz la. Di nou sa ou ta renmen wè ladan l.", "sample": true}]}</script>
-<script>
+<script>if (window.top !== window.self) document.documentElement.style.display = 'none';
 const S = {
 en:{
  demo:"DEMO · nothing is sent · no money moves", place:"West Park, Florida",
@@ -422,7 +424,7 @@ en:{
  leadH:"Leadership", l1:"Senior Pastor and Founder", l2:"Associate Pastor of Education", l3:"Administrator",
  sbc:"Affiliated with the SBC and the Florida Baptist Convention.",
  notifH:"Notifications", notifP:"The church can send a reminder before service, a prayer alert, or a food distribution notice.",
- notifBtn:"Preview a notification", notifSample:"<b>Celebration International</b><br>Service starts in 30 minutes. English worship at 11:00 AM.",
+ notifBtn:"Preview a notification", notifSample:"Celebration International\nService starts in 30 minutes. English worship at 11:00 AM.",
  back:"‹ Back", evNote:"Sample events for the demo. The church adds real dates.", addCal:"Add to calendar", sample:"SAMPLE",
  ev:[["Watch night service","Dec 31 · 10:00 PM"],["Community food distribution","Jan 10 · 9:00 AM"],["Men's ministry breakfast","Jan 17 · 8:00 AM"],["Sisters of Integrity gathering","Jan 24 · 6:00 PM"]],
  gr:[["Connect Small Groups","Sundays 10:30 AM Creole, 11:30 AM English"],["Discipleship and Bible Study","Wednesday home Bible studies in Broward"],["Men's Ministry","Ages 13 and up"],["CIC Sisters of Integrity","Women's ministry"],["Fellowship Ministry","Meals and gatherings"],["Prayer Line and Intercession","Join the intercessors"]],
@@ -488,7 +490,7 @@ ht:{
  leadH:"Lidèchip", l1:"Pastè Prensipal ak Fondatè", l2:"Pastè Asosye pou Edikasyon", l3:"Administratè",
  sbc:"Afilye ak SBC ak Florida Baptist Convention.",
  notifH:"Notifikasyon", notifP:"Legliz la ka voye yon rapèl anvan sèvis, yon alèt lapriyè, oswa yon avi distribisyon manje.",
- notifBtn:"Gade yon egzanp", notifSample:"<b>Celebration International</b><br>Sèvis la kòmanse nan 30 minit. Sèvis an Anglè a 11:00 AM.",
+ notifBtn:"Gade yon egzanp", notifSample:"Celebration International\nSèvis la kòmanse nan 30 minit. Sèvis an Anglè a 11:00 AM.",
  back:"‹ Retounen", evNote:"Evènman egzanp pou demo a. Legliz la ajoute vrè dat yo.", addCal:"Mete nan kalandriye", sample:"EGZANP",
  ev:[["Sèvis Watch Night","31 Des · 10:00 PM"],["Distribisyon manje nan kominote a","10 Jan · 9:00 AM"],["Dejene ministè gason yo","17 Jan · 8:00 AM"],["Rankont Sisters of Integrity","24 Jan · 6:00 PM"]],
  gr:[["Connect Small Groups","Dimanch 10:30 AM Kreyòl, 11:30 AM Anglè"],["Disip ak Etid Biblik","Etid biblik lakay mèkredi nan Broward"],["Ministè Gason","13 an oswa plis"],["CIC Sisters of Integrity","Ministè fanm"],["Ministè Fratènite","Repa ak rankont"],["Liy Lapriyè ak Entèsesyon","Vin jwenn entèsesè yo"]],
@@ -565,7 +567,7 @@ function go(v){
   document.getElementById('scroll').scrollTop=0;
   if(location.hash!=='#'+v) history.replaceState(null,'','#'+v);
 }
-let tt; function toast(h){const t=document.getElementById('toast');t.innerHTML=h;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3600)}
+let tt; function toast(h){const t=document.getElementById('toast');t.textContent=h;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3600)}
 function openLink(key,demoMsg){const u=safeUrl(C.links[key]); if(u) window.open(u,'_blank','noopener'); else toast(T(demoMsg))}
 
 function chips(id,arr,sel,fn){
@@ -594,7 +596,7 @@ function give(){
 const seedWall=[{n:"Marie",t:"Healing for my mother after her surgery.",c:7},{n:"Jean",t:"Mwen bezwen travay. Priye pou mwen.",c:12},{n:"Guest",t:"Thank you God for a safe trip home.",c:4}];
 const wallData=()=>st.wall||seedWall.map(x=>({...x}));
 function renderWall(){
-  document.getElementById('wall').innerHTML=wallData().map((p,i)=>`<div class="card pray"><small>${esc(p.n)}</small><p style="color:var(--ink)">${esc(p.t)}</p><div class="row"><small>${T('prayedN').replace('{n}',p.c)}</small><button class="btn ghost" style="min-height:40px" onclick="prayed(${i})">🙏 ${T('prayed')}</button></div></div>`).join('');
+  document.getElementById('wall').innerHTML=wallData().map((p,i)=>`<div class="card pray"><small>${esc(p.n)}</small><p style="color:var(--ink)">${esc(p.t)}</p><div class="row"><small>${T('prayedN').replace('{n}',p.c)}</small><button class="btn ghost" style="min-height:40px" data-act="prayed" data-arg="${i}">🙏 ${T('prayed')}</button></div></div>`).join('');
 }
 function prayed(i){const w=wallData();w[i].c++;save('wall',w);renderWall()}
 function whoPick(i){whoI=i;chips('pWho',T('who'),whoI,whoPick)}
@@ -609,7 +611,7 @@ function upcoming(){const now=new Date(Date.now()-6*36e5);return C.events.map((e
 function renderEvents(){
   const ev=upcoming();
   document.getElementById('events').innerHTML=ev.map(e=>{const d=parseLocal(e.start);
-   return `<div class="card ev"><div class="date"><b>${d.getDate()}</b><span>${T('months')[d.getMonth()]}</span></div><div style="flex:1"><h3>${esc(L(e))}${sampleTag(e)}</h3><p>${esc(fmtDate(e.start))}</p><button class="btn ghost" style="margin-top:8px;min-height:40px" onclick="ics(${e.i})">${T('addCal')}</button></div></div>`}).join('');
+   return `<div class="card ev"><div class="date"><b>${d.getDate()}</b><span>${T('months')[d.getMonth()]}</span></div><div style="flex:1"><h3>${esc(L(e))}${sampleTag(e)}</h3><p>${esc(fmtDate(e.start))}</p><button class="btn ghost" style="margin-top:8px;min-height:40px" data-act="ics" data-arg="${e.i}">${T('addCal')}</button></div></div>`}).join('');
 }
 function ics(i){
   const e=C.events[i]; const d=parseLocal(e.start); const p=n=>String(n).padStart(2,'0');
@@ -619,10 +621,10 @@ function ics(i){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}));a.download='cic-event.ics';a.click();
 }
 function renderGroups(){
-  document.getElementById('groups').innerHTML=C.groups.map(g=>`<div class="card"><h3>${esc(L(g))}</h3><p>${esc(lang==='ht'?g.d_ht:g.d_en)}</p><button class="btn ghost" style="margin-top:10px;min-height:40px" onclick="toast(T('joined'))">${T('join')}</button></div>`).join('');
+  document.getElementById('groups').innerHTML=C.groups.map(g=>`<div class="card"><h3>${esc(L(g))}</h3><p>${esc(lang==='ht'?g.d_ht:g.d_en)}</p><button class="btn ghost" style="margin-top:10px;min-height:40px" data-act="toastT" data-arg="joined">${T('join')}</button></div>`).join('');
 }
 function renderSermons(){
-  document.getElementById('sermons').innerHTML=C.sermons.map((s,i)=>`<li><b>▶ ${esc(L(s))}${sampleTag(s)}</b><span><button class="btn ghost" style="min-height:36px;padding:0 12px" onclick="playSermon(${i})">${T('liveBtn').split(' ')[0]}</button></span></li>`).join('');
+  document.getElementById('sermons').innerHTML=C.sermons.map((s,i)=>`<li><b>▶ ${esc(L(s))}${sampleTag(s)}</b><span><button class="btn ghost" style="min-height:36px;padding:0 12px" data-act="playSermon" data-arg="${i}">${T('liveBtn').split(' ')[0]}</button></span></li>`).join('');
 }
 function playSermon(i){const u=safeUrl(C.sermons[i].url); if(u) window.open(u,'_blank','noopener'); else toast(T('sermonNote'))}
 function renderChurch(){
@@ -637,7 +639,7 @@ function renderChurch(){
   document.getElementById('plSched').textContent=L(C.prayer_line);
   document.getElementById('leaders').innerHTML=C.leaders.map(x=>`<li><b>${esc(x.name)}</b><span>${esc(L(x))}</span></li>`).join('');
   document.getElementById('affil').textContent=lang==='ht'?c.affiliation_ht:c.affiliation_en;
-  document.getElementById('sundayList').innerHTML=C.sunday.map(x=>`<li><b>${esc(L(x))}</b><span>${hm(x.time)}</span></li>`).join('')+`<li><b>${T('w5')}</b><span>${T('w5s')}</span></li>`;
+  document.getElementById('sundayList').innerHTML=C.sunday.map(x=>`<li><b>${esc(L(x))}</b><span>${esc(hm(x.time))}</span></li>`).join('')+`<li><b>${T('w5')}</b><span>${T('w5s')}</span></li>`;
   document.getElementById('readTaste').href=safeUrl(C.links.read_taste)||'#';
   document.getElementById('readFull').href=safeUrl(C.links.read_full)||'#';
   const f=C.food_next; document.getElementById('foodNext').innerHTML= f? `${T('foodNextL')}: ${esc(fmtDate(f.start))}${sampleTag(f)}`:'';
@@ -713,6 +715,15 @@ if(location.protocol.startsWith('http')){
   if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 
+// One listener for every button: no inline handlers, so the page can run under a strict
+// Content Security Policy. Only the actions named here can be triggered from the markup.
+const ACTIONS={go,setLang,give,addPrayer,shareApp,shareNotes,doInstall,openLink,
+  toastT:k=>toast(T(k)), ics:i=>ics(+i), playSermon:i=>playSermon(+i), prayed:i=>prayed(+i)};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]'); if(!el) return;
+  if(!Object.prototype.hasOwnProperty.call(ACTIONS,el.dataset.act)) return;
+  if(el.tagName==='A') e.preventDefault(); ACTIONS[el.dataset.act](el.dataset.arg,el.dataset.arg2)});
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.in;
+  if(k==='amt') pickAmt(e.target.value,true); else if(k==='notes') save('notes',e.target.value)});
 </script>
 </body>
 </html>

@@ -1,15 +1,23 @@
 #!/usr/bin/env python3
 """Builds index.html from src/ and embeds content.json as the offline fallback.
 Run after editing content.json or anything in src/:  python3 build.py"""
-import json, pathlib, hashlib
+import json, pathlib, hashlib, base64
 H = pathlib.Path(__file__).resolve().parent
 src = H / 'src'
 content = json.loads((H / 'content.json').read_text())
 embedded = json.dumps(content, ensure_ascii=False).replace('<', '\\u003c')
+FRAME_GUARD = "if (window.top !== window.self) document.documentElement.style.display = 'none';\n"
+script = FRAME_GUARD + (src/'strings.js').read_text() + "\n" + (src/'app.js').read_text()
+script_hash = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
+CSP = ("default-src 'none'; script-src 'sha256-" + script_hash + "'; style-src 'self' 'unsafe-inline'; "
+       "img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; "
+       "font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'")
 page = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#00263F">
 <meta name="robots" content="noindex, nofollow">
@@ -26,10 +34,7 @@ page = f"""<!doctype html>
 <body>
 {(src/'body.html').read_text()}
 <script id="content-fallback" type="application/json">{embedded}</script>
-<script>
-{(src/'strings.js').read_text()}
-{(src/'app.js').read_text()}
-</script>
+<script>{script}</script>
 </body>
 </html>
 """
