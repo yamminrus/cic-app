@@ -88,11 +88,23 @@ const wallData=()=>st.wall||seedWall.map(x=>({...x}));
 function renderWall(){
   if(shareOn()){
     if(liveWall===null){loadWall();return}
-    document.getElementById('wall').innerHTML=liveWall.length?liveWall.map(p=>`<div class="card pray"><small>${esc(p.name)}</small><p style="color:var(--ink)">${esc(p.text)}</p>${p.lang!=='en'&&p.en?`<p class="tr">${esc(T('trLabel'))}: ${esc(p.en)}</p>`:''}<div class="row"><small>${T('prayedN').replace('{n}',+p.prayed||0)}</small><button class="btn ghost" style="min-height:40px" data-act="prayed" data-arg="${+p.id}">🙏 ${T('prayed')}</button></div></div>`).join(''):`<p class="note">${esc(T('wallEmpty'))}</p>`;
+    const tr=x=>x.lang!=='en'&&x.en?`<p class="tr">${esc(T('trLabel'))}: ${esc(x.en)}</p>`:'';
+    const reps=p=>(p.replies||[]).map(r=>`<div class="reply"><small>${esc(r.name)}</small><p>${esc(r.text)}</p>${tr(r)}<button class="linkbtn" data-act="reportReply" data-arg="${+r.id}">${esc(T('report'))}</button></div>`).join('');
+    const box=p=>openReplies.has(+p.id)?`<div class="replyBox"><input id="rp-${+p.id}" maxlength="200" placeholder="${esc(T('replyPh'))}"><button class="btn" style="min-height:40px" data-act="sendReply" data-arg="${+p.id}">${esc(T('send'))}</button></div>`:'';
+    document.getElementById('wall').innerHTML=liveWall.length?liveWall.map(p=>`<div class="card pray"><small>${esc(p.name)}</small><p style="color:var(--ink)">${esc(p.text)}</p>${tr(p)}<div class="row"><small>${T('prayedN').replace('{n}',+p.prayed||0)}</small><button class="btn ghost" style="min-height:40px" data-act="prayed" data-arg="${+p.id}">🙏 ${T('prayed')}</button></div>${(p.replies||[]).length?`<div class="replies">${reps(p)}</div>`:''}<button class="linkbtn" data-act="toggleReply" data-arg="${+p.id}">💬 ${esc(T('reply'))}${(p.replies||[]).length?' ('+p.replies.length+')':''}</button>${box(p)}</div>`).join(''):`<p class="note">${esc(T('wallEmpty'))}</p>`;
     return;
   }
   document.getElementById('wall').innerHTML=wallData().map((p,i)=>`<div class="card pray"><small>${esc(p.n)}</small><p style="color:var(--ink)">${esc(p.t)}</p><div class="row"><small>${T('prayedN').replace('{n}',p.c)}</small><button class="btn ghost" style="min-height:40px" data-act="prayed" data-arg="${i}">🙏 ${T('prayed')}</button></div></div>`).join('');
 }
+const openReplies=new Set();
+function toggleReply(id){id=+id; openReplies.has(id)?openReplies.delete(id):openReplies.add(id); renderWall(); const i=document.getElementById('rp-'+id); if(i) i.focus()}
+async function sendReply(id){id=+id; const i=document.getElementById('rp-'+id); const t=i?i.value.trim():''; if(t.length<2){toast(T('pEmpty'));return}
+  const n=(document.getElementById('pName').value.trim()||'Guest').slice(0,40); const lg=document.getElementById('pLang').value;
+  try{const r=await post('/api/reply',{request_id:id,name:n,text:t,lang:['en','ht','es','fr'].includes(lg)?lg:'en'});
+    if(r.status===429){toast(T('pSlow'));return} if(!r.ok) throw 0; const j=await r.json();
+    const p=(liveWall||[]).find(x=>x.id===id); if(p&&j.reply){(p.replies=p.replies||[]).push(j.reply)} openReplies.delete(id); renderWall(); toast(T('replySent'))
+  }catch(e){toast(T('pErr'))}}
+async function reportReply(id){try{await post('/api/report',{reply_id:+id}); toast(T('reported'))}catch(e){toast(T('pErr'))}}
 async function prayedShared(id){const p=(liveWall||[]).find(x=>x.id===id); try{const r=await post('/api/prayed',{id}); const j=await r.json(); if(p&&j.counted){p.prayed++;renderWall()}}catch(e){toast(T('pErr'))}}
 function prayed(i){if(shareOn()) return prayedShared(i);const w=wallData();w[i].c++;save('wall',w);renderWall()}
 function whoPick(i){whoI=i;chips('pWho',T('who'),whoI,whoPick)}
@@ -225,7 +237,7 @@ if(location.protocol.startsWith('http')){
 // One listener for every button: no inline handlers, so the page can run under a strict
 // Content Security Policy. Only the actions named here can be triggered from the markup.
 const ACTIONS={go,setLang,give,addPrayer,shareApp,shareNotes,doInstall,openLink,
-  toastT:k=>toast(T(k)), ics:i=>ics(+i), playSermon:i=>playSermon(+i), prayed:i=>prayed(+i)};
+  toastT:k=>toast(T(k)), ics:i=>ics(+i), playSermon:i=>playSermon(+i), prayed:i=>prayed(+i), toggleReply, sendReply, reportReply};
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]'); if(!el) return;
   if(!Object.prototype.hasOwnProperty.call(ACTIONS,el.dataset.act)) return;
   if(el.tagName==='A') e.preventDefault(); ACTIONS[el.dataset.act](el.dataset.arg,el.dataset.arg2)});

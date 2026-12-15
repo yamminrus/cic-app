@@ -45,6 +45,9 @@ SHOW_DAYS = 30
 KEEP_DAYS = 60
 MAX_TEXT = 500
 MAX_NAME = 40
+MAX_REPLY = 200
+REPLIES_PER_HOUR = 20
+HIDE_AT_REPORTS = 2  # community moderation: two reports hide a reply
 POSTS_PER_HOUR = 5
 
 # Words that mean a leader should reach this person today, not just pray.
@@ -55,6 +58,7 @@ CRISIS = re.compile(r"suicid|kill myself|end my life|want to die|hurt myself|sel
 _lock = threading.Lock()
 _rate: dict[str, list[float]] = {}
 _prayed_seen: dict[tuple[str, int], float] = {}
+_reported: set[tuple[str, int]] = set()
 
 
 def db():
@@ -66,11 +70,18 @@ def db():
         en TEXT NOT NULL DEFAULT '', audience TEXT NOT NULL,
         status TEXT NOT NULL, prayed INTEGER NOT NULL DEFAULT 0,
         created INTEGER NOT NULL, approved INTEGER)""")
+    c.execute("""CREATE TABLE IF NOT EXISTS replies(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        request_id INTEGER NOT NULL, name TEXT NOT NULL, text TEXT NOT NULL,
+        lang TEXT NOT NULL, en TEXT NOT NULL DEFAULT '', reports INTEGER NOT NULL DEFAULT 0,
+        hidden INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL)""")
     return c
 
 
 def purge(c):
-    c.execute("DELETE FROM requests WHERE created < ?", (int(time.time()) - KEEP_DAYS * 86400,))
+    cut = int(time.time()) - KEEP_DAYS * 86400
+    c.execute("DELETE FROM requests WHERE created < ?", (cut,))
+    c.execute("DELETE FROM replies WHERE created < ? OR request_id NOT IN (SELECT id FROM requests)", (cut,))
 
 
 # ── translation ────────────────────────────────────────────────────────────
@@ -108,6 +119,10 @@ def to_english(text, lang):
         with _tr_lock:
             res = model.translate_batch(toks, beam_size=4, max_decoding_length=256)
         out = " ".join(tgt.decode(r.hypotheses[0]) for r in res).strip()
+        # Guard against invented text: a faithful translation is about as long as
+        # its source. Far longer means the model added words, so show none.
+        if len(out.split()) > 1.6 * len(text.split()) + 3 or (out.count('"') and not text.count('"')):
+            return ""
         return out[:MAX_TEXT * 2]
     except Exception:
         return ""
@@ -198,7 +213,18 @@ class H(BaseHTTPRequestHandler):
                 rows = c.execute("""SELECT id,name,text,lang,en,prayed,approved FROM requests
                     WHERE status='approved' AND audience='wall' AND approved>=?
                     ORDER BY approved DESC LIMIT 100""", (since,)).fetchall()
-            return self._send(200, {"items": [dict(r) for r in rows]})
+                items = [dict(r) for r in rows]
+                ids = [i["id"] for i in items]
+                reps = {}
+                if ids:
+                    q = ",".join("?" * len(ids))
+                    for r in c.execute(f"""SELECT id,request_id,name,text,lang,en,created FROM replies
+                            WHERE hidden=0 AND request_id IN ({q}) ORDER BY created""", ids):
+                        reps.setdefault(r["request_id"], []).append(
+                            {k: r[k] for k in ("id", "name", "text", "lang", "en", "created")})
+                for i in items:
+                    i["replies"] = reps.get(i["id"], [])[-50:]
+            return self._send(200, {"items": items})
         if p == "/leader":
             return self._send(200, leader_page(None), "text/html")
         return self._send(404, {"error": "not found"})
@@ -224,6 +250,43 @@ class H(BaseHTTPRequestHandler):
                 c.execute("""INSERT INTO requests(name,text,lang,en,audience,status,created)
                     VALUES(?,?,?,?,?,'pending',?)""", (name, text, lang, en, audience, int(time.time())))
             return self._send(200, {"ok": True})
+        if p == "/api/reply":
+            try:
+                d = json.loads(self._body() or b"{}")
+                rid = int(d.get("request_id"))
+            except Exception:
+                return self._send(400, {"ok": False, "why": "bad_json"})
+            text = clean(d.get("text"), MAX_REPLY)
+            name = clean(d.get("name"), MAX_NAME) or "Guest"
+            lang = d.get("lang") if d.get("lang") in LANGS else "en"
+            if len(text) < 2:
+                return self._send(400, {"ok": False, "why": "empty"})
+            if not allowed("reply:" + client_key(self), limit=REPLIES_PER_HOUR):
+                return self._send(429, {"ok": False, "why": "slow_down"})
+            with db() as c:
+                ok = c.execute("SELECT 1 FROM requests WHERE id=? AND status='approved' AND audience='wall'", (rid,)).fetchone()
+            if not ok:
+                return self._send(404, {"ok": False, "why": "no_request"})
+            en = to_english(text, lang)
+            with db() as c:
+                cur = c.execute("INSERT INTO replies(request_id,name,text,lang,en,created) VALUES(?,?,?,?,?,?)",
+                                (rid, name, text, lang, en, int(time.time())))
+            return self._send(200, {"ok": True, "reply": {"id": cur.lastrowid, "name": name, "text": text,
+                                                          "lang": lang, "en": en, "created": int(time.time())}})
+        if p == "/api/report":
+            try:
+                rid = int(json.loads(self._body(256) or b"{}").get("reply_id"))
+            except Exception:
+                return self._send(400, {"ok": False})
+            k = (client_key(self), rid)
+            with _lock:
+                if k in _reported:
+                    return self._send(200, {"ok": True})
+                _reported.add(k)
+            with db() as c:
+                c.execute("UPDATE replies SET reports=reports+1, hidden=CASE WHEN reports+1>=? THEN 1 ELSE hidden END WHERE id=?",
+                          (HIDE_AT_REPORTS, rid))
+            return self._send(200, {"ok": True})
         if p == "/api/prayed":
             raw = self._body(256)
             try:
@@ -248,6 +311,12 @@ class H(BaseHTTPRequestHandler):
             if not leader_ok(code):
                 return self._send(403, leader_page(None, "That code is not right."), "text/html")
             act, rid = f.get("act"), f.get("id")
+            if act in ("reply_remove", "reply_restore") and rid and rid.isdigit():
+                with db() as c:
+                    if act == "reply_remove":
+                        c.execute("DELETE FROM replies WHERE id=?", (int(rid),))
+                    else:
+                        c.execute("UPDATE replies SET hidden=0, reports=0 WHERE id=?", (int(rid),))
             if act in ("approve", "remove", "done") and rid and rid.isdigit():
                 with db() as c:
                     if act == "approve":
@@ -285,6 +354,7 @@ def leader_page(code, msg=""):
             ORDER BY created DESC LIMIT 200""").fetchall()
         live = c.execute("""SELECT * FROM requests WHERE status='approved' AND audience='wall'
             ORDER BY approved DESC LIMIT 100""").fetchall()
+        flagged = c.execute("""SELECT * FROM replies WHERE reports>0 ORDER BY hidden DESC, created DESC LIMIT 100""").fetchall()
 
     def card(r, buttons):
         when = time.strftime("%b %d, %I:%M %p", time.localtime(r["created"]))
@@ -312,6 +382,18 @@ def leader_page(code, msg=""):
     body += "".join(card(r, [("approve", "Share on the wall", "ok"), ("remove", "Remove", "no")]) for r in pend) or "<p class=m>None.</p>"
     body += f"<h2>For pastors only ({len(pastors)})</h2>"
     body += "".join(card(r, [("done", "Prayed, remove", "no")]) for r in pastors) or "<p class=m>None.</p>"
+    body += f"<h2>Reported replies ({len(flagged)})</h2>"
+    body += "<p class=m>Members moderate replies: two reports hide a reply until you look at it.</p>"
+    for r in flagged:
+        body += (f"<div class=c><div class=m>{e(r['name'])} · {r['reports']} report(s) · {'hidden' if r['hidden'] else 'still showing'}</div>"
+                 f"<p>{e(r['text'])}</p>" + (f"<div class=tr>English (automatic): {e(r['en'])}</div>" if r['en'] else ""))
+        for act, label, cls in (("reply_remove", "Delete reply", "no"), ("reply_restore", "It is fine, show it", "ok")):
+            body += (f"<form method=post action='/cic-prayer/leader'><input type=hidden name=code value='{e(code)}'>"
+                     f"<input type=hidden name=id value='{r['id']}'><input type=hidden name=act value='{act}'>"
+                     f"<button class={cls}>{label}</button></form>")
+        body += "</div>"
+    if not flagged:
+        body += "<p class=m>None.</p>"
     body += f"<h2>On the wall now ({len(live)})</h2>"
     body += "".join(card(r, [("remove", "Take down", "no")]) for r in live) or "<p class=m>None.</p>"
     body += ("<form method=post action='/cic-prayer/leader' style='display:block'>"
