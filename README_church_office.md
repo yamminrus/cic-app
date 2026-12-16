@@ -7,10 +7,13 @@ Everything the church changes lives in one file: content.json. You do not need t
 - **sunday**: service times and names, in English (en), Kreyòl (ht) and Spanish (es). Every name and description has the same three versions. Mark the worship services with "worship": true, and the countdown on the home screen follows them.
 - **prayer_line**: the number and the schedule.
 - **events**: name, date and time (for example "2027-01-09T09:00"), and how many hours it lasts. Set "sample" to false once it is real. Past events drop off by themselves.
+- **Adding a real event from a template:** the four usual events each have a template in templates/events/. Run, for example, `python3 tools/add_event.py food-distribution 2027-01-09` (add a time like `09:00` if it differs from the usual one). It fills in the names in all three languages, marks the event as real, and replaces the sample one. `python3 tools/add_event.py --list` shows the templates. To make a new kind of event, copy one template file and change the names.
 - **food_next**: the next food distribution date.
 - **groups**, **leaders**, **sermons**, **announcements**.
 - **links**:
-  - **livestream**: the YouTube or Facebook live page.
+  - **livestream**: the direct live link, for watching the service live on Sunday.
+  - **youtube_channel**: the church's YouTube channel page, for past services and sermons.
+  - **instagram**: the church's Instagram, for photos, updates and event news.
   - **giving**: the church's own giving page. Until it is filled in, the Give button only shows a demo message.
   - **show_read**: `true` shows the Grow page, with a link to 5 free practice questions from The Read (no price, no account, answers not shared with the church). `false` hides it everywhere in the app.
   - **read_taste**: the address of those free questions. Leave it as is.
