@@ -119,3 +119,8 @@ textarea{min-height:96px;resize:vertical}
 .cicLogo.on .lgHands{transform:translateY(-10px)}
 .cicLogo.on .lgName em{opacity:1}
 @media(prefers-reduced-motion:reduce){.lgLight{display:none}.lgCross,.lgHands,.lgName em{transition:none}}
+
+.about details{border-top:1px solid var(--line);padding:10px 0}
+.about summary{cursor:pointer;font-weight:700;color:var(--navy);min-height:32px}
+.about ol,.about .plainlist{padding-left:20px;margin:8px 0}
+.about li{margin:4px 0}

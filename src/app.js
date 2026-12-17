@@ -187,6 +187,15 @@ function renderChurch(){
   document.getElementById('plSched').textContent=L(C.prayer_line);
   document.getElementById('leaders').innerHTML=C.leaders.map(x=>`<li><b>${esc(x.name)}</b><span>${esc(L(x))}</span></li>`).join('');
   document.getElementById('affil').textContent=Lf(c,'affiliation');
+  {const A=C.about||{}, li=x=>(x||[]).map(t=>`<li>${esc(t)}</li>`).join(''), sec=(h,body)=>`<details><summary>${esc(h)}</summary>${body}</details>`;
+   document.getElementById('about').innerHTML=`<h3>${esc(A.tagline||'')}</h3><p>${esc(A.welcome||'')}</p><p><b>${esc(A.vision||'')}</b></p>`
+    +sec('Our purpose',`<p><b>${esc(A.purpose_title||'')}</b></p><p>${esc(A.purpose||'')}</p><ul class="plainlist">${li(A.pillars)}</ul>`)
+    +sec('Ministries',(A.ministries||[]).map(m=>`<p><b>${esc(m.name)}</b>${m.when?`<br><small>${esc(m.when)}</small>`:''}<br>${esc(m.text)}</p>`).join(''))
+    +sec('What we value',`<ol>${li(A.values)}</ol>`)
+    +sec('What we believe',`<ol>${li(A.faith)}</ol>`)
+    +sec('Other ways to give',`<p><i>${esc(A.give_verse||'')}</i></p><ul class="plainlist">${li(A.give_ways)}</ul>`)
+    +sec('Planning your first visit',`<ul class="plainlist">${li(A.first_visit)}</ul>`)
+    +`<p style="font-size:14px">Email: ${esc(A.email||'')}</p><button class="btn ghost" data-act="openLink" data-arg="connect_card" data-arg2="demoLink">Fill out a Connect Card</button>`}
   document.getElementById('sundayList').innerHTML=C.sunday.map(x=>`<li><b>${esc(L(x))}</b><span>${esc(hm(x.time))}</span></li>`).join('')+`<li><b>${T('w5')}</b><span>${T('w5s')}</span></li>`;
   document.getElementById('readTaste').href=safeUrl(C.links.read_taste)||'#';
   document.querySelectorAll('.readOpt').forEach(e=>e.hidden=!readOn());

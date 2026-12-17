@@ -1,4 +1,4 @@
-const CACHE = 'cic-app-e8d86f03d1';
+const CACHE = 'cic-app-3caec4c5ec';
 const CORE = ['./', 'index.html', 'content.json', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
