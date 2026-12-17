@@ -271,7 +271,9 @@ if(location.protocol.startsWith('http')){
 
 // One listener for every button: no inline handlers, so the page can run under a strict
 // Content Security Policy. Only the actions named here can be triggered from the markup.
-const ACTIONS={go,setLang,give,addPrayer,shareApp,shareNotes,doInstall,openLink,
+const WELCOME=['Welcome','Byenvini','Bienvenidos']; let welcomeI=0;
+function logoTap(){const b=document.getElementById('cicLogo'),w=document.getElementById('cicWelcome'); if(b.classList.contains('on')){welcomeI=(welcomeI+1)%WELCOME.length; w.textContent=WELCOME[welcomeI]} b.classList.add('on')}
+const ACTIONS={go,logoTap,setLang,give,addPrayer,shareApp,shareNotes,doInstall,openLink,
   toastT:k=>toast(T(k)), ics:i=>ics(+i), playSermon:i=>playSermon(+i), prayed:i=>prayed(+i), toggleReply, sendReply, reportReply, ageSave, ageClose, openRead};
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]'); if(!el) return;
   if(!Object.prototype.hasOwnProperty.call(ACTIONS,el.dataset.act)) return;

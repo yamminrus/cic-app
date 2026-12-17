@@ -102,3 +102,20 @@ textarea{min-height:96px;resize:vertical}
 .agebox .card{max-width:380px;width:100%;background:#fff}
 .agerow{display:flex;gap:10px;margin:14px 0}
 .agerow select{flex:1;min-height:48px;font-size:16px;border-radius:10px;padding:0 10px}
+
+.cicLogo{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:12px;cursor:pointer}
+.cicLogo:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.cicLogo svg{width:96px;height:auto;flex:none;overflow:visible}
+.lgOrbit{fill:none;stroke:var(--navy);stroke-width:12;stroke-linecap:round}
+.lgGap{fill:none;stroke:var(--card);stroke-width:24}
+.lgRing{fill:var(--card);stroke:var(--navy);stroke-width:26}
+.lgCross{fill:var(--navy);transition:fill .5s ease,filter .5s ease}
+.lgHands{fill:var(--navy);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.lgLight{fill:var(--gold)}
+.lgName{display:flex;flex-direction:column;color:var(--navy);font-size:16px;line-height:1.2;letter-spacing:.04em}
+.lgName b{font-size:18px}
+.lgName em{font-style:normal;font-weight:700;color:var(--gold);opacity:0;transition:opacity .5s ease;margin-top:4px}
+.cicLogo.on .lgCross{fill:var(--gold);filter:drop-shadow(0 0 8px rgba(201,162,39,.8))}
+.cicLogo.on .lgHands{transform:translateY(-10px)}
+.cicLogo.on .lgName em{opacity:1}
+@media(prefers-reduced-motion:reduce){.lgLight{display:none}.lgCross,.lgHands,.lgName em{transition:none}}

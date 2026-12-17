@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VZXPd8RaKZJxh/B3YbcpCEdkWUZ/SAngH03B8YjWxbI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://app.zealousmirror.com; manifest-src 'self'; worker-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HJ2w9XOMjifMSoXppm8pDjFI68uZH4qaocmUKPF47rE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://app.zealousmirror.com; manifest-src 'self'; worker-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#00263F">
@@ -119,6 +119,23 @@ textarea{min-height:96px;resize:vertical}
 .agebox .card{max-width:380px;width:100%;background:#fff}
 .agerow{display:flex;gap:10px;margin:14px 0}
 .agerow select{flex:1;min-height:48px;font-size:16px;border-radius:10px;padding:0 10px}
+
+.cicLogo{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:12px;cursor:pointer}
+.cicLogo:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.cicLogo svg{width:96px;height:auto;flex:none;overflow:visible}
+.lgOrbit{fill:none;stroke:var(--navy);stroke-width:12;stroke-linecap:round}
+.lgGap{fill:none;stroke:var(--card);stroke-width:24}
+.lgRing{fill:var(--card);stroke:var(--navy);stroke-width:26}
+.lgCross{fill:var(--navy);transition:fill .5s ease,filter .5s ease}
+.lgHands{fill:var(--navy);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.lgLight{fill:var(--gold)}
+.lgName{display:flex;flex-direction:column;color:var(--navy);font-size:16px;line-height:1.2;letter-spacing:.04em}
+.lgName b{font-size:18px}
+.lgName em{font-style:normal;font-weight:700;color:var(--gold);opacity:0;transition:opacity .5s ease;margin-top:4px}
+.cicLogo.on .lgCross{fill:var(--gold);filter:drop-shadow(0 0 8px rgba(201,162,39,.8))}
+.cicLogo.on .lgHands{transform:translateY(-10px)}
+.cicLogo.on .lgName em{opacity:1}
+@media(prefers-reduced-motion:reduce){.lgLight{display:none}.lgCross,.lgHands,.lgName em{transition:none}}
 </style>
 </head>
 <body>
@@ -165,6 +182,17 @@ textarea{min-height:96px;resize:vertical}
 
       <!-- HOME -->
       <section class="view on" id="v-home">
+        <button class="card cicLogo" id="cicLogo" data-act="logoTap" aria-label="Celebration International Church. Tap to say welcome in English, Kreyol and Spanish.">
+          <svg viewBox="0 0 500 450" aria-hidden="true">
+            <defs><path id="cicOrbit" d="M-236 0 A236 58 0 1 1 236 0 A236 58 0 1 1 -236 0"/><clipPath id="cicFront"><rect x="-260" y="0" width="520" height="90"/></clipPath></defs>
+            <g transform="translate(245,168) rotate(-11)"><path class="lgOrbit" d="M-236 0 A236 58 0 0 1 236 0"/><circle class="lgLight" r="10"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#cicOrbit"/></animateMotion></circle></g>
+            <circle class="lgRing" cx="250" cy="160" r="128"/>
+            <g class="lgCross"><rect x="231" y="55" width="38" height="212"/><rect x="170" y="108" width="160" height="38"/></g>
+            <g transform="translate(245,168) rotate(-11)"><path class="lgGap" d="M236 0 A236 58 0 0 1 -236 0"/><path class="lgOrbit" d="M236 0 A236 58 0 0 1 -236 0"/><g clip-path="url(#cicFront)"><circle class="lgLight" r="10"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#cicOrbit"/></animateMotion></circle></g></g>
+            <g class="lgHands"><path id="cicHand" d="M167 440 Q163 418 150 404 Q140 394 125 390 L60 372 Q54 370 52 364 L30 296 Q28 284 38 282 Q46 282 49 290 L68 334 Q70 338 74 339 L111 348 Q120 349 122 338 Q122 333 117 329 L102 320 Q96 314 102 309 Q106 306 112 310 L140 327 Q152 335 156 347 Q161 360 172 374 L215 440 Z"/><use href="#cicHand" transform="translate(500,0) scale(-1,1)"/></g>
+          </svg>
+          <span class="lgName"><span>CELEBRATION</span><b>INTERNATIONAL</b><span>CHURCH</span><em id="cicWelcome">Welcome</em></span>
+        </button>
         <div class="card hero">
           <div class="kicker" data-t="next"></div>
           <div class="count" id="countdown">...</div>
@@ -905,7 +933,9 @@ if(location.protocol.startsWith('http')){
 
 // One listener for every button: no inline handlers, so the page can run under a strict
 // Content Security Policy. Only the actions named here can be triggered from the markup.
-const ACTIONS={go,setLang,give,addPrayer,shareApp,shareNotes,doInstall,openLink,
+const WELCOME=['Welcome','Byenvini','Bienvenidos']; let welcomeI=0;
+function logoTap(){const b=document.getElementById('cicLogo'),w=document.getElementById('cicWelcome'); if(b.classList.contains('on')){welcomeI=(welcomeI+1)%WELCOME.length; w.textContent=WELCOME[welcomeI]} b.classList.add('on')}
+const ACTIONS={go,logoTap,setLang,give,addPrayer,shareApp,shareNotes,doInstall,openLink,
   toastT:k=>toast(T(k)), ics:i=>ics(+i), playSermon:i=>playSermon(+i), prayed:i=>prayed(+i), toggleReply, sendReply, reportReply, ageSave, ageClose, openRead};
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]'); if(!el) return;
   if(!Object.prototype.hasOwnProperty.call(ACTIONS,el.dataset.act)) return;
