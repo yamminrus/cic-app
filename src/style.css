@@ -106,16 +106,16 @@ textarea{min-height:96px;resize:vertical}
 .cicLogo{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:12px;cursor:pointer}
 .cicLogo:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .cicLogo svg{width:96px;height:auto;flex:none;overflow:visible}
-.lgOrbit{fill:none;stroke:var(--navy);stroke-width:12;stroke-linecap:round}
+.lgOrbit{fill:none;stroke:var(--lg,var(--navy));stroke-width:12;stroke-linecap:round}
 .lgGap{fill:none;stroke:var(--card);stroke-width:24}
-.lgRing{fill:var(--card);stroke:var(--navy);stroke-width:26}
-.lgCross{fill:var(--navy);transition:fill .5s ease,filter .5s ease}
-.lgHands{fill:var(--navy);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.lgRing{fill:var(--card);stroke:var(--lg,var(--navy));stroke-width:26}
+.lgCross{fill:var(--lg,var(--navy));transition:fill .5s ease,filter .5s ease}
+.lgHands{fill:var(--lg,var(--navy));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .lgLight{fill:var(--gold)}
 .lgName{display:flex;flex-direction:column;color:var(--navy);font-size:16px;line-height:1.2;letter-spacing:.04em}
 .lgName b{font-size:18px}
 .lgName em{font-style:normal;font-weight:700;color:var(--gold);opacity:0;transition:opacity .5s ease;margin-top:4px}
-.cicLogo.on .lgCross{fill:var(--gold);filter:drop-shadow(0 0 8px rgba(201,162,39,.8))}
+.cicLogo.on .lgCross{fill:var(--gold2);filter:drop-shadow(0 0 8px rgba(201,162,39,.8))}
 .cicLogo.on .lgHands{transform:translateY(-10px)}
 .cicLogo.on .lgName em{opacity:1}
 @media(prefers-reduced-motion:reduce){.lgLight{display:none}.lgCross,.lgHands,.lgName em{transition:none}}
@@ -136,3 +136,4 @@ textarea{min-height:96px;resize:vertical}
 .rcText b{color:var(--gold2)}
 .rcText small{font-size:14px;opacity:.8;margin-top:6px}
 @media(prefers-reduced-motion:reduce){.rcDot,.rcLine{transition:none}}
+.lgDay{font-size:13px;letter-spacing:0;color:var(--lg,var(--muted));margin-top:4px;font-weight:600}

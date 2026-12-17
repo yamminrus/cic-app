@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VlCBxMaplsHg8P3CJbErVhBi3OiL8rmcmxajONCZUdA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://app.zealousmirror.com; manifest-src 'self'; worker-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Zd537qy93ayjB4j1fUcdkKcXnUJY74nvmTHU6qIQfYk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://app.zealousmirror.com; manifest-src 'self'; worker-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#00263F">
@@ -123,16 +123,16 @@ textarea{min-height:96px;resize:vertical}
 .cicLogo{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:12px;cursor:pointer}
 .cicLogo:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .cicLogo svg{width:96px;height:auto;flex:none;overflow:visible}
-.lgOrbit{fill:none;stroke:var(--navy);stroke-width:12;stroke-linecap:round}
+.lgOrbit{fill:none;stroke:var(--lg,var(--navy));stroke-width:12;stroke-linecap:round}
 .lgGap{fill:none;stroke:var(--card);stroke-width:24}
-.lgRing{fill:var(--card);stroke:var(--navy);stroke-width:26}
-.lgCross{fill:var(--navy);transition:fill .5s ease,filter .5s ease}
-.lgHands{fill:var(--navy);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.lgRing{fill:var(--card);stroke:var(--lg,var(--navy));stroke-width:26}
+.lgCross{fill:var(--lg,var(--navy));transition:fill .5s ease,filter .5s ease}
+.lgHands{fill:var(--lg,var(--navy));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .lgLight{fill:var(--gold)}
 .lgName{display:flex;flex-direction:column;color:var(--navy);font-size:16px;line-height:1.2;letter-spacing:.04em}
 .lgName b{font-size:18px}
 .lgName em{font-style:normal;font-weight:700;color:var(--gold);opacity:0;transition:opacity .5s ease;margin-top:4px}
-.cicLogo.on .lgCross{fill:var(--gold);filter:drop-shadow(0 0 8px rgba(201,162,39,.8))}
+.cicLogo.on .lgCross{fill:var(--gold2);filter:drop-shadow(0 0 8px rgba(201,162,39,.8))}
 .cicLogo.on .lgHands{transform:translateY(-10px)}
 .cicLogo.on .lgName em{opacity:1}
 @media(prefers-reduced-motion:reduce){.lgLight{display:none}.lgCross,.lgHands,.lgName em{transition:none}}
@@ -153,6 +153,7 @@ textarea{min-height:96px;resize:vertical}
 .rcText b{color:var(--gold2)}
 .rcText small{font-size:14px;opacity:.8;margin-top:6px}
 @media(prefers-reduced-motion:reduce){.rcDot,.rcLine{transition:none}}
+.lgDay{font-size:13px;letter-spacing:0;color:var(--lg,var(--muted));margin-top:4px;font-weight:600}
 </style>
 </head>
 <body>
@@ -208,7 +209,7 @@ textarea{min-height:96px;resize:vertical}
             <g transform="translate(245,168) rotate(-11)"><path class="lgGap" d="M236 0 A236 58 0 0 1 -236 0"/><path class="lgOrbit" d="M236 0 A236 58 0 0 1 -236 0"/><g clip-path="url(#cicFront)"><circle class="lgLight" r="10"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#cicOrbit"/></animateMotion></circle></g></g>
             <g class="lgHands"><path id="cicHand" d="M167 440 Q163 418 150 404 Q140 394 125 390 L60 372 Q54 370 52 364 L30 296 Q28 284 38 282 Q46 282 49 290 L68 334 Q70 338 74 339 L111 348 Q120 349 122 338 Q122 333 117 329 L102 320 Q96 314 102 309 Q106 306 112 310 L140 327 Q152 335 156 347 Q161 360 172 374 L215 440 Z"/><use href="#cicHand" transform="translate(500,0) scale(-1,1)"/></g>
           </svg>
-          <span class="lgName"><span>CELEBRATION</span><b>INTERNATIONAL</b><span>CHURCH</span><em id="cicWelcome">Welcome</em></span>
+          <span class="lgName"><span>CELEBRATION</span><b>INTERNATIONAL</b><span>CHURCH</span><em id="cicWelcome">Welcome</em><small class="lgDay" id="cicDay"></small></span>
         </button>
         <button class="card rc" id="rc" data-act="connectTap" aria-label="Where real people find real connection. Tap to bring the people together.">
           <svg viewBox="0 0 200 208" aria-hidden="true"><path class="rcLine" d="M100 20 V188 M28 76 H172"/><circle class="rcDot" r="7" data-s="94,50" data-x="100,20" style="transform:translate(94px,50px)"/><circle class="rcDot" r="7" data-s="113,178" data-x="100,48" style="transform:translate(113px,178px)"/><circle class="rcDot" r="7" data-s="24,30" data-x="100,76" style="transform:translate(24px,30px)"/><circle class="rcDot" r="7" data-s="149,36" data-x="100,104" style="transform:translate(149px,36px)"/><circle class="rcDot" r="7" data-s="105,161" data-x="100,132" style="transform:translate(105px,161px)"/><circle class="rcDot" r="7" data-s="26,141" data-x="100,160" style="transform:translate(26px,141px)"/><circle class="rcDot" r="7" data-s="66,21" data-x="100,188" style="transform:translate(66px,21px)"/><circle class="rcDot" r="7" data-s="34,123" data-x="28,76" style="transform:translate(34px,123px)"/><circle class="rcDot" r="7" data-s="119,29" data-x="52,76" style="transform:translate(119px,29px)"/><circle class="rcDot" r="7" data-s="73,35" data-x="76,76" style="transform:translate(73px,35px)"/><circle class="rcDot" r="7" data-s="153,120" data-x="124,76" style="transform:translate(153px,120px)"/><circle class="rcDot" r="7" data-s="27,156" data-x="148,76" style="transform:translate(27px,156px)"/><circle class="rcDot" r="7" data-s="43,69" data-x="172,76" style="transform:translate(43px,69px)"/></svg>
@@ -964,6 +965,17 @@ if(location.protocol.startsWith('http')){
 
 // One listener for every button: no inline handlers, so the page can run under a strict
 // Content Security Policy. Only the actions named here can be triggered from the markup.
+// One color per day, following the seven days of Genesis 1 (Sunday is the first day). Sunday is gold, Saturday red. All pass 3:1 contrast on white.
+const DAYS=[
+ {c:'#B8901A',t:'Sunday \u00b7 Day 1: Let there be light (Genesis 1:3)'},
+ {c:'#1F5FA8',t:'Monday \u00b7 Day 2: the sky above (Genesis 1:8)'},
+ {c:'#2E7D4F',t:'Tuesday \u00b7 Day 3: land and every green plant (Genesis 1:11)'},
+ {c:'#4A3C9E',t:'Wednesday \u00b7 Day 4: sun, moon and stars (Genesis 1:16)'},
+ {c:'#00727C',t:'Thursday \u00b7 Day 5: the seas and the birds (Genesis 1:20)'},
+ {c:'#8B4A2B',t:'Friday \u00b7 Day 6: people formed from the earth (Genesis 2:7)'},
+ {c:'#B03A2E',t:'Saturday \u00b7 Day 7: God rested (Genesis 2:2)'}];
+function paintLogo(){const b=document.getElementById('cicLogo'),d=DAYS[new Date().getDay()]; if(!b) return; b.style.setProperty('--lg',d.c); const s=document.getElementById('cicDay'); if(s) s.textContent=d.t}
+paintLogo();
 const WELCOME=['Welcome','Byenvini','Bienvenidos']; let welcomeI=0;
 function logoTap(){const b=document.getElementById('cicLogo'),w=document.getElementById('cicWelcome'); if(b.classList.contains('on')){welcomeI=(welcomeI+1)%WELCOME.length; w.textContent=WELCOME[welcomeI]} b.classList.add('on')}
 function connectTap(){const r=document.getElementById('rc'),on=!r.classList.contains('joined');r.classList.toggle('joined',on);

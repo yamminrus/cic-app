@@ -280,6 +280,17 @@ if(location.protocol.startsWith('http')){
 
 // One listener for every button: no inline handlers, so the page can run under a strict
 // Content Security Policy. Only the actions named here can be triggered from the markup.
+// One color per day, following the seven days of Genesis 1 (Sunday is the first day). Sunday is gold, Saturday red. All pass 3:1 contrast on white.
+const DAYS=[
+ {c:'#B8901A',t:'Sunday \u00b7 Day 1: Let there be light (Genesis 1:3)'},
+ {c:'#1F5FA8',t:'Monday \u00b7 Day 2: the sky above (Genesis 1:8)'},
+ {c:'#2E7D4F',t:'Tuesday \u00b7 Day 3: land and every green plant (Genesis 1:11)'},
+ {c:'#4A3C9E',t:'Wednesday \u00b7 Day 4: sun, moon and stars (Genesis 1:16)'},
+ {c:'#00727C',t:'Thursday \u00b7 Day 5: the seas and the birds (Genesis 1:20)'},
+ {c:'#8B4A2B',t:'Friday \u00b7 Day 6: people formed from the earth (Genesis 2:7)'},
+ {c:'#B03A2E',t:'Saturday \u00b7 Day 7: God rested (Genesis 2:2)'}];
+function paintLogo(){const b=document.getElementById('cicLogo'),d=DAYS[new Date().getDay()]; if(!b) return; b.style.setProperty('--lg',d.c); const s=document.getElementById('cicDay'); if(s) s.textContent=d.t}
+paintLogo();
 const WELCOME=['Welcome','Byenvini','Bienvenidos']; let welcomeI=0;
 function logoTap(){const b=document.getElementById('cicLogo'),w=document.getElementById('cicWelcome'); if(b.classList.contains('on')){welcomeI=(welcomeI+1)%WELCOME.length; w.textContent=WELCOME[welcomeI]} b.classList.add('on')}
 function connectTap(){const r=document.getElementById('rc'),on=!r.classList.contains('joined');r.classList.toggle('joined',on);
