@@ -35,3 +35,19 @@ Send them the link.
 - **Android:** open the link in Chrome and tap Install when it is offered.
 
 The app opens full screen and works with no signal after the first visit.
+
+## Age limits (age_rules in content.json)
+
+Each feature has a minimum age. 0 means everyone. A feature can be switched on for the church and still be closed to younger people.
+
+| Setting | What it limits | Default |
+|---|---|---|
+| prayer_send | sending a request to the prayer wall or the pastors | 13 |
+| prayer_reply | replying on the prayer wall | 13 |
+| give | opening the giving page | 18 |
+| instagram | opening Instagram | 13 |
+| youtube_channel | opening the YouTube channel | 13 |
+| livestream | watching the live service | 0 |
+| read | opening The Read sample | 13 |
+
+The first time someone taps a limited feature, the app asks for their birth month and year. The answer stays on that phone and is never sent anywhere. Under the limit, the app says the feature is for older ages and asks them to talk to a parent or guardian. Everything else in the app keeps working for them.

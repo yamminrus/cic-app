@@ -18,6 +18,15 @@
   <div class="phone" id="phone">
     <div class="demo" data-t="demo"></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="agebox" id="ageBox" hidden role="dialog" aria-modal="true" aria-labelledby="ageH">
+      <div class="card">
+        <h3 id="ageH" data-t="ageH"></h3>
+        <p data-t="ageP"></p>
+        <div class="agerow"><select id="ageM" aria-label="Month"></select><select id="ageY" aria-label="Year"></select></div>
+        <button class="btn navy block" data-act="ageSave" data-t="ageGo"></button>
+        <button class="linkbtn" data-act="ageClose" data-t="ageCancel"></button>
+      </div>
+    </div>
     <header class="top">
       <div class="mark">✝</div>
       <div><b id="cShort"></b><small id="cPlace"></small></div>
@@ -255,7 +264,7 @@
             <li><b data-t="g2"></b><span data-t="g2s"></span></li>
             <li><b data-t="g3"></b><span data-t="g3s"></span></li>
           </ul>
-          <a class="btn navy block" style="margin-top:12px" target="_blank" rel="noopener" id="readTaste" data-t="tasteBtn"></a>
+          <a class="btn navy block" style="margin-top:12px" target="_blank" rel="noopener" id="readTaste" data-act="openRead" data-t="tasteBtn"></a>
           <p class="note" style="margin-top:8px" data-t="freeNote"></p>
           <p class="note" data-t="growNote"></p>
         </div>

@@ -1,16 +1,19 @@
 
 const ADD = {
- en:{instH:"Put the app on your phone", instIOS:"On iPhone: tap the Share button in Safari, then Add to Home Screen.",
+ en:{ageH:"Your birthday", ageP:"Some parts of the app depend on age. Pick the month and year you were born. It stays on this phone and is never sent anywhere.", ageM:"Month", ageY:"Year", ageGo:"Continue", ageCancel:"Not now", agePick:"Please pick a month and a year.", ageNo:"This part of the app is for ages {n} and up. Ask a parent or guardian.",
+     instH:"Put the app on your phone", instIOS:"On iPhone: tap the Share button in Safari, then Add to Home Screen.",
      instAnd:"Tap Install. The app opens from your home screen, even with no signal.", instBtn:"Install the app",
      shareH:"Share the app", shareP:"Send the app link to family and friends.", shareBtn:"Share the link",
      shareDone:"Link copied. Paste it into a text.", annK:"Announcement", months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
      foodNextL:"Next distribution", giveGo:"Opening the church's giving page..."},
- ht:{instH:"Mete app la sou telefòn ou", instIOS:"Sou iPhone: peze bouton Pataje nan Safari, apre sa Add to Home Screen.",
+ ht:{ageH:"Dat ou fèt", ageP:"Gen kèk pati nan app la ki depann de laj. Chwazi mwa ak ane ou fèt. Sa rete sou telefòn sa a, li pa janm voye okenn kote.", ageM:"Mwa", ageY:"Ane", ageGo:"Kontinye", ageCancel:"Pa kounye a", agePick:"Tanpri chwazi yon mwa ak yon ane.", ageNo:"Pati sa a nan app la se pou moun {n} an oswa plis. Mande yon paran oswa yon gadyen.",
+     instH:"Mete app la sou telefòn ou", instIOS:"Sou iPhone: peze bouton Pataje nan Safari, apre sa Add to Home Screen.",
      instAnd:"Peze Enstale. App la ap louvri sou ekran ou, menm san siyal.", instBtn:"Enstale app la",
      shareH:"Pataje app la", shareP:"Voye lyen app la bay fanmi ak zanmi.", shareBtn:"Pataje lyen an",
      shareDone:"Lyen an kopye. Kole l nan yon tèks.", annK:"Anons", months:["Jan","Fev","Mas","Avr","Me","Jen","Jiy","Out","Sep","Okt","Nov","Des"],
      foodNextL:"Pwochen distribisyon", giveGo:"N ap louvri paj pou bay legliz la..."},
- es:{instH:"Ponga la app en su teléfono", instIOS:"En iPhone: toque el botón Compartir en Safari y luego Agregar a inicio.",
+ es:{ageH:"Su fecha de nacimiento", ageP:"Algunas partes de la app dependen de la edad. Elija el mes y el año en que nació. Se queda en este teléfono y nunca se envía a ningún lugar.", ageM:"Mes", ageY:"Año", ageGo:"Continuar", ageCancel:"Ahora no", agePick:"Por favor elija un mes y un año.", ageNo:"Esta parte de la app es para personas de {n} años o más. Pregunte a su padre, madre o tutor.",
+     instH:"Ponga la app en su teléfono", instIOS:"En iPhone: toque el botón Compartir en Safari y luego Agregar a inicio.",
      instAnd:"Toque Instalar. La app se abre desde su pantalla de inicio, aun sin señal.", instBtn:"Instalar la app",
      shareH:"Compartir la app", shareP:"Envíe el enlace de la app a familiares y amigos.", shareBtn:"Compartir el enlace",
      shareDone:"Enlace copiado. Péguelo en un mensaje.", annK:"Anuncio", months:["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"],
@@ -49,7 +52,30 @@ function go(v){
   if(location.hash!=='#'+v) history.replaceState(null,'','#'+v);
 }
 let tt; function toast(h){const t=document.getElementById('toast');t.textContent=h;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3600)}
-function openLink(key,demoMsg){const u=safeUrl(C.links[key]); if(u) window.open(u,'_blank','noopener'); else toast(T(demoMsg))}
+/* Age rules. Each feature has a minimum age, set by the church office in content.json "age_rules".
+   0 means everyone. A feature can be switched on for the church and still be closed to younger users.
+   The birth month and year are asked only when someone first opens an age-limited feature,
+   are kept on this phone only, and are never sent anywhere. */
+const AGE_DEFAULT={prayer_send:13,prayer_reply:13,give:18,instagram:13,youtube_channel:13,livestream:0,read:13};
+function ageRule(k){const r=C.age_rules||{};const v=Object.prototype.hasOwnProperty.call(r,k)?r[k]:AGE_DEFAULT[k];const n=Math.floor(+v);return n>0&&n<100?n:0}
+function myAge(){const y=+st.by,m=+st.bm; if(!y||!m) return null; const n=new Date(); return n.getFullYear()-y-((n.getMonth()+1)<m?1:0)}
+let ageNext=null;
+function needAge(k,then){const min=ageRule(k); if(!min) return then(); const a=myAge();
+  if(a===null){ageNext={k,then};openAge();return}
+  if(a<min){toast(T('ageNo').replace('{n}',min));return}
+  return then()}
+function openAge(){
+  const ms=document.getElementById('ageM'), ys=document.getElementById('ageY'), y0=new Date().getFullYear();
+  ms.innerHTML=`<option value="">${esc(T('ageM'))}</option>`+T('months').map((x,i)=>`<option value="${i+1}">${esc(x)}</option>`).join('');
+  let yo=`<option value="">${esc(T('ageY'))}</option>`; for(let y=y0;y>=y0-100;y--) yo+=`<option value="${y}">${y}</option>`; ys.innerHTML=yo;
+  document.getElementById('ageBox').hidden=false; ms.focus();
+}
+function ageClose(){document.getElementById('ageBox').hidden=true; ageNext=null}
+function ageSave(){const m=+document.getElementById('ageM').value, y=+document.getElementById('ageY').value;
+  if(!m||!y){toast(T('agePick'));return}
+  save('bm',m); save('by',y); const nx=ageNext; ageClose(); if(nx) needAge(nx.k,nx.then)}
+function openLink(key,demoMsg){const u=safeUrl(C.links[key]); if(!u){toast(T(demoMsg));return} needAge(key,()=>window.open(u,'_blank','noopener'))}
+function openRead(){const u=safeUrl(C.links.read_taste); if(u) needAge('read',()=>window.open(u,'_blank','noopener'))}
 
 function chips(id,arr,sel,fn){
   const el=document.getElementById(id); el.innerHTML='';
@@ -69,7 +95,7 @@ function renderGive(){
 const giveOn=()=>!!safeUrl(C.links.giving);
 function give(){
   const u=safeUrl(C.links.giving);
-  if(u){toast(T('giveGo')); window.open(u,'_blank','noopener'); return}
+  if(u){needAge('give',()=>{toast(T('giveGo')); window.open(u,'_blank','noopener')}); return}
   if(!amt) return;
   const g=st.gifts||[]; g.push({a:amt,f:fundI,d:new Date().toLocaleDateString()}); save('gifts',g);
   toast(T('giveToast').replace('{a}','$'+amt).replace('{f}',T('funds')[fundI])); renderGive();
@@ -98,8 +124,10 @@ function renderWall(){
   document.getElementById('wall').innerHTML=wallData().map((p,i)=>`<div class="card pray"><small>${esc(p.n)}</small><p style="color:var(--ink)">${esc(p.t)}</p><div class="row"><small>${T('prayedN').replace('{n}',p.c)}</small><button class="btn ghost" style="min-height:40px" data-act="prayed" data-arg="${i}">🙏 ${T('prayed')}</button></div></div>`).join('');
 }
 const openReplies=new Set();
-function toggleReply(id){id=+id; openReplies.has(id)?openReplies.delete(id):openReplies.add(id); renderWall(); const i=document.getElementById('rp-'+id); if(i) i.focus()}
-async function sendReply(id){id=+id; const i=document.getElementById('rp-'+id); const t=i?i.value.trim():''; if(t.length<2){toast(T('pEmpty'));return}
+function toggleReply(id){needAge('prayer_reply',()=>toggleReplyNow(id))}
+function toggleReplyNow(id){id=+id; openReplies.has(id)?openReplies.delete(id):openReplies.add(id); renderWall(); const i=document.getElementById('rp-'+id); if(i) i.focus()}
+function sendReply(id){needAge('prayer_reply',()=>sendReplyNow(id))}
+async function sendReplyNow(id){id=+id; const i=document.getElementById('rp-'+id); const t=i?i.value.trim():''; if(t.length<2){toast(T('pEmpty'));return}
   const n=(document.getElementById('pName').value.trim()||'Guest').slice(0,40); const lg=document.getElementById('pLang').value;
   try{const r=await post('/api/reply',{request_id:id,name:n,text:t,lang:['en','ht','es','fr'].includes(lg)?lg:'en'});
     if(r.status===429){toast(T('pSlow'));return} if(!r.ok) throw 0; const j=await r.json();
@@ -109,21 +137,23 @@ async function reportReply(id){try{await post('/api/report',{reply_id:+id}); toa
 async function prayedShared(id){const p=(liveWall||[]).find(x=>x.id===id); try{const r=await post('/api/prayed',{id}); const j=await r.json(); if(p&&j.counted){p.prayed++;renderWall()}}catch(e){toast(T('pErr'))}}
 function prayed(i){if(shareOn()) return prayedShared(i);const w=wallData();w[i].c++;save('wall',w);renderWall()}
 function whoPick(i){whoI=i;chips('pWho',T('who'),whoI,whoPick)}
-async function addPrayer(){
+function addPrayer(){
   const t=document.getElementById('pText').value.trim(); if(!t){toast(T('pEmpty'));return}
   const n=document.getElementById('pName').value.trim()||'Guest';
-  if(shareOn()){
+  if(shareOn()) return needAge('prayer_send',()=>sendPrayerNow(n,t));
+  if(whoI===1){const w=wallData();w.unshift({n,t,c:0});save('wall',w);renderWall();toast(T('pThanks'))}
+  else toast(T('pPrivate'));
+  document.getElementById('pText').value='';
+}
+async function sendPrayerNow(n,t){
+  {
     const lg=document.getElementById('pLang').value;
     try{const r=await post('/api/request',{name:n,text:t,lang:['en','ht','es','fr'].includes(lg)?lg:'en',audience:whoI===1?'wall':'pastors'});
       if(r.status===429){toast(T('pSlow'));return}
       if(!r.ok) throw 0;
       toast(T(whoI===1?'pSentWall':'pPrivate')); document.getElementById('pText').value='';
     }catch(e){toast(T('pErr'))}
-    return;
   }
-  if(whoI===1){const w=wallData();w.unshift({n,t,c:0});save('wall',w);renderWall();toast(T('pThanks'))}
-  else toast(T('pPrivate'));
-  document.getElementById('pText').value='';
 }
 function upcoming(){const now=new Date(Date.now()-6*36e5);return C.events.map((e,i)=>({...e,i})).filter(e=>parseLocal(e.start)>now).sort((a,b)=>parseLocal(a.start)-parseLocal(b.start))}
 function renderEvents(){
@@ -242,7 +272,7 @@ if(location.protocol.startsWith('http')){
 // One listener for every button: no inline handlers, so the page can run under a strict
 // Content Security Policy. Only the actions named here can be triggered from the markup.
 const ACTIONS={go,setLang,give,addPrayer,shareApp,shareNotes,doInstall,openLink,
-  toastT:k=>toast(T(k)), ics:i=>ics(+i), playSermon:i=>playSermon(+i), prayed:i=>prayed(+i), toggleReply, sendReply, reportReply};
+  toastT:k=>toast(T(k)), ics:i=>ics(+i), playSermon:i=>playSermon(+i), prayed:i=>prayed(+i), toggleReply, sendReply, reportReply, ageSave, ageClose, openRead};
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]'); if(!el) return;
   if(!Object.prototype.hasOwnProperty.call(ACTIONS,el.dataset.act)) return;
   if(el.tagName==='A') e.preventDefault(); ACTIONS[el.dataset.act](el.dataset.arg,el.dataset.arg2)});

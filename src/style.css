@@ -96,3 +96,9 @@ textarea{min-height:96px;resize:vertical}
 .trSwitch{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:16px;color:var(--muted)}
 .trSwitch input{width:22px;height:22px}
 .trSwitch[hidden]{display:none}
+
+.agebox{position:fixed;inset:0;background:rgba(0,20,35,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:60}
+.agebox[hidden]{display:none}
+.agebox .card{max-width:380px;width:100%;background:#fff}
+.agerow{display:flex;gap:10px;margin:14px 0}
+.agerow select{flex:1;min-height:48px;font-size:16px;border-radius:10px;padding:0 10px}

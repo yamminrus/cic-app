@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0zQVZNiRvCIpRoKpIoLto9BGkl5sijvcH6b5tuep5DY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://app.zealousmirror.com; manifest-src 'self'; worker-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VZXPd8RaKZJxh/B3YbcpCEdkWUZ/SAngH03B8YjWxbI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://app.zealousmirror.com; manifest-src 'self'; worker-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#00263F">
@@ -113,6 +113,12 @@ textarea{min-height:96px;resize:vertical}
 .trSwitch{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:16px;color:var(--muted)}
 .trSwitch input{width:22px;height:22px}
 .trSwitch[hidden]{display:none}
+
+.agebox{position:fixed;inset:0;background:rgba(0,20,35,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:60}
+.agebox[hidden]{display:none}
+.agebox .card{max-width:380px;width:100%;background:#fff}
+.agerow{display:flex;gap:10px;margin:14px 0}
+.agerow select{flex:1;min-height:48px;font-size:16px;border-radius:10px;padding:0 10px}
 </style>
 </head>
 <body>
@@ -136,6 +142,15 @@ textarea{min-height:96px;resize:vertical}
   <div class="phone" id="phone">
     <div class="demo" data-t="demo"></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="agebox" id="ageBox" hidden role="dialog" aria-modal="true" aria-labelledby="ageH">
+      <div class="card">
+        <h3 id="ageH" data-t="ageH"></h3>
+        <p data-t="ageP"></p>
+        <div class="agerow"><select id="ageM" aria-label="Month"></select><select id="ageY" aria-label="Year"></select></div>
+        <button class="btn navy block" data-act="ageSave" data-t="ageGo"></button>
+        <button class="linkbtn" data-act="ageClose" data-t="ageCancel"></button>
+      </div>
+    </div>
     <header class="top">
       <div class="mark">✝</div>
       <div><b id="cShort"></b><small id="cPlace"></small></div>
@@ -373,7 +388,7 @@ textarea{min-height:96px;resize:vertical}
             <li><b data-t="g2"></b><span data-t="g2s"></span></li>
             <li><b data-t="g3"></b><span data-t="g3s"></span></li>
           </ul>
-          <a class="btn navy block" style="margin-top:12px" target="_blank" rel="noopener" id="readTaste" data-t="tasteBtn"></a>
+          <a class="btn navy block" style="margin-top:12px" target="_blank" rel="noopener" id="readTaste" data-act="openRead" data-t="tasteBtn"></a>
           <p class="note" style="margin-top:8px" data-t="freeNote"></p>
           <p class="note" data-t="growNote"></p>
         </div>
@@ -407,7 +422,7 @@ textarea{min-height:96px;resize:vertical}
   </div>
 </div>
 
-<script id="content-fallback" type="application/json">{"_readme": "The church office edits this file to update the app. Times are Eastern. Leave a link empty (\"\") until the church has it; the app then shows a demo message. Set sample to false once an item is real.", "church": {"name": "Celebration International Church", "short": "Celebration International", "place_en": "West Park, Florida", "place_ht": "West Park, Florid", "address": "3210 SW 59 Ter, West Park, FL 33023", "maps_url": "https://maps.apple.com/?q=3210+SW+59+Ter,+West+Park,+FL+33023", "office_phone": "(954) 446-7533", "affiliation_en": "Affiliated with the SBC and the Florida Baptist Convention.", "affiliation_ht": "Afilye ak SBC ak Florida Baptist Convention.", "place_es": "West Park, Florida", "affiliation_es": "Afiliada a la SBC y a la Convención Bautista de Florida."}, "links": {"livestream": "", "youtube_channel": "", "giving": "https://pushpay.com/g/cinternationalchurch", "instagram": "https://www.instagram.com/cicsouthflorida", "read_taste": "https://zealousmirror.com/read/taste?ref=cic_app", "show_read": true, "prayer_api": "https://app.zealousmirror.com/cic-prayer", "prayer_share": false}, "sunday": [{"time": "10:30", "en": "Creole Connect and Sunday School", "ht": "Creole Connect ak Lekòl Dimanch", "es": "Creole Connect y escuela dominical"}, {"time": "11:00", "en": "English worship", "ht": "Sèvis an Anglè", "worship": true, "es": "Culto en inglés"}, {"time": "11:30", "en": "English small group study", "ht": "Ti gwoup etid an Anglè", "es": "Estudio en grupo pequeño en inglés"}, {"time": "12:00", "en": "Creole worship", "ht": "Sèvis an Kreyòl", "worship": true, "es": "Culto en criollo"}], "prayer_line": {"phone": "(205) 825-9756", "en": "Creole daily at 5:30 AM and 9:45 PM. English Thursdays at 9:00 PM.", "ht": "Kreyòl chak jou a 5:30 AM ak 9:45 PM. Anglè jedi a 9:00 PM.", "es": "Criollo todos los días a las 5:30 AM y 9:45 PM. Inglés los jueves a las 9:00 PM."}, "leaders": [{"name": "Pastor Israel Francois", "en": "Senior Pastor and Founder", "ht": "Pastè Prensipal ak Fondatè", "es": "Pastor principal y fundador"}, {"name": "Eddy Bien Aime", "en": "Associate Pastor of Education", "ht": "Pastè Asosye pou Edikasyon", "es": "Pastor asociado de educación"}, {"name": "Saul Ernest", "en": "Administrator", "ht": "Administratè", "es": "Administrador"}], "events": [{"start": "2026-12-31T22:00", "hours": 2, "en": "Watch night service", "ht": "Sèvis Watch Night", "sample": true, "es": "Culto de vigilia de fin de año"}, {"start": "2027-01-09T09:00", "hours": 3, "en": "Community food distribution", "ht": "Distribisyon manje nan kominote a", "sample": true, "es": "Distribución de comida para la comunidad"}, {"start": "2027-01-16T08:00", "hours": 2, "en": "Men's ministry breakfast", "ht": "Dejene ministè gason yo", "sample": true, "es": "Desayuno del ministerio de hombres"}, {"start": "2027-01-23T18:00", "hours": 2, "en": "Sisters of Integrity gathering", "ht": "Rankont Sisters of Integrity", "sample": true, "es": "Reunión de Sisters of Integrity"}], "food_next": {"start": "2027-01-09T09:00", "sample": true}, "groups": [{"en": "Connect Small Groups", "ht": "Connect Small Groups", "d_en": "Sundays 10:30 AM Creole, 11:30 AM English", "d_ht": "Dimanch 10:30 AM Kreyòl, 11:30 AM Anglè", "es": "Grupos pequeños Connect", "d_es": "Domingos 10:30 AM en criollo, 11:30 AM en inglés"}, {"en": "Discipleship and Bible Study", "ht": "Disip ak Etid Biblik", "d_en": "Wednesday home Bible studies in Broward", "d_ht": "Etid biblik lakay mèkredi nan Broward", "es": "Discipulado y estudio bíblico", "d_es": "Estudios bíblicos en hogares los miércoles en Broward"}, {"en": "Men's Ministry", "ht": "Ministè Gason", "d_en": "Ages 13 and up", "d_ht": "13 an oswa plis", "es": "Ministerio de hombres", "d_es": "De 13 años en adelante"}, {"en": "CIC Sisters of Integrity", "ht": "CIC Sisters of Integrity", "d_en": "Women's ministry", "d_ht": "Ministè fanm", "es": "CIC Sisters of Integrity", "d_es": "Ministerio de mujeres"}, {"en": "Fellowship Ministry", "ht": "Ministè Fratènite", "d_en": "Meals and gatherings", "d_ht": "Repa ak rankont", "es": "Ministerio de compañerismo", "d_es": "Comidas y reuniones"}, {"en": "Prayer Line and Intercession", "ht": "Liy Lapriyè ak Entèsesyon", "d_en": "Join the intercessors", "d_ht": "Vin jwenn entèsesè yo", "es": "Línea de oración e intercesión", "d_es": "Únase a los intercesores"}], "sermons": [{"en": "Faith that acts", "ht": "Lafwa ki aji", "url": "", "sample": true, "es": "Una fe que actúa"}, {"en": "Carry one another", "ht": "Pote chay youn lòt", "url": "", "sample": true, "es": "Ayúdense unos a otros"}, {"en": "The good neighbor", "ht": "Bon vwazen an", "url": "", "sample": true, "es": "El buen prójimo"}], "announcements": [{"en": "Welcome to the new church app. Tell us what you would like to see in it.", "ht": "Byenvini nan nouvo app legliz la. Di nou sa ou ta renmen wè ladan l.", "sample": true, "es": "Bienvenido a la nueva app de la iglesia. Díganos qué le gustaría ver en ella."}]}</script>
+<script id="content-fallback" type="application/json">{"_readme": "The church office edits this file to update the app. Times are Eastern. Leave a link empty (\"\") until the church has it; the app then shows a demo message. Set sample to false once an item is real.", "church": {"name": "Celebration International Church", "short": "Celebration International", "place_en": "West Park, Florida", "place_ht": "West Park, Florid", "address": "3210 SW 59 Ter, West Park, FL 33023", "maps_url": "https://maps.apple.com/?q=3210+SW+59+Ter,+West+Park,+FL+33023", "office_phone": "(954) 446-7533", "affiliation_en": "Affiliated with the SBC and the Florida Baptist Convention.", "affiliation_ht": "Afilye ak SBC ak Florida Baptist Convention.", "place_es": "West Park, Florida", "affiliation_es": "Afiliada a la SBC y a la Convención Bautista de Florida."}, "links": {"livestream": "", "youtube_channel": "", "giving": "https://pushpay.com/g/cinternationalchurch", "instagram": "https://www.instagram.com/cicsouthflorida", "read_taste": "https://zealousmirror.com/read/taste?ref=cic_app", "show_read": true, "prayer_api": "https://app.zealousmirror.com/cic-prayer", "prayer_share": false}, "sunday": [{"time": "10:30", "en": "Creole Connect and Sunday School", "ht": "Creole Connect ak Lekòl Dimanch", "es": "Creole Connect y escuela dominical"}, {"time": "11:00", "en": "English worship", "ht": "Sèvis an Anglè", "worship": true, "es": "Culto en inglés"}, {"time": "11:30", "en": "English small group study", "ht": "Ti gwoup etid an Anglè", "es": "Estudio en grupo pequeño en inglés"}, {"time": "12:00", "en": "Creole worship", "ht": "Sèvis an Kreyòl", "worship": true, "es": "Culto en criollo"}], "prayer_line": {"phone": "(205) 825-9756", "en": "Creole daily at 5:30 AM and 9:45 PM. English Thursdays at 9:00 PM.", "ht": "Kreyòl chak jou a 5:30 AM ak 9:45 PM. Anglè jedi a 9:00 PM.", "es": "Criollo todos los días a las 5:30 AM y 9:45 PM. Inglés los jueves a las 9:00 PM."}, "leaders": [{"name": "Pastor Israel Francois", "en": "Senior Pastor and Founder", "ht": "Pastè Prensipal ak Fondatè", "es": "Pastor principal y fundador"}, {"name": "Eddy Bien Aime", "en": "Associate Pastor of Education", "ht": "Pastè Asosye pou Edikasyon", "es": "Pastor asociado de educación"}, {"name": "Saul Ernest", "en": "Administrator", "ht": "Administratè", "es": "Administrador"}], "events": [{"start": "2026-12-31T22:00", "hours": 2, "en": "Watch night service", "ht": "Sèvis Watch Night", "sample": true, "es": "Culto de vigilia de fin de año"}, {"start": "2027-01-09T09:00", "hours": 3, "en": "Community food distribution", "ht": "Distribisyon manje nan kominote a", "sample": true, "es": "Distribución de comida para la comunidad"}, {"start": "2027-01-16T08:00", "hours": 2, "en": "Men's ministry breakfast", "ht": "Dejene ministè gason yo", "sample": true, "es": "Desayuno del ministerio de hombres"}, {"start": "2027-01-23T18:00", "hours": 2, "en": "Sisters of Integrity gathering", "ht": "Rankont Sisters of Integrity", "sample": true, "es": "Reunión de Sisters of Integrity"}], "food_next": {"start": "2027-01-09T09:00", "sample": true}, "groups": [{"en": "Connect Small Groups", "ht": "Connect Small Groups", "d_en": "Sundays 10:30 AM Creole, 11:30 AM English", "d_ht": "Dimanch 10:30 AM Kreyòl, 11:30 AM Anglè", "es": "Grupos pequeños Connect", "d_es": "Domingos 10:30 AM en criollo, 11:30 AM en inglés"}, {"en": "Discipleship and Bible Study", "ht": "Disip ak Etid Biblik", "d_en": "Wednesday home Bible studies in Broward", "d_ht": "Etid biblik lakay mèkredi nan Broward", "es": "Discipulado y estudio bíblico", "d_es": "Estudios bíblicos en hogares los miércoles en Broward"}, {"en": "Men's Ministry", "ht": "Ministè Gason", "d_en": "Ages 13 and up", "d_ht": "13 an oswa plis", "es": "Ministerio de hombres", "d_es": "De 13 años en adelante"}, {"en": "CIC Sisters of Integrity", "ht": "CIC Sisters of Integrity", "d_en": "Women's ministry", "d_ht": "Ministè fanm", "es": "CIC Sisters of Integrity", "d_es": "Ministerio de mujeres"}, {"en": "Fellowship Ministry", "ht": "Ministè Fratènite", "d_en": "Meals and gatherings", "d_ht": "Repa ak rankont", "es": "Ministerio de compañerismo", "d_es": "Comidas y reuniones"}, {"en": "Prayer Line and Intercession", "ht": "Liy Lapriyè ak Entèsesyon", "d_en": "Join the intercessors", "d_ht": "Vin jwenn entèsesè yo", "es": "Línea de oración e intercesión", "d_es": "Únase a los intercesores"}], "sermons": [{"en": "Faith that acts", "ht": "Lafwa ki aji", "url": "", "sample": true, "es": "Una fe que actúa"}, {"en": "Carry one another", "ht": "Pote chay youn lòt", "url": "", "sample": true, "es": "Ayúdense unos a otros"}, {"en": "The good neighbor", "ht": "Bon vwazen an", "url": "", "sample": true, "es": "El buen prójimo"}], "announcements": [{"en": "Welcome to the new church app. Tell us what you would like to see in it.", "ht": "Byenvini nan nouvo app legliz la. Di nou sa ou ta renmen wè ladan l.", "sample": true, "es": "Bienvenido a la nueva app de la iglesia. Díganos qué le gustaría ver en ella."}], "age_rules": {"_readme": "Minimum age for each feature. 0 = everyone. A feature can be on for the church and still closed to younger people. Ages are asked on the phone only and never sent.", "prayer_send": 13, "prayer_reply": 13, "give": 18, "instagram": 13, "youtube_channel": 13, "livestream": 0, "read": 13}}</script>
 <script>if (window.top !== window.self) document.documentElement.style.display = 'none';
 const S = {
 en:{
@@ -619,17 +634,20 @@ const VERSES=[["Bear ye one another's burdens, and so fulfil the law of Christ."
 
 
 const ADD = {
- en:{instH:"Put the app on your phone", instIOS:"On iPhone: tap the Share button in Safari, then Add to Home Screen.",
+ en:{ageH:"Your birthday", ageP:"Some parts of the app depend on age. Pick the month and year you were born. It stays on this phone and is never sent anywhere.", ageM:"Month", ageY:"Year", ageGo:"Continue", ageCancel:"Not now", agePick:"Please pick a month and a year.", ageNo:"This part of the app is for ages {n} and up. Ask a parent or guardian.",
+     instH:"Put the app on your phone", instIOS:"On iPhone: tap the Share button in Safari, then Add to Home Screen.",
      instAnd:"Tap Install. The app opens from your home screen, even with no signal.", instBtn:"Install the app",
      shareH:"Share the app", shareP:"Send the app link to family and friends.", shareBtn:"Share the link",
      shareDone:"Link copied. Paste it into a text.", annK:"Announcement", months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
      foodNextL:"Next distribution", giveGo:"Opening the church's giving page..."},
- ht:{instH:"Mete app la sou telefòn ou", instIOS:"Sou iPhone: peze bouton Pataje nan Safari, apre sa Add to Home Screen.",
+ ht:{ageH:"Dat ou fèt", ageP:"Gen kèk pati nan app la ki depann de laj. Chwazi mwa ak ane ou fèt. Sa rete sou telefòn sa a, li pa janm voye okenn kote.", ageM:"Mwa", ageY:"Ane", ageGo:"Kontinye", ageCancel:"Pa kounye a", agePick:"Tanpri chwazi yon mwa ak yon ane.", ageNo:"Pati sa a nan app la se pou moun {n} an oswa plis. Mande yon paran oswa yon gadyen.",
+     instH:"Mete app la sou telefòn ou", instIOS:"Sou iPhone: peze bouton Pataje nan Safari, apre sa Add to Home Screen.",
      instAnd:"Peze Enstale. App la ap louvri sou ekran ou, menm san siyal.", instBtn:"Enstale app la",
      shareH:"Pataje app la", shareP:"Voye lyen app la bay fanmi ak zanmi.", shareBtn:"Pataje lyen an",
      shareDone:"Lyen an kopye. Kole l nan yon tèks.", annK:"Anons", months:["Jan","Fev","Mas","Avr","Me","Jen","Jiy","Out","Sep","Okt","Nov","Des"],
      foodNextL:"Pwochen distribisyon", giveGo:"N ap louvri paj pou bay legliz la..."},
- es:{instH:"Ponga la app en su teléfono", instIOS:"En iPhone: toque el botón Compartir en Safari y luego Agregar a inicio.",
+ es:{ageH:"Su fecha de nacimiento", ageP:"Algunas partes de la app dependen de la edad. Elija el mes y el año en que nació. Se queda en este teléfono y nunca se envía a ningún lugar.", ageM:"Mes", ageY:"Año", ageGo:"Continuar", ageCancel:"Ahora no", agePick:"Por favor elija un mes y un año.", ageNo:"Esta parte de la app es para personas de {n} años o más. Pregunte a su padre, madre o tutor.",
+     instH:"Ponga la app en su teléfono", instIOS:"En iPhone: toque el botón Compartir en Safari y luego Agregar a inicio.",
      instAnd:"Toque Instalar. La app se abre desde su pantalla de inicio, aun sin señal.", instBtn:"Instalar la app",
      shareH:"Compartir la app", shareP:"Envíe el enlace de la app a familiares y amigos.", shareBtn:"Compartir el enlace",
      shareDone:"Enlace copiado. Péguelo en un mensaje.", annK:"Anuncio", months:["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"],
@@ -668,7 +686,30 @@ function go(v){
   if(location.hash!=='#'+v) history.replaceState(null,'','#'+v);
 }
 let tt; function toast(h){const t=document.getElementById('toast');t.textContent=h;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3600)}
-function openLink(key,demoMsg){const u=safeUrl(C.links[key]); if(u) window.open(u,'_blank','noopener'); else toast(T(demoMsg))}
+/* Age rules. Each feature has a minimum age, set by the church office in content.json "age_rules".
+   0 means everyone. A feature can be switched on for the church and still be closed to younger users.
+   The birth month and year are asked only when someone first opens an age-limited feature,
+   are kept on this phone only, and are never sent anywhere. */
+const AGE_DEFAULT={prayer_send:13,prayer_reply:13,give:18,instagram:13,youtube_channel:13,livestream:0,read:13};
+function ageRule(k){const r=C.age_rules||{};const v=Object.prototype.hasOwnProperty.call(r,k)?r[k]:AGE_DEFAULT[k];const n=Math.floor(+v);return n>0&&n<100?n:0}
+function myAge(){const y=+st.by,m=+st.bm; if(!y||!m) return null; const n=new Date(); return n.getFullYear()-y-((n.getMonth()+1)<m?1:0)}
+let ageNext=null;
+function needAge(k,then){const min=ageRule(k); if(!min) return then(); const a=myAge();
+  if(a===null){ageNext={k,then};openAge();return}
+  if(a<min){toast(T('ageNo').replace('{n}',min));return}
+  return then()}
+function openAge(){
+  const ms=document.getElementById('ageM'), ys=document.getElementById('ageY'), y0=new Date().getFullYear();
+  ms.innerHTML=`<option value="">${esc(T('ageM'))}</option>`+T('months').map((x,i)=>`<option value="${i+1}">${esc(x)}</option>`).join('');
+  let yo=`<option value="">${esc(T('ageY'))}</option>`; for(let y=y0;y>=y0-100;y--) yo+=`<option value="${y}">${y}</option>`; ys.innerHTML=yo;
+  document.getElementById('ageBox').hidden=false; ms.focus();
+}
+function ageClose(){document.getElementById('ageBox').hidden=true; ageNext=null}
+function ageSave(){const m=+document.getElementById('ageM').value, y=+document.getElementById('ageY').value;
+  if(!m||!y){toast(T('agePick'));return}
+  save('bm',m); save('by',y); const nx=ageNext; ageClose(); if(nx) needAge(nx.k,nx.then)}
+function openLink(key,demoMsg){const u=safeUrl(C.links[key]); if(!u){toast(T(demoMsg));return} needAge(key,()=>window.open(u,'_blank','noopener'))}
+function openRead(){const u=safeUrl(C.links.read_taste); if(u) needAge('read',()=>window.open(u,'_blank','noopener'))}
 
 function chips(id,arr,sel,fn){
   const el=document.getElementById(id); el.innerHTML='';
@@ -688,7 +729,7 @@ function renderGive(){
 const giveOn=()=>!!safeUrl(C.links.giving);
 function give(){
   const u=safeUrl(C.links.giving);
-  if(u){toast(T('giveGo')); window.open(u,'_blank','noopener'); return}
+  if(u){needAge('give',()=>{toast(T('giveGo')); window.open(u,'_blank','noopener')}); return}
   if(!amt) return;
   const g=st.gifts||[]; g.push({a:amt,f:fundI,d:new Date().toLocaleDateString()}); save('gifts',g);
   toast(T('giveToast').replace('{a}','$'+amt).replace('{f}',T('funds')[fundI])); renderGive();
@@ -717,8 +758,10 @@ function renderWall(){
   document.getElementById('wall').innerHTML=wallData().map((p,i)=>`<div class="card pray"><small>${esc(p.n)}</small><p style="color:var(--ink)">${esc(p.t)}</p><div class="row"><small>${T('prayedN').replace('{n}',p.c)}</small><button class="btn ghost" style="min-height:40px" data-act="prayed" data-arg="${i}">🙏 ${T('prayed')}</button></div></div>`).join('');
 }
 const openReplies=new Set();
-function toggleReply(id){id=+id; openReplies.has(id)?openReplies.delete(id):openReplies.add(id); renderWall(); const i=document.getElementById('rp-'+id); if(i) i.focus()}
-async function sendReply(id){id=+id; const i=document.getElementById('rp-'+id); const t=i?i.value.trim():''; if(t.length<2){toast(T('pEmpty'));return}
+function toggleReply(id){needAge('prayer_reply',()=>toggleReplyNow(id))}
+function toggleReplyNow(id){id=+id; openReplies.has(id)?openReplies.delete(id):openReplies.add(id); renderWall(); const i=document.getElementById('rp-'+id); if(i) i.focus()}
+function sendReply(id){needAge('prayer_reply',()=>sendReplyNow(id))}
+async function sendReplyNow(id){id=+id; const i=document.getElementById('rp-'+id); const t=i?i.value.trim():''; if(t.length<2){toast(T('pEmpty'));return}
   const n=(document.getElementById('pName').value.trim()||'Guest').slice(0,40); const lg=document.getElementById('pLang').value;
   try{const r=await post('/api/reply',{request_id:id,name:n,text:t,lang:['en','ht','es','fr'].includes(lg)?lg:'en'});
     if(r.status===429){toast(T('pSlow'));return} if(!r.ok) throw 0; const j=await r.json();
@@ -728,21 +771,23 @@ async function reportReply(id){try{await post('/api/report',{reply_id:+id}); toa
 async function prayedShared(id){const p=(liveWall||[]).find(x=>x.id===id); try{const r=await post('/api/prayed',{id}); const j=await r.json(); if(p&&j.counted){p.prayed++;renderWall()}}catch(e){toast(T('pErr'))}}
 function prayed(i){if(shareOn()) return prayedShared(i);const w=wallData();w[i].c++;save('wall',w);renderWall()}
 function whoPick(i){whoI=i;chips('pWho',T('who'),whoI,whoPick)}
-async function addPrayer(){
+function addPrayer(){
   const t=document.getElementById('pText').value.trim(); if(!t){toast(T('pEmpty'));return}
   const n=document.getElementById('pName').value.trim()||'Guest';
-  if(shareOn()){
+  if(shareOn()) return needAge('prayer_send',()=>sendPrayerNow(n,t));
+  if(whoI===1){const w=wallData();w.unshift({n,t,c:0});save('wall',w);renderWall();toast(T('pThanks'))}
+  else toast(T('pPrivate'));
+  document.getElementById('pText').value='';
+}
+async function sendPrayerNow(n,t){
+  {
     const lg=document.getElementById('pLang').value;
     try{const r=await post('/api/request',{name:n,text:t,lang:['en','ht','es','fr'].includes(lg)?lg:'en',audience:whoI===1?'wall':'pastors'});
       if(r.status===429){toast(T('pSlow'));return}
       if(!r.ok) throw 0;
       toast(T(whoI===1?'pSentWall':'pPrivate')); document.getElementById('pText').value='';
     }catch(e){toast(T('pErr'))}
-    return;
   }
-  if(whoI===1){const w=wallData();w.unshift({n,t,c:0});save('wall',w);renderWall();toast(T('pThanks'))}
-  else toast(T('pPrivate'));
-  document.getElementById('pText').value='';
 }
 function upcoming(){const now=new Date(Date.now()-6*36e5);return C.events.map((e,i)=>({...e,i})).filter(e=>parseLocal(e.start)>now).sort((a,b)=>parseLocal(a.start)-parseLocal(b.start))}
 function renderEvents(){
@@ -861,7 +906,7 @@ if(location.protocol.startsWith('http')){
 // One listener for every button: no inline handlers, so the page can run under a strict
 // Content Security Policy. Only the actions named here can be triggered from the markup.
 const ACTIONS={go,setLang,give,addPrayer,shareApp,shareNotes,doInstall,openLink,
-  toastT:k=>toast(T(k)), ics:i=>ics(+i), playSermon:i=>playSermon(+i), prayed:i=>prayed(+i), toggleReply, sendReply, reportReply};
+  toastT:k=>toast(T(k)), ics:i=>ics(+i), playSermon:i=>playSermon(+i), prayed:i=>prayed(+i), toggleReply, sendReply, reportReply, ageSave, ageClose, openRead};
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]'); if(!el) return;
   if(!Object.prototype.hasOwnProperty.call(ACTIONS,el.dataset.act)) return;
   if(el.tagName==='A') e.preventDefault(); ACTIONS[el.dataset.act](el.dataset.arg,el.dataset.arg2)});

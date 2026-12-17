@@ -195,5 +195,15 @@
       "sample": true,
       "es": "Bienvenido a la nueva app de la iglesia. Díganos qué le gustaría ver en ella."
     }
-  ]
+  ],
+  "age_rules": {
+    "_readme": "Minimum age for each feature. 0 = everyone. A feature can be on for the church and still closed to younger people. Ages are asked on the phone only and never sent.",
+    "prayer_send": 13,
+    "prayer_reply": 13,
+    "give": 18,
+    "instagram": 13,
+    "youtube_channel": 13,
+    "livestream": 0,
+    "read": 13
+  }
 }

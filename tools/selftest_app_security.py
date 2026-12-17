@@ -105,9 +105,30 @@ def c_frame_guard(f):
     return any('window.top !== window.self' in b for _, b in exec_scripts(f['index'])), 'frame guard missing'
 
 
+AGE_GATES = [
+    ("give", "if(u){needAge('give',"),
+    ("prayer wall post", "if(shareOn()) return needAge('prayer_send',"),
+    ("prayer wall reply", "function sendReply(id){needAge('prayer_reply',"),
+    ("outside links", "needAge(key,()=>window.open(u"),
+    ("Read link", "needAge('read',()=>window.open("),
+]
+
+
+def c_age_gates(f):
+    missing = [name for name, anchor in AGE_GATES if anchor not in f['app']]
+    return not missing, f'age limit removed from: {missing}'
+
+
+def c_age_stays_on_phone(f):
+    # The birth month and year must never leave the phone: no request body may carry them.
+    bodies = __import__('re').findall(r"post\([^;]*", f['app'])
+    leak = [b for b in bodies if 'st.by' in b or 'st.bm' in b or 'myAge' in b]
+    return not leak and "save('by',y)" in f['app'], f'birth date sent off the phone: {leak[:1]}'
+
+
 CHECKS = [c_csp_present, c_script_src_strict, c_hash_matches, c_no_inline_handlers, c_no_eval,
           c_no_insecure_urls, c_toast_text_only, c_safeurl_https, c_sw_caches_good_only,
-          c_privacy_meta, c_frame_guard]
+          c_privacy_meta, c_frame_guard, c_age_gates, c_age_stays_on_phone]
 
 # Each plant: (check it must turn red, file key, old text, new text)
 PLANTS = [
@@ -123,6 +144,10 @@ PLANTS = [
     (c_sw_caches_good_only, 'sw', "r.ok && r.type === 'basic'", "true"),
     (c_privacy_meta, 'index', 'content="no-referrer"', 'content="unsafe-url"'),
     (c_frame_guard, 'index', 'window.top !== window.self', 'false'),
+    (c_age_gates, 'app', "if(u){needAge('give',", "if(u){(('give'),"),
+    (c_age_gates, 'app', "if(shareOn()) return needAge('prayer_send',", "if(shareOn()) return (('prayer_send',"),
+    (c_age_gates, 'app', "needAge(key,()=>window.open(u", "((key,()=>window.open(u"),
+    (c_age_stays_on_phone, 'app', "post('/api/request',{name:n,", "post('/api/request',{by:st.by,name:n,"),
 ]
 
 
