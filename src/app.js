@@ -1,18 +1,18 @@
 
 const ADD = {
- en:{ageH:"Your birthday", ageP:"Some parts of the app depend on age. Pick the month and year you were born. It stays on this phone and is never sent anywhere.", ageM:"Month", ageY:"Year", ageGo:"Continue", ageCancel:"Not now", agePick:"Please pick a month and a year.", ageNo:"This part of the app is for ages {n} and up. Ask a parent or guardian.",
+ en:{rcA:"Where", rcB:"real people", rcC:"find", rcD:"real connection.", rcTap:"Tap to bring us together", rcAgain:"Tap again to see us scattered", ageH:"Your birthday", ageP:"Some parts of the app depend on age. Pick the month and year you were born. It stays on this phone and is never sent anywhere.", ageM:"Month", ageY:"Year", ageGo:"Continue", ageCancel:"Not now", agePick:"Please pick a month and a year.", ageNo:"This part of the app is for ages {n} and up. Ask a parent or guardian.",
      instH:"Put the app on your phone", instIOS:"On iPhone: tap the Share button in Safari, then Add to Home Screen.",
      instAnd:"Tap Install. The app opens from your home screen, even with no signal.", instBtn:"Install the app",
      shareH:"Share the app", shareP:"Send the app link to family and friends.", shareBtn:"Share the link",
      shareDone:"Link copied. Paste it into a text.", annK:"Announcement", months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
      foodNextL:"Next distribution", giveGo:"Opening the church's giving page..."},
- ht:{ageH:"Dat ou fèt", ageP:"Gen kèk pati nan app la ki depann de laj. Chwazi mwa ak ane ou fèt. Sa rete sou telefòn sa a, li pa janm voye okenn kote.", ageM:"Mwa", ageY:"Ane", ageGo:"Kontinye", ageCancel:"Pa kounye a", agePick:"Tanpri chwazi yon mwa ak yon ane.", ageNo:"Pati sa a nan app la se pou moun {n} an oswa plis. Mande yon paran oswa yon gadyen.",
+ ht:{rcA:"Kote", rcB:"vrè moun", rcC:"jwenn", rcD:"vrè koneksyon.", rcTap:"Tape pou mete nou ansanm", rcAgain:"Tape ankò pou wè nou gaye", ageH:"Dat ou fèt", ageP:"Gen kèk pati nan app la ki depann de laj. Chwazi mwa ak ane ou fèt. Sa rete sou telefòn sa a, li pa janm voye okenn kote.", ageM:"Mwa", ageY:"Ane", ageGo:"Kontinye", ageCancel:"Pa kounye a", agePick:"Tanpri chwazi yon mwa ak yon ane.", ageNo:"Pati sa a nan app la se pou moun {n} an oswa plis. Mande yon paran oswa yon gadyen.",
      instH:"Mete app la sou telefòn ou", instIOS:"Sou iPhone: peze bouton Pataje nan Safari, apre sa Add to Home Screen.",
      instAnd:"Peze Enstale. App la ap louvri sou ekran ou, menm san siyal.", instBtn:"Enstale app la",
      shareH:"Pataje app la", shareP:"Voye lyen app la bay fanmi ak zanmi.", shareBtn:"Pataje lyen an",
      shareDone:"Lyen an kopye. Kole l nan yon tèks.", annK:"Anons", months:["Jan","Fev","Mas","Avr","Me","Jen","Jiy","Out","Sep","Okt","Nov","Des"],
      foodNextL:"Pwochen distribisyon", giveGo:"N ap louvri paj pou bay legliz la..."},
- es:{ageH:"Su fecha de nacimiento", ageP:"Algunas partes de la app dependen de la edad. Elija el mes y el año en que nació. Se queda en este teléfono y nunca se envía a ningún lugar.", ageM:"Mes", ageY:"Año", ageGo:"Continuar", ageCancel:"Ahora no", agePick:"Por favor elija un mes y un año.", ageNo:"Esta parte de la app es para personas de {n} años o más. Pregunte a su padre, madre o tutor.",
+ es:{rcA:"Donde", rcB:"personas reales", rcC:"encuentran", rcD:"conexión real.", rcTap:"Toque para unirnos", rcAgain:"Toque otra vez para vernos dispersos", ageH:"Su fecha de nacimiento", ageP:"Algunas partes de la app dependen de la edad. Elija el mes y el año en que nació. Se queda en este teléfono y nunca se envía a ningún lugar.", ageM:"Mes", ageY:"Año", ageGo:"Continuar", ageCancel:"Ahora no", agePick:"Por favor elija un mes y un año.", ageNo:"Esta parte de la app es para personas de {n} años o más. Pregunte a su padre, madre o tutor.",
      instH:"Ponga la app en su teléfono", instIOS:"En iPhone: toque el botón Compartir en Safari y luego Agregar a inicio.",
      instAnd:"Toque Instalar. La app se abre desde su pantalla de inicio, aun sin señal.", instBtn:"Instalar la app",
      shareH:"Compartir la app", shareP:"Envíe el enlace de la app a familiares y amigos.", shareBtn:"Compartir el enlace",
@@ -39,7 +39,7 @@ function parseLocal(s){const [d,t]=s.split('T');const [y,mo,da]=d.split('-').map
 function fmtDate(s){const d=parseLocal(s);return `${T('days')[d.getDay()]}, ${T('months')[d.getMonth()]} ${d.getDate()} · ${hm(d.getHours()+':'+d.getMinutes())}`}
 const sampleTag=o=>o.sample?`<span class="sample">${T('sample')}</span>`:'';
 
-function setLang(l){if(!LANGS.includes(l))return;lang=l;save('lang',l);render()}
+function setLang(l){if(!LANGS.includes(l))return;lang=l;save('lang',l);render();rcHintSet()}
 const readOn=()=>!!(C.links&&C.links.show_read&&safeUrl(C.links.read_taste));
 function go(v){
   if(v==='grow'&&!readOn()) v='more';
@@ -295,7 +295,8 @@ const WELCOME=['Welcome','Byenvini','Bienvenidos']; let welcomeI=0;
 function logoTap(){const b=document.getElementById('cicLogo'),w=document.getElementById('cicWelcome'); if(b.classList.contains('on')){welcomeI=(welcomeI+1)%WELCOME.length; w.textContent=WELCOME[welcomeI]} b.classList.add('on')}
 function connectTap(){const r=document.getElementById('rc'),on=!r.classList.contains('joined');r.classList.toggle('joined',on);
   r.querySelectorAll('.rcDot').forEach((d,i)=>{const p=(on?d.dataset.x:d.dataset.s).split(',');d.style.transitionDelay=(on?i*60:0)+'ms';d.style.transform=`translate(${p[0]}px,${p[1]}px)`});
-  document.getElementById('rcHint').textContent=on?'Tap again to see us scattered':'Tap to bring us together'}
+  rcHintSet()}
+function rcHintSet(){const r=document.getElementById('rc'),h=document.getElementById('rcHint'); if(r&&h) h.textContent=T(r.classList.contains('joined')?'rcAgain':'rcTap')}
 setTimeout(()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.getElementById('rc')&&!document.getElementById('rc').classList.contains('joined'))connectTap()},1800);
 const ACTIONS={go,logoTap,connectTap,setLang,give,addPrayer,shareApp,shareNotes,doInstall,openLink,
   toastT:k=>toast(T(k)), ics:i=>ics(+i), playSermon:i=>playSermon(+i), prayed:i=>prayed(+i), toggleReply, sendReply, reportReply, ageSave, ageClose, openRead};
@@ -305,3 +306,4 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]'); i
 document.addEventListener('change',e=>{if(e.target.id==='trShow'&&!!st.trOff===e.target.checked){save('trOff',!e.target.checked);renderWall()}});
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.in;
   if(k==='plang') e.target.dataset.set='1'; else if(k==='trshow'){save('trOff',!e.target.checked);renderWall()} else if(k==='amt') pickAmt(e.target.value,true); else if(k==='notes') save('notes',e.target.value)});
+rcHintSet();
