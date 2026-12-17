@@ -124,3 +124,15 @@ textarea{min-height:96px;resize:vertical}
 .about summary{cursor:pointer;font-weight:700;color:var(--navy);min-height:32px}
 .about ol,.about .plainlist{padding-left:20px;margin:8px 0}
 .about li{margin:4px 0}
+
+.rc{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:16px;width:100%;background:var(--navy);color:#fff;border-radius:16px;padding:16px;margin-bottom:12px;cursor:pointer}
+.rc:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.rc svg{width:110px;height:auto;flex:none;overflow:visible}
+.rcDot{fill:#fff;transition:transform 1.1s cubic-bezier(.2,.8,.2,1),fill .6s}
+.rcLine{fill:none;stroke:var(--gold);stroke-width:5;stroke-linecap:round;stroke-dasharray:320;stroke-dashoffset:320;transition:stroke-dashoffset 1s ease 1s}
+.rc.joined .rcLine{stroke-dashoffset:0}
+.rc.joined .rcDot{fill:var(--gold2)}
+.rcText{display:flex;flex-direction:column;font-size:20px;line-height:1.3}
+.rcText b{color:var(--gold2)}
+.rcText small{font-size:14px;opacity:.8;margin-top:6px}
+@media(prefers-reduced-motion:reduce){.rcDot,.rcLine{transition:none}}

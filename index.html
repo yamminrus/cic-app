@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Hn/u6ORun9YZa5c4PFJ4yw9mPo0fLaG3EaXwDUEXFo4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://app.zealousmirror.com; manifest-src 'self'; worker-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VlCBxMaplsHg8P3CJbErVhBi3OiL8rmcmxajONCZUdA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://app.zealousmirror.com; manifest-src 'self'; worker-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#00263F">
@@ -141,6 +141,18 @@ textarea{min-height:96px;resize:vertical}
 .about summary{cursor:pointer;font-weight:700;color:var(--navy);min-height:32px}
 .about ol,.about .plainlist{padding-left:20px;margin:8px 0}
 .about li{margin:4px 0}
+
+.rc{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:16px;width:100%;background:var(--navy);color:#fff;border-radius:16px;padding:16px;margin-bottom:12px;cursor:pointer}
+.rc:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.rc svg{width:110px;height:auto;flex:none;overflow:visible}
+.rcDot{fill:#fff;transition:transform 1.1s cubic-bezier(.2,.8,.2,1),fill .6s}
+.rcLine{fill:none;stroke:var(--gold);stroke-width:5;stroke-linecap:round;stroke-dasharray:320;stroke-dashoffset:320;transition:stroke-dashoffset 1s ease 1s}
+.rc.joined .rcLine{stroke-dashoffset:0}
+.rc.joined .rcDot{fill:var(--gold2)}
+.rcText{display:flex;flex-direction:column;font-size:20px;line-height:1.3}
+.rcText b{color:var(--gold2)}
+.rcText small{font-size:14px;opacity:.8;margin-top:6px}
+@media(prefers-reduced-motion:reduce){.rcDot,.rcLine{transition:none}}
 </style>
 </head>
 <body>
@@ -197,6 +209,10 @@ textarea{min-height:96px;resize:vertical}
             <g class="lgHands"><path id="cicHand" d="M167 440 Q163 418 150 404 Q140 394 125 390 L60 372 Q54 370 52 364 L30 296 Q28 284 38 282 Q46 282 49 290 L68 334 Q70 338 74 339 L111 348 Q120 349 122 338 Q122 333 117 329 L102 320 Q96 314 102 309 Q106 306 112 310 L140 327 Q152 335 156 347 Q161 360 172 374 L215 440 Z"/><use href="#cicHand" transform="translate(500,0) scale(-1,1)"/></g>
           </svg>
           <span class="lgName"><span>CELEBRATION</span><b>INTERNATIONAL</b><span>CHURCH</span><em id="cicWelcome">Welcome</em></span>
+        </button>
+        <button class="card rc" id="rc" data-act="connectTap" aria-label="Where real people find real connection. Tap to bring the people together.">
+          <svg viewBox="0 0 200 208" aria-hidden="true"><path class="rcLine" d="M100 20 V188 M28 76 H172"/><circle class="rcDot" r="7" data-s="94,50" data-x="100,20" style="transform:translate(94px,50px)"/><circle class="rcDot" r="7" data-s="113,178" data-x="100,48" style="transform:translate(113px,178px)"/><circle class="rcDot" r="7" data-s="24,30" data-x="100,76" style="transform:translate(24px,30px)"/><circle class="rcDot" r="7" data-s="149,36" data-x="100,104" style="transform:translate(149px,36px)"/><circle class="rcDot" r="7" data-s="105,161" data-x="100,132" style="transform:translate(105px,161px)"/><circle class="rcDot" r="7" data-s="26,141" data-x="100,160" style="transform:translate(26px,141px)"/><circle class="rcDot" r="7" data-s="66,21" data-x="100,188" style="transform:translate(66px,21px)"/><circle class="rcDot" r="7" data-s="34,123" data-x="28,76" style="transform:translate(34px,123px)"/><circle class="rcDot" r="7" data-s="119,29" data-x="52,76" style="transform:translate(119px,29px)"/><circle class="rcDot" r="7" data-s="73,35" data-x="76,76" style="transform:translate(73px,35px)"/><circle class="rcDot" r="7" data-s="153,120" data-x="124,76" style="transform:translate(153px,120px)"/><circle class="rcDot" r="7" data-s="27,156" data-x="148,76" style="transform:translate(27px,156px)"/><circle class="rcDot" r="7" data-s="43,69" data-x="172,76" style="transform:translate(43px,69px)"/></svg>
+          <span class="rcText"><span>Where <b>real people</b></span><span>find <b>real connection.</b></span><small id="rcHint">Tap to bring us together</small></span>
         </button>
         <div class="card hero">
           <div class="kicker" data-t="next"></div>
@@ -950,7 +966,11 @@ if(location.protocol.startsWith('http')){
 // Content Security Policy. Only the actions named here can be triggered from the markup.
 const WELCOME=['Welcome','Byenvini','Bienvenidos']; let welcomeI=0;
 function logoTap(){const b=document.getElementById('cicLogo'),w=document.getElementById('cicWelcome'); if(b.classList.contains('on')){welcomeI=(welcomeI+1)%WELCOME.length; w.textContent=WELCOME[welcomeI]} b.classList.add('on')}
-const ACTIONS={go,logoTap,setLang,give,addPrayer,shareApp,shareNotes,doInstall,openLink,
+function connectTap(){const r=document.getElementById('rc'),on=!r.classList.contains('joined');r.classList.toggle('joined',on);
+  r.querySelectorAll('.rcDot').forEach((d,i)=>{const p=(on?d.dataset.x:d.dataset.s).split(',');d.style.transitionDelay=(on?i*60:0)+'ms';d.style.transform=`translate(${p[0]}px,${p[1]}px)`});
+  document.getElementById('rcHint').textContent=on?'Tap again to see us scattered':'Tap to bring us together'}
+setTimeout(()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.getElementById('rc')&&!document.getElementById('rc').classList.contains('joined'))connectTap()},1800);
+const ACTIONS={go,logoTap,connectTap,setLang,give,addPrayer,shareApp,shareNotes,doInstall,openLink,
   toastT:k=>toast(T(k)), ics:i=>ics(+i), playSermon:i=>playSermon(+i), prayed:i=>prayed(+i), toggleReply, sendReply, reportReply, ageSave, ageClose, openRead};
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]'); if(!el) return;
   if(!Object.prototype.hasOwnProperty.call(ACTIONS,el.dataset.act)) return;

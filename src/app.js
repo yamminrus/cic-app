@@ -282,7 +282,11 @@ if(location.protocol.startsWith('http')){
 // Content Security Policy. Only the actions named here can be triggered from the markup.
 const WELCOME=['Welcome','Byenvini','Bienvenidos']; let welcomeI=0;
 function logoTap(){const b=document.getElementById('cicLogo'),w=document.getElementById('cicWelcome'); if(b.classList.contains('on')){welcomeI=(welcomeI+1)%WELCOME.length; w.textContent=WELCOME[welcomeI]} b.classList.add('on')}
-const ACTIONS={go,logoTap,setLang,give,addPrayer,shareApp,shareNotes,doInstall,openLink,
+function connectTap(){const r=document.getElementById('rc'),on=!r.classList.contains('joined');r.classList.toggle('joined',on);
+  r.querySelectorAll('.rcDot').forEach((d,i)=>{const p=(on?d.dataset.x:d.dataset.s).split(',');d.style.transitionDelay=(on?i*60:0)+'ms';d.style.transform=`translate(${p[0]}px,${p[1]}px)`});
+  document.getElementById('rcHint').textContent=on?'Tap again to see us scattered':'Tap to bring us together'}
+setTimeout(()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.getElementById('rc')&&!document.getElementById('rc').classList.contains('joined'))connectTap()},1800);
+const ACTIONS={go,logoTap,connectTap,setLang,give,addPrayer,shareApp,shareNotes,doInstall,openLink,
   toastT:k=>toast(T(k)), ics:i=>ics(+i), playSermon:i=>playSermon(+i), prayed:i=>prayed(+i), toggleReply, sendReply, reportReply, ageSave, ageClose, openRead};
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]'); if(!el) return;
   if(!Object.prototype.hasOwnProperty.call(ACTIONS,el.dataset.act)) return;
